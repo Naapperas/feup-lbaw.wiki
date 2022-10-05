@@ -94,16 +94,16 @@ Table 3: Visitor user stories
 | US302 | Create Project | high | As an Authenticated User, I want to create a project, so that I can manage it using the app. |
 | US303 | View projects | high | As an Authenticated User, I want to view my projects, so that I can check what projects I’m working on and access them easily. |
 | US304 | View Profile | high | As an Authenticated User, I want to view my user profile, so that I can be aware of the information the system has related to my account (both public and private information). |
-| US304 | Edit Profile | high | As an Authenticated User, I want to edit my user profile, so that I can update the information the system has related to my account (both public and private information). |
-| US305 | General Search | As an Authenticated User, I want to be able to search all the information made available by the system, such as users and projects. |
-| US306 | Mark Projects as Favorites | medium | As an Authenticated User, I want to mark some of my projects as favorites, so that I can filter my projects and access them easily. |
-| US307 | Delete Account | medium | As an Authenticated User, I want to delete my account, so that I can delete all my information from the system. |
-| US308 | Profile Picture | medium | As an Authenticated User, I want to upload a profile picture, so that I can add a visual identification to my user profile. |
-| US309 | Recover Password | low | As an Authenticated User, I want to recover my password, so that I can still login if I forget my password. |
-| US310 | Manage Project Invitation | low | As an Authenticated User, I want to manage project invitations, so that I can choose to participate in a project. |
-| US311 | Accept Email Invitation | low | As an Authenticated User, I want to receive and accept email invitations for a project, so that I can access them directly without browsing the app. |
-| US312 | View Personal Notifications | low | As an Authenticated User, I want to receive and view notifications, so that I can be aware of the latest updates to my projects. |
-| US313 | Appeal for Unblock | low | As an Authenticated User, I want to appeal to have my account unblocked, so that I can recover my account in case it was incorrectly blocked. |
+| US305 | Edit Profile | high | As an Authenticated User, I want to edit my user profile, so that I can update the information the system has related to my account (both public and private information). |
+| US306 | General Search | As an Authenticated User, I want to be able to search all the information made available by the system, such as users and projects. |
+| US307 | Mark Projects as Favorites | medium | As an Authenticated User, I want to mark some of my projects as favorites, so that I can filter my projects and access them easily. |
+| US308 | Delete Account | medium | As an Authenticated User, I want to delete my account, so that I can delete all my information from the system. |
+| US309 | Profile Picture | medium | As an Authenticated User, I want to upload a profile picture, so that I can add a visual identification to my user profile. |
+| US310 | Recover Password | low | As an Authenticated User, I want to recover my password, so that I can still login if I forget my password. |
+| US311 | Manage Project Invitation | low | As an Authenticated User, I want to manage project invitations, so that I can choose to participate in a project. |
+| US312 | Accept Email Invitation | low | As an Authenticated User, I want to receive and accept email invitations for a project, so that I can access them directly without browsing the app. |
+| US313 | View Personal Notifications | low | As an Authenticated User, I want to receive and view notifications, so that I can be aware of the latest updates to my projects. |
+| US314 | Appeal for Unblock | low | As an Authenticated User, I want to appeal to have my account unblocked, so that I can recover my account in case it was incorrectly blocked. |
 
 Table 4: Authenticated User user stories
 
