@@ -203,13 +203,13 @@ Table 9: Atrellado business rules
 
 | Identifier | Name | Description |
 |-------------|----------|-----------------|
-| **TR01** | **Performance** | **The system response time should be less than 2 seconds in order to maintain the user’s attention.**  **The Atrellado system aims to be an effective tool for teams managing their projects, therefore a shorter response time allows users to spend less time in the site and dedicate themselves to more important tasks.** |
-| **TR02** | **Usability** | **The system should be easy to use.**  **The Atrellado system is designed to be used by people with varying degrees of technical experience, all ideally working together in a collaborative and coherent manner, so a very good usability is a critical requirement.** |
+| **TR01** | **Performance** | **The system response time should be less than 2 seconds in order to maintain the user’s attention.**<br>**The Atrellado system aims to be an effective tool for teams managing their projects, therefore a shorter response time allows users to spend less time in the site and dedicate themselves to more important tasks.** |
+| **TR02** | **Usability** | **The system should be easy to use.**<br>**The Atrellado system is designed to be used by people with varying degrees of technical experience, all ideally working together in a collaborative and coherent manner, so a very good usability is a critical requirement.** |
 | TR03 |  Security | The system should protect information from unauthorized access, through the use of verification and authentication systems. |
 | TR04 | Portability | The system server should run on various operating systems (Linux, Mac OS, etc.). |
 | TR05 | Accessibility | The system must ensure that everyone has access to the website, regardless of physical disabilities or the web browser used. |
 | TR06 | Availability | The system must be available 99 percent of the time in each 24-hour period. |
-| **TR07** | **Web application** | **The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP).**  **It is critical that the Atrellado system is easily accessible from anywhere without the need to install specific applications or software, adopting standard web technologies.** |
+| **TR07** | **Web application** | **The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP).**<br>**It is critical that the Atrellado system is easily accessible from anywhere without the need to install specific applications or software, adopting standard web technologies.** |
 | TR08 | Database| The PostgreSQL database management system must be used, with a version of 11 or higher. |
 | TR09 | Robustness | The system must be prepared to handle and continue operating when runtime errors occur. |
 | TR10 | Scalability | The system must be prepared to deal with the growth in the number of users and their actions. |
