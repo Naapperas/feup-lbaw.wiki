@@ -95,7 +95,7 @@ Table 3: Visitor user stories
 | US303 | View projects | high | As an Authenticated User, I want to view my projects, so that I can check what projects I’m working on and access them easily. |
 | US304 | View Profile | high | As an Authenticated User, I want to view my user profile, so that I can be aware of the information the system has related to my account (both public and private information). |
 | US305 | Edit Profile | high | As an Authenticated User, I want to edit my user profile, so that I can update the information the system has related to my account (both public and private information). |
-| US306 | General Search | As an Authenticated User, I want to be able to search all the information made available by the system, such as users and projects. |
+| US306 | General Search | medium |  As an Authenticated User, I want to be able to search all the information made available by the system, such as users and projects. |
 | US307 | Mark Projects as Favorites | medium | As an Authenticated User, I want to mark some of my projects as favorites, so that I can filter my projects and access them easily. |
 | US308 | Delete Account | medium | As an Authenticated User, I want to delete my account, so that I can delete all my information from the system. |
 | US309 | Profile Picture | medium | As an Authenticated User, I want to upload a profile picture, so that I can add a visual identification to my user profile. |
