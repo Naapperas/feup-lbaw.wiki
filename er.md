@@ -41,7 +41,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
 
 > For the Atrellado system the actors are represented in Figure 1 and described in Table 1.
 
-
+![LBAW-Actors](uploads/cc131531a0b04a2d714fff2bf0f844e8/LBAW-Actors.png)
 
 Figure 1: Atrellado actors
 
