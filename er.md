@@ -1,7 +1,5 @@
 # ER: Requirements Specification Component
 
-> Project vision.
-
 ## A1: Atrellado
 
 The Atrellado system is being developed by a small group of students as a product targeted at teams that want to manage projects effectively.
@@ -178,13 +176,6 @@ Table 8: Administrator user stories
 > For each subsection, a table containing identifiers, names, and descriptions for each requirement.
 
 
-
-
-
-
-
-
-
 #### 3.1. Business rules
 
 | Identifier | Name | Description |
@@ -196,7 +187,6 @@ Table 8: Administrator user stories
 | BR05 | Timestamps | All of the recorded timestamps reference either the past or the present moment (no dates/timestamps in the future) |
 
 Table 9: Atrellado business rules
-
 
 
 #### 3.2. Technical requirements
@@ -218,10 +208,6 @@ Table 9: Atrellado business rules
 Table 10: Atrellado technical requirements
 
 
-
-
-
-
 #### 3.3. Restrictions
 
 | Identifier | Name | Description |
@@ -239,20 +225,29 @@ Table 11: Atrellado project restrictions
 
 
 ### 1. Sitemap
-> The Sitemap shows the global structure of the web application. Each page is identified in the Sitemap and multiple instances of the same page are present as stacks
-
+![LBAW-Sitemap](uploads/bd7a656cddd2832242ed9af77b3c5ad5/LBAW-Sitemap.png)
+Figure 2: Atrellado Sitemap
 
 
 ### 2. Wireframes
 
-> Wireframes represent some main pages of the application.
+#### UI01: Homepage
 
+![LBAW-Homepage](uploads/699d2d496be64735ade7d7e02ba062ea/LBAW-Homepage.png)
 
+Figure 3: Homepage (Visitor on top, Authenticated User below)
 
-#### UIxx: Page Name
+#### UI11: Project Board
 
-#### UIxx: Page Name
+![LBAW-Project_Board](uploads/bbc266b733f885062ef0040c6e1f6801/LBAW-Project_Board.png)
 
+Figure 4: Project Board
+
+#### UI12: Project Forum
+
+![LBAW-ProjectForum](uploads/f71a1bbca9c9c73cf2112d78796299a2/LBAW-ProjectForum.png)
+
+Figure 5: Project message forum
 
 ---
 
