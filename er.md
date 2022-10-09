@@ -406,12 +406,28 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 <td>Search Tasks</td>
                 <td>high</td>
                 <td>
-                    As a Project Member, I want to be able search tasks so I can
+                    As a Project Member, I want to be able to search tasks so I can
                     easily track them and perform actions on them.
                 </td>
             </tr>
             <tr>
                 <td>US405</td>
+                <td>Group Tasks</td>
+                <td>high</td>
+                <td>
+                    As a Project Member, I want to be able to group tasks into logical partitions so contextually similar tasks are close together.
+                </td>
+            </tr>
+            <tr>
+                <td>US406</td>
+                <td>Add Tags toTasks</td>
+                <td>high</td>
+                <td>
+                    As a Project Member, I want to be able to add tags to tasks so I can append metadata to them or group them according to task type.
+                </td>
+            </tr>
+            <tr>
+                <td>US407</td>
                 <td>Manage Tasks</td>
                 <td>medium</td>
                 <td>
@@ -420,7 +436,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US406</td>
+                <td>US408</td>
                 <td>Assign Users to Tasks</td>
                 <td>medium</td>
                 <td>
@@ -430,7 +446,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US407</td>
+                <td>US409</td>
                 <td>Comment on Task</td>
                 <td>medium</td>
                 <td>
@@ -440,7 +456,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US408</td>
+                <td>US410</td>
                 <td>Leave Project</td>
                 <td>medium</td>
                 <td>
@@ -449,7 +465,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US409</td>
+                <td>US411</td>
                 <td>View Project Team</td>
                 <td>medium</td>
                 <td>
@@ -458,7 +474,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US410</td>
+                <td>US412</td>
                 <td>View Team Members’ Profiles</td>
                 <td>medium</td>
                 <td>
@@ -468,7 +484,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US411</td>
+                <td>US413</td>
                 <td>View Project Timeline</td>
                 <td>low</td>
                 <td>
@@ -477,7 +493,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US412</td>
+                <td>US414</td>
                 <td>Browse the Project Message Forum</td>
                 <td>low</td>
                 <td>
@@ -536,15 +552,6 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
             </tr>
             <tr>
                 <td>US504</td>
-                <td>Assign Task to Member</td>
-                <td>medium</td>
-                <td>
-                    As a Project Coordinator, I want to assign a task to a member,
-                    so that I can choose who is responsible for each task.
-                </td>
-            </tr>
-            <tr>
-                <td>US505</td>
                 <td>Remove Project Member</td>
                 <td>medium</td>
                 <td>
@@ -554,7 +561,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US506</td>
+                <td>US505</td>
                 <td>Archive Project</td>
                 <td>medium</td>
                 <td>
@@ -964,7 +971,8 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
 ## Revision history
 
 Changes made to the first submission:
-N/A
+- Added user stories for creating task groups and applying tags to tasks
+- Removed "Assign task to user" user story from Project Coordinators
 
 ---
 
