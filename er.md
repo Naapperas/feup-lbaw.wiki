@@ -203,6 +203,15 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                     I can authenticate myself into the system.
                 </td>
             </tr>
+            <tr>
+                <td>US303</td>
+                <td>Recover Password</td>
+                <td>low</td>
+                <td>
+                    As a Visitor (who has already registered itself), I want to recover my password, so that
+                    I can still login if I forget my password.
+                </td>
+            </tr>
         </tbody>
     </table>
     <figcaption>Table 3: Visitor user stories</figcaption>
@@ -309,15 +318,6 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
             </tr>
             <tr>
                 <td>US310</td>
-                <td>Recover Password</td>
-                <td>low</td>
-                <td>
-                    As an Authenticated User, I want to recover my password, so that
-                    I can still login if I forget my password.
-                </td>
-            </tr>
-            <tr>
-                <td>US311</td>
                 <td>Manage Project Invitation</td>
                 <td>low</td>
                 <td>
@@ -326,7 +326,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US312</td>
+                <td>US311</td>
                 <td>Accept Email Invitation</td>
                 <td>low</td>
                 <td>
@@ -336,7 +336,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US313</td>
+                <td>US312</td>
                 <td>View Personal Notifications</td>
                 <td>low</td>
                 <td>
@@ -346,7 +346,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US314</td>
+                <td>US313</td>
                 <td>Appeal for Unblock</td>
                 <td>low</td>
                 <td>
@@ -754,6 +754,13 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                     present moment (no dates/timestamps in the future)
                 </td>
             </tr>
+            <tr>
+                <td>BR06</td>
+                <td>Project Interaction</td>
+                <td>
+                    Only users which are members of a given project can perform modifying actions within that same project.
+                </td>
+            </tr>
         </tbody>
     </table>
     <figcaption>Table 9: Atrellado business rules</figcaption>
@@ -976,6 +983,8 @@ Changes made to the first submission:
 - Changed Editor role
 - Moved password recovery description to Visitors (A1)
 - Added ability to file reports and report viewing (A1)
+- Changed "Password Recovery" user story to "Visitor" (A2)
+- Added "Project Interaction" business rule (A2)
 
 ---
 
