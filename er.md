@@ -6,26 +6,26 @@ The Atrellado system is being developed by a small group of students as a produc
 
 The main goal of the project is to design and develop a system that can be used by teams to boost their efficiency in managing their products without the need to manually keep track of what needs or doesn’t need to be done.
 
-The system can be accessed by anonymous users, which are considered “visitors”, who can only see the main page with two buttons, namely “Sign In” and “Sign Up” which serve, respectively, for the user to login into the system or to create an account. (The buttons do not necessarily appear in that order.)
+The system can be accessed by anonymous users, which are considered “visitors”, who can see the main page with two buttons, namely “Sign In” and “Sign Up” which serve, respectively, for the user to login into the system or to create an account. In case they happen to have registered an account, they can, in case of loss, recover their password.
 
-Once the user logs into the system (at which point they become an “authenticated user”) they are presented with more information, like the projects they are a member of or the tasks that have been assigned to them. Authenticated users, since they already have an account in the system, can, in case of loss, recover their password. If they feel the system no longer suits their needs, they can delete their account. If an administrator happens to block an user’s account, they can issue an appeal to have their account unblocked.
+Once the user logs into the system, at which point they become an “authenticated user”, they are presented with more information, like the projects they are a member of or the tasks that have been assigned to them. If they feel the system no longer suits their needs, they can delete their account. If an administrator happens to block an user’s account, they can issue an appeal to have their account unblocked. In case the user finds some of the content of the platform offensive or not abiding by the platforms terms of use, they can file a report on that content, which can be a project, task comment or even another user.
 
 Authenticated users can create a new project on Atrellado, thus becoming its “project coordinator”, having access to more privileged information and actions to perform on their projects. They can also mark projects as a “favorite” so they are easier to find.
 
-Project coordinators can invite (mainly by email) other authenticated users to participate in a project and become a “project member” in doing so. A project member has access to all the private information about the project and, if the coordinator(s) choose so, can also become a coordinator itself. A project member can create and manage tasks, assign other members to complete a certain task, search tasks and complete a task, as well as write comments regarding the task’s contents.They can also leave a project or view a project’s team members/team members’ profiles.
+Project coordinators can invite other authenticated users to participate in a project and become a “project member” in doing so. A project member has access to all the private information about the project and, if the coordinator(s) choose so, can also become a coordinator itself. A project member can create and manage tasks, assign other members to complete a certain task, search tasks and complete a task, as well as write comments regarding the task’s contents.They can also leave a project or view a project’s team members/team members’ profiles.
 
-Besides these types of users, there is also going to be a special kind of user (distinct from the previously mentioned), namely, the “administrators”, whose only job is to moderate the platform so it is presented as a safe space for work, having complete access and modification privileges inside the system. They can search, view, edit and create user accounts, as well as block and unblock them. As a last resource, an administrator can also delete a user account. They can also browse projects and inspect project details to ascertain if the system’s rules are being respected.
+Besides these types of users, there is also going to be a special kind of user (distinct from the previously mentioned), namely, the “administrators”, whose only job is to moderate the platform so it is presented as a safe space for work, having complete access and modification privileges inside the system. They can search, view, edit and create user accounts, as well as block and unblock them. As a last resource, an administrator can also delete a user account. They can also browse projects and inspect project details to ascertain if the system’s rules are being respected. They have access to an administration area, which presents them reports made by users about projects/comments/other users and can act upon them.
 
-This application allows teams to manage their projects through the use of tasks (created by project members), which can be assigned to project members, organized into groups and tags and managed if needed to (change priority, labels, etc…). These groups and tags can represent different criteria, such as priority, progress stage, etc. A task can be in one group at a time and have multiple tags. Each task can have comments made by project members.
+This application allows teams to manage their projects through the use of tasks (created by project members), which can be assigned to project members, organized into groups and tags and managed if needed to. These groups and tags can represent different criteria, such as priority, progress stage, etc. A task can be in one group at a time and have multiple tags. Each task can have comments made by project members.
 Every project has a forum to allow project members to post messages and discuss many topics related to the project directly in the application. Post authors can edit or delete their posts.
 
-Most of the content in the system is searchable, leveraging the capabilities of full-text-search for a complete search experience throughout the website. Besides that, you can apply filters to your search so it fits your needs better. Optionally you can re-order your results.
+Most of the content in the system is searchable, such as projects, users or tasks, leveraging the capabilities of full-text-search for a complete search experience throughout the website. Besides that, you can apply filters to your search so it fits your needs better. Optionally you can re-order your results.
 
-Coordinators are responsible for managing project members and their actions (such as task creation/edition/completion, message posting in the project’s forum, etc) in the context of each project. Each project can have a single coordinator and multiple members. A user can belong to multiple projects at the same time.
+Coordinators are responsible for managing project members and their actions, such as task creation/edition/completion or message posting in the project’s forum, in the context of each project. Each project can have a single coordinator and multiple members. A user can belong to multiple projects at the same time.
 
 System events (task assignment, task completion, project invitation acceptance, project coordinator change) will result in a notification being sent to the people interested in that event or in the object/entity that generated such event.
 
-The platform will have an adaptive design, allowing users to have a pleasant browsing experience, regardless of the device (desktop, tablet or smartphone). The product will also provide easy navigation and an excellent overall user experience.
+The platform will have an adaptive design, allowing users to have a pleasant browsing experience, regardless of the device. The product will also provide easy navigation and an excellent overall user experience.
 
 ---
 
@@ -971,8 +971,11 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
 ## Revision history
 
 Changes made to the first submission:
-- Added user stories for creating task groups and applying tags to tasks
-- Removed "Assign task to user" user story from Project Coordinators
+- Added user stories for creating task groups and applying tags to tasks (A2)
+- Removed "Assign task to user" user story from Project Coordinators (A2)
+- Changed Editor role
+- Moved password recovery description to Visitors (A1)
+- Added ability to file reports and report viewing (A1)
 
 ---
 
@@ -980,5 +983,5 @@ GROUP2265, 05/10/2022
 
 * Beatriz Maia da Silva Cruz, up201905517@edu.fe.up.pt
 * João António Semedo Pereira, up202007145@edu.fe.up.pt
-* Nuno Afonso Anjos Pereira, up202007865@edu.fe.up.pt
-* Pedro Miguel Magalhães Nunes, up202004714@edu.fe.up.pt (Editor)
+* Nuno Afonso Anjos Pereira, up202007865@edu.fe.up.pt (Editor)
+* Pedro Miguel Magalhães Nunes, up202004714@edu.fe.up.pt
