@@ -60,6 +60,7 @@
 | R29                | UserNotified(<ins>id_user</ins> -> NormalUser, <ins>id_notification</ins> -> Notification)|
 | R30                | TopicTopicComment(<ins>id_topic</ins> -> Topic, <ins>id_topicComment</ins> -> TopicComment)|
 
+> Caption: UK = UNIQUE KEY, NN = NOT NULL, DF = DEFAULT, CK = CHECK  
 
 ### 2. Domains
 
@@ -74,14 +75,199 @@
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.  
 
-| **TABLE R01**   | User               |
-| --------------  | ---                |
-| **Keys**        | { id }, { email }  |
-| **Functional Dependencies:** |       |
-| FD0101          | id → {email, name} |
-| FD0102          | email → {id, name} |
-| ...             | ...                |
-| **NORMAL FORM** | BCNF               |
+| **TABLE R01**            	| User   |                                                   	
+| ---------------------------- | --------------------------------------------------------- |
+| **Keys**                 	| {id_user}, {email}         |                                    	
+| **Functional Dependencies:** |                                                      	|
+| FD0101                   	| {id_user} → {email, name, password, blocked, image_path, is_admin} |
+| FD0102                   	| email → {id_user, name, password, blocked, image_path, is_admin}|
+| **NORMAL FORM**          	| BCNF                                                 	|
+
+| **TABLE R02**            	| Project                                          	|
+| ---------------------------- | -------------------------------------------------------- |
+| **Keys**                 	| {id_project}                                        	|
+| **Functional Dependencies:** |                                    	|
+| FD0201                   	| {id_project} → {name, creation_date, last_modification_date, archived} |
+| **NORMAL FORM**          	| BCNF                                        	|
+
+| **TABLE R03**            	| ProjectInvitation             	|
+| ---------------------------- | --------------------------------- |
+| **Keys**                 	| {id_projectInvitation}                          	|
+| **Functional Dependencies:** |                               	|
+| FD0301                   	| {id_projectInvitation} → {expiration_date} |
+| **NORMAL FORM**          	| BCNF                          	|
+
+| **TABLE R04**            	| ProjectTimelineAction                	|
+| ---------------------------- | ---------------------------------------- |
+| **Keys**                 	| {id_ProjectTimeline}                                 	|
+| **Functional Dependencies:** |                                      	|
+| FD0401                   	| {id_ProjectTimeline} → {timestamp, description} |
+| **NORMAL FORM**          	| BCNF                                 	|
+
+| **TABLE R05**            	| TaskGroup                        	|
+| ---------------------------- | -------------------------------------------- |
+| **Keys**                 	| {id_taskGroup}                          	|
+| **Functional Dependencies:** |                                             	|
+| FD0501                   	| {id_taskGroup} → {name, description, creation_date} |
+| **NORMAL FORM**          	| BCNF                                	|
+
+| **TABLE R06**            	| Task                                   	|
+| ---------------------------- | -------------------------------------------------------- |
+| **Keys**                 	| {id_task}                                     	|
+| **Functional Dependencies:** |                                             	|
+| FD0601                   	| {id_task} → {name, description, creation_date, state} |
+| **NORMAL FORM**          	| BCNF                                               	|
+
+| **TABLE R07**            	| TaskComment                                          	|
+| ---------------------------- | -------------------------------------------------------- |
+| **Keys**                 	| {id_taskComment}                                                 	|
+| **Functional Dependencies:** |                                                      	|
+| FD0701                   	| {id_taskComment} → {content, creation_date} |
+| **NORMAL FORM**          	| BCNF                                                 	|
+
+| **TABLE R08**            	| TaskTag                            	|
+| ---------------------------- | ---------------------------------- |
+| **Keys**                 	| {id_taskTag}                           	|
+| **Functional Dependencies:** |                                	|
+| FD0801                   	| {id_taskTag} → {title, description, color} |
+| **NORMAL FORM**          	| BCNF                           	|
+
+| **TABLE R09**            	| Topic                                    	|
+| ---------------------------- | ---------------------------------------- |
+| **Keys**                 	| {id_topic}                                    	|
+| **Functional Dependencies:** |            |                                                    	
+| FD0901                   	| {id_topic} → {title, content, creation_date, edit_date} |
+| **NORMAL FORM**          	| BCNF |                                                           	
+
+| **TABLE R10**            	| TopicComment         |                                        	
+| ---------------------------- | ----------------------------------------- |
+| **Keys**                 	| {id_topicComment}                                   	|
+| **Functional Dependencies:** |                                    	|
+| FD1001                   	| {id_topicComment} → {content, creation_date, edit_date} |
+| **NORMAL FORM**          	| BCNF                                                         	|
+
+| **TABLE R11**            	| Notification                                        	|
+| ---------------------------- | ------------------------------------------ |
+| **Keys**                 	| {id_notification}                     	|
+| **Functional Dependencies:** |                                                	|
+| FD1101                   	| {id_notification} → {creation_date, type} |
+| **NORMAL FORM**          	| BCNF                          	|
+
+| **TABLE R12**            	| Report                                    	|
+| ---------------------------- | --------------------------------------------- |
+| **Keys**                 	| {id_report}                                      	|
+| **Functional Dependencies:** |                                           	|
+| FD1201                   	| {id_report} → {creation_date, reason} |
+| **NORMAL FORM**          	| BCNF                                      	|
+
+| **TABLE R13**            	| ProjectMember                               	|
+| ---------------------------- | ----------------------------------------------- |
+| **Keys**                 	| {id_user, id_project}                             	|
+| **Functional Dependencies:** |  <em>none</em>    	    |
+| **NORMAL FORM**          	| BCNF                                        	|
+
+| **TABLE R14**            	| TaskAssignee |
+| ---------------------------- | ------------ |
+| **Keys**                 	| {id_user, id_task} |
+| **Functional Dependencies:** | <em>none</em>   	|
+| **NORMAL FORM**          	| BCNF     	|
+
+| **TABLE R15**            	| Task_TaskTag 	|
+| ---------------------------- | ----------- |
+| **Keys**                 	| {id_task, id_tasktag} |
+| **Functional Dependencies:** | <em>none</em>  	|
+| **NORMAL FORM**          	| BCNF    	|
+
+| **TABLE R16** | ReportCreator | 
+| -------------| ----------------	|
+| **Keys** | {id_report, id_user} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCNF |
+
+| **TABLE R17** | ProjectInvitationCreator | 
+| -------------| ----------------	|
+| **Keys** | {id_projectInvitation, id_user} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCNF |
+
+| **TABLE R18** | ProjectCoordinator | 
+| -------------| ----------------	|
+| **Keys** | {id_user, id_project} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCNF |
+
+| **TABLE R19** | TopicAuthor | 
+| -------------| ----------------	|
+| **Keys** | {id_topic, id_user} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCNF |
+
+| **TABLE R20** | TopicCommentAuthor | 
+| -------------| ----------------	|
+| **Keys** | {id_user, id_topidComment} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCNF |
+
+| **TABLE R21** | ProjectInvitationProject | 
+| -------------| ----------------	|
+| **Keys** | {id_project, id_projectInvitation} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCNF |
+
+| **TABLE R22** | ProjectFavorite | 
+| -------------| ----------------	|
+| **Keys** | {id_user, id_project} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCNF |
+
+| **TABLE R23** | ProjectHappenedIn | 
+| -------------| ----------------	|
+| **Keys** | {id_project, id_projectTimelineAction} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCN |
+
+| **TABLE R24** | ProjectTaskGroup | 
+| -------------| ----------------	|
+| **Keys** | {id_project, id_taskGroup} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCN |
+
+| **TABLE R25** | TaskTaskComment | 
+| -------------| ----------------	|
+| **Keys** | {id_task, id_taskComment} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCN |
+
+| **TABLE R26** | TaskTaskGroup | 
+| -------------| ----------------	|
+| **Keys** | {id_task, id_taskGroup} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCN |
+
+| **TABLE R27** | TaskCommentAuthor | 
+| -------------| ----------------	|
+| **Keys** | {id_user, id_taskComment} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCN |
+
+| **TABLE R28** | TaskCreator | 
+| -------------| ----------------	|
+| **Keys** | {id_task, id_user} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCN |
+
+| **TABLE R29** | UserNotified | 
+| -------------| ----------------	|
+| **Keys** | {id_user, id_notification} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCN |
+
+| **TABLE R30** | TopicTopicComment | 
+| -------------| ----------------	|
+| **Keys** | {id_topic, id_topicComment} |
+| **Functional Dependencies:** | <em>none</em> |
+| ** NORMAL FLOW** | BCN |
+
 
 > If necessary, description of the changes necessary to convert the schema to BCNF.  
 > Justification of the BCNF.  
