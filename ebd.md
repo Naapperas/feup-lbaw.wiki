@@ -66,10 +66,12 @@
 
 > The specification of additional domains can also be made in a compact form, using the notation:  
 
-| Domain Name | Domain Specification           |
-| ----------- | ------------------------------ |
-| Today	      | DATE DEFAULT CURRENT_DATE      |
-| Priority    | ENUM ('High', 'Medium', 'Low') |
+| Domain Name | Domain Specification                         	|
+| ----------- | ------------------------------------------------ |
+| Today   	| DATE DEFAULT CURRENT_DATE                    	|
+| TaskState      | ENUM ('CREATED', 'MEMBER_ASSIGNED', 'COMPLETED') |
+| Types            | ENUM(‘GroupNotification’, ‘ProjectNotification’, ‘TopicNotification’, ‘TopicCommentNotification’, ‘InvitationNotification’)|
+
 
 ### 3. Schema validation
 
