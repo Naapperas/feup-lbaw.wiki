@@ -167,6 +167,14 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                     touch with the platform creators.
                 </td>
             </tr>
+            <tr>
+                <td>US106</td>
+                <td>File Report</td>
+                <td>medium</td>
+                <td>
+                    As a User, I want to be able to file a report about content that I find offensive or that does not abide to the platform's terms of service.
+                </td>
+            </tr>
         </tbody>
     </table>
     <figcaption>Table 2: User user stories</figcaption>
@@ -691,6 +699,14 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                     system, so that they are permanently removed from the site.
                 </td>
             </tr>
+            <tr>
+                <td>US707</td>
+                <td>Check Reports</td>
+                <td>medium</td>
+                <td>
+                    As an Administrator, I want to be able to check all the reports that have been made in order to correctly moderate the platform.
+                </td>
+            </tr>
         </tbody>
     </table>
     <figcaption>Table 8: Administrator user stories</figcaption>
@@ -985,6 +1001,7 @@ Changes made to the first submission:
 - Added ability to file reports and report viewing (A1)
 - Changed "Password Recovery" user story to "Visitor" (A2)
 - Added "Project Interaction" business rule (A2)
+- Added ability to file reports and report viewing (A2)
 
 ---
 
