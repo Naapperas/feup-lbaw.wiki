@@ -30,35 +30,36 @@
 
 | Relation reference | Relation Compact Notation |                                                                                             
 | ------------------ | -------------------------------------------------------------------------------------- |
-| R01            	| User(<ins>id_user</ins>, name **NN**, email **NN UK**, password **NN**, blocked **NN**, image_path **NN**, is_admin **NN**) |                                                                  | R02            	| Project(<ins>id_project</ins>, name **NN**, creation_date **NN**, last_modification_date **NN**, archived **NN**, id_taskGroup → TaskGroup **NN**)|
+| R01            	| User(<ins>id_user</ins>, name **NN**, email **NN UK**, password **NN**, blocked **NN**, image_path **NN**, is_admin **NN**) |                                                                  | R02            	| Project(<ins>id_project</ins>, name **NN**, creation_date **NN**, last_modification_date **NN**, archived **NN**, id_user → Users **NN**)|
 | R03            	| ProjectInvitation (<ins>id_projectInvitation</ins>, expiration_date **NN**, id_user → NormalUser **NN**, id_project -> Project **NN**)|
 | R04            	| ProjectTimelineAction (<ins>id_projectTimeline</ins>, timestamp **NN**, description **NN**, id_project → Project **NN**) |
 | R05            	| TaskGroup(<ins>id_taskGroup</ins>, name **NN**, description, creation_date **NN**, id_project → Project **NN**)|
-| R06            	| Task	(<ins>id_task</ins>, name **NN**, description **NN**, creation_date **NN**, state **NN CK** state **IN** TaskState, id_user → NormalUser **NN**, id_taskTag → TaskTag **NN**, id_taskGroup → TaskGroup **NN**)|
-| R07            	| TaskComment (<ins>id_taskComment</ins>, content **NN**, creation_date **NN**, id_user→ NormalUser **NN**, id_task → Task **NN**) |
+| R06            	| Task	(<ins>id_task</ins>, name **NN**, description **NN**, creation_date **NN**, state **NN CK** state **IN** TaskState, id_user → User **NN**, id_taskTag → TaskTag **NN**, id_taskGroup → TaskGroup **NN**)|
+| R07            	| TaskComment (<ins>id_taskComment</ins>, content **NN**, creation_date **NN**, id_user→ User **NN**, id_task → Task **NN**) |
 | R08            	| TaskTag (<ins>id_taskTag</ins>, title **NN**, description, color **NN**, id_task -> Task **NN**)|
-| R09            	| Topic 	(<ins>id_topic</ins>, title **NN**, content **NN**, creation_date **NN**, edit_date **NN**, id_user → NormalUser **NN**, id_project → Project **NN**)|
-| R10            	| TopicComment (<ins>id_topicComment</ins>, content **NN**, creation_date **NN**, edit_date **NN**, id_topic → Topic **NN**, id_user → NormalUser **NN**)|
-| R11            	| Notification (<ins>id_notification</ins>, creation_date **NN**, type **NN CK** type **IN** Types, id_user → NormalUser **NN**) |
-| R12            	| Report (<ins>id_report</ins>, creation_date **NN**, reason **NN**, project → Project **NN**, id_user → NormalUser **NN**, id_reportableEntity -> reportableEntity **NN**) |
-| R13            	| ProjectMember (<ins>id_user</ins> → NormalUser, <ins>id_project</ins> → Project)|
-| R14            	| TaskAssignee  (<ins>id_user</ins> → NormalUser, <ins>id_task</ins> → Task)|
+| R09            	| Topic 	(<ins>id_topic</ins>, title **NN**, content **NN**, creation_date **NN**, edit_date **NN**, id_user → User **NN**, id_project → Project **NN**)|
+| R10            	| TopicComment (<ins>id_topicComment</ins>, content **NN**, creation_date **NN**, edit_date **NN**, id_topic → Topic **NN**, id_user → User **NN**)|
+| R11            	| Notification (<ins>id_notification</ins>, creation_date **NN**, type **NN CK** type **IN** Types, id_user → User **NN**) |
+| R12            	| Report (<ins>id_report</ins>, creation_date **NN**, reason **NN**, project → Project , id_user → User) |
+| R13            	| ProjectMember (<ins>id_user</ins> → User, <ins>id_project</ins> → Project)|
+| R14            	| TaskAssignee  (<ins>id_user</ins> → User, <ins>id_task</ins> → Task)|
 | R15            	| Task_TaskTag (<ins>id_task</ins> → Task, <ins>id_taskTag</ins> → TaskTag)|
-| R16               | ReportCreator(<ins>id_report</ins> -> Report, <ins>id_user</ins> -> NormalUser)|
-| R17                | ProjectInvitationCreator(<ins>id_projectInvitation</ins> -> ProjectInvitation, <ins>id_user</ins> -> NormalUser)|
-| R18                | ProjectCoordinator(<ins>id_project</ins> -> Project, <ins>id_user</ins> -> NormalUser)| 
-| R19                | TopicAuthor(<ins>id_topic</ins> -> Topic, <ins> id_user</ins> -> NormalUser)|
-| R20                | TopicCommentAuthor(<ins>id_opicComment</ins> -> TopicComment,  <ins>id_user</ins> -> NormalUser)|
+| R16               | ReportCreator(<ins>id_report</ins> -> Report, <ins>id_user</ins> -> User)|
+| R17                | ProjectInvitationCreator(<ins>id_projectInvitation</ins> -> ProjectInvitation, <ins>id_user</ins> -> User)|
+| R18                | ProjectCoordinator(<ins>id_project</ins> -> Project, <ins>id_user</ins> -> User)| 
+| R19                | TopicAuthor(<ins>id_topic</ins> -> Topic, <ins> id_user</ins> -> User)|
+| R20                | TopicCommentAuthor(<ins>id_opicComment</ins> -> TopicComment,  <ins>id_user</ins> -> User)|
 | R21                | ProjectProjectInvitation(<ins>id_projectInvitaion</ins> -> ProjectInvitation, <ins>id_project</ins> -> Project)|
-| R22                | ProjectFavorite(<ins>project</ins> -> Project, <ins>id_user</ins> -> NormalUser)|
+| R22                | ProjectFavorite(<ins>project</ins> -> Project, <ins>id_user</ins> -> User)|
 | R23                | ProjectHappenedIn(<ins>id_project</ins> -> Project, <ins>id_projectTimelineAction</ins> -> ProjectTimelineAction)|
 | R24                | ProjectTaskGroup(<ins>id_project  -> Project</ins>, <ins>id_taskGroup</ins> -> TaskGroup)|
 | R25                | TaskTaskComment(<ins>id_task</ins> -> Task, <ins>id_taskComment</ins> -> TaskComment)|
 | R26                | TaskTaskGroup(<ins>id_taskGroup</ins> -> TaskGroup, <ins>id_task</ins> -> Task)|
-| R27                | TaskCommentAuthor(<ins>id_taskComment</ins> -> TaskCommnet, <ins>id_user</ins> -> NormalUser)|
-| R28                | TaskCreator(<ins>id_task</ins> -> Task, <ins>id_user</ins> -> NormalUser)|        
+| R27                | TaskCommentAuthor(<ins>id_taskComment</ins> -> TaskCommnet, <ins>id_user</ins> -> User)|
+| R28                | TaskCreator(<ins>id_task</ins> -> Task, <ins>id_user</ins> -> User)|        
 | R29                | UserNotified(<ins>id_user</ins> -> NormalUser, <ins>id_notification</ins> -> Notification)|
 | R30                | TopicTopicComment(<ins>id_topic</ins> -> Topic, <ins>id_topicComment</ins> -> TopicComment)|
+
 
 > Caption: UK = UNIQUE KEY, NN = NOT NULL, DF = DEFAULT, CK = CHECK  
 
