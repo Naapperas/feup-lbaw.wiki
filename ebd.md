@@ -185,12 +185,24 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
 > A study of the predicted system load (database load).
 > Estimate of tuples at each relation.
 
-| **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** |
-| ---------------------- | ----------------- | ---------------------- | -------------------- |
-| R01                    | Table1            | units                  | dozens               | hundreds | etc | order per time   |
-| R02                    | Table2            | units                  | dozens               | hundreds | etc | dozens per month |
-| R03                    | Table3            | units                  | dozens               | hundreds | etc | hundreds per day |
-| R04                    | Table4            | units                  | dozens               | hundreds | etc | no growth        |
+| **Relation reference** | **Relation Name** | **Order of magnitude**        | **Estimated growth** |
+| ------------------ | ------------- | ------------------------- | -------- |
+| R01 | User | thousands | tens per day |
+| R02 | Project | thousands | dozens per month |
+| R03 | ProjectInvitation | thousands | hundreds per month |
+| R04 | ProjectTimelineAction | hundreds of thousands | thousands per day |
+| R05 | TaskGroup | thousands | dozens per month |
+| R06 | Task | tens of thousands | dozens per day |
+| R07 | TaskComment | hundreds of thousands | hundreds per day |
+| R08 | Tag | thousands | dozens per month |
+| R09 | Topic | thousands | dozens per month |
+| R10 | TopicComment | tens of thousands | hundreds per month |
+| R11 | Notification | tens of thousands | hundreds per day |
+| R12 | Report | dozens | units per day |
+| R13 | ProjectMember | tens of thousands | hundreds per month |
+| R14 | TaskAssignee | tens of thousands | dozens per day |
+| R15 | TaskTag | tens of thousands | dozens per day |
+
 
 
 ### 2. Proposed Indices
