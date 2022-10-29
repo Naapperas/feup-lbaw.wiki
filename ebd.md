@@ -35,15 +35,15 @@
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | R01                | user                    (<ins>id</ins>, name **NN**, email **NN UK**, password **NN**, blocked **NN DF** False, is_admin **NN DF** False)                                                                                                                                                               |
 | R02                | project                 (<ins>id</ins>, name **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, last_modification_date **CK** last_modification_date ≤ Today, archived **NN DF** False, coordinator → user **NN**)                                                                     |
-| R03                | project_invitation      (<ins>id</ins>, expiration_date **NN**, creator → user **NN**, project → project **NN**)                                                                                                                                                                                        |
+| R03                | project_invitation      (<ins>id</ins>, creator → user **NN**, project → project **NN**)                                                                                                                                                                                        |
 | R04                | project_timeline_action (<ins>id</ins>, timestamp **NN DF** Today **CK** timestamp ≤ Today, description **NN**, project → project **NN**)                                                                                                                                                               |
 | R05                | task_group              (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, position **NN**, project → project **NN**, (position, project) **UK**)                                                                                                    |
 | R06                | task                    (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, state **NN CK** state **IN** task_state, creator → user **NN**, position **NN**, group → task_group **NN**, (position, group) **UK**) |
 | R07                | task_comment            (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, task → task **NN**)                                                                                                       |
 | R08                | tag                     (<ins>id</ins>, title **NN**, description, color **NN**, project -> Project **NN**)                                                                                                                                                                                             |
-| R09                | topic                   (<ins>id</ins>, title **NN**, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, project → project **NN**)                                                                                   |
-| R10                | topic_comment           (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, topic → topic **NN**, author → user **NN**)                                                                                                     |
-| R11                | notification            (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, dismissed **NN DF** False, user → user **NN**, invitation → invitation, topic → topic, topic_comment → topic_comment, task → task, task_comment → task_comment, project → project)                  |
+| R09                | thread                   (<ins>id</ins>, title **NN**, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, project → project **NN**)                                                                                   |
+| R10                | thread_comment           (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, thread → thread **NN**, author → user **NN**)                                                                                                     |
+| R11                | notification            (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, dismissed **NN DF** False, user → user **NN**, invitation → invitation, thread → thread, thread_comment → thread_comment, task → task, task_comment → task_comment, project → project)                  |
 | R12                | report                  (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, reason **NN**, project → project, user → user, creator → user **NN**, **CK** project **NN XOR** user **NN**)                                                                                        |
 | R13                | project_member          (<ins>user</ins> → user, <ins>project</ins> → project, is_favorite **NN DF** False)                                                                                                                                                                                             |
 | R14                | task_assignee           (<ins>user</ins> → user, <ins>task</ins> → task)                                                                                                                                                                                                                                |
@@ -83,7 +83,7 @@
 | ---------------------------- | ------------------------------------------ |
 | **Keys**                     | {id}                                       |
 | **Functional Dependencies:** |                                            |
-| FD0301                       | {id} → {expiration_date, creator, project} |
+| FD0301                       | {id} → {creator, project} |
 | **NORMAL FORM**              | BCNF                                       |
 
 | **TABLE R04**                | project_timeline_action                  |
@@ -123,26 +123,26 @@
 | FD0801                       | {id} → {title, description, color, project} |
 | **NORMAL FORM**              | BCNF                                        |
 
-| **TABLE R09**                | topic                                                              |
-| ---------------------------- | ------------------------------------------------------------------ |
-| **Keys**                     | {id}                                                               |
-| **Functional Dependencies:** |                                                                    |
-| FD0901                       | {id} → {title, content, creation_date, edit_date, author, project} |
-| **NORMAL FORM**              | BCNF                                                               |
+| **TABLE R09**                | thread                                                              |
+| ---------------------------- | ------------------------------------------------------------------- |
+| **Keys**                     | {id}                                                                |
+| **Functional Dependencies:** |                                                                     |
+| FD0901                       | {id} → {title, content, creation_date, edit_date, author, project}  |
+| **NORMAL FORM**              | BCNF                                                                |
 
-| **TABLE R10**                | topic_comment                                             |
-| ---------------------------- | --------------------------------------------------------- |
-| **Keys**                     | {id}                                                      |
-| **Functional Dependencies:** |                                                           |
-| FD1001                       | {id} → {content, creation_date, edit_date, topic, author} |
-| **NORMAL FORM**              | BCNF                                                      |
+| **TABLE R10**                | thread_comment                                             |
+| ---------------------------- | ---------------------------------------------------------- |
+| **Keys**                     | {id}                                                       |
+| **Functional Dependencies:** |                                                            |
+| FD1001                       | {id} → {content, creation_date, edit_date, thread, author} |
+| **NORMAL FORM**              | BCNF                                                       |
 
-| **TABLE R11**                | notification                                                                                           |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Keys**                     | {id}                                                                                                   |
-| **Functional Dependencies:** |                                                                                                        |
-| FD1101                       | {id} → {creation_date, dismissed, user, invitation, topic, topic_comment, task, task_comment, project} |
-| **NORMAL FORM**              | BCNF                                                                                                   |
+| **TABLE R11**                | notification                                                                                             |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Keys**                     | {id}                                                                                                     |
+| **Functional Dependencies:** |                                                                                                          |
+| FD1101                       | {id} → {creation_date, dismissed, user, invitation, thread, thread_comment, task, task_comment, project} |
+| **NORMAL FORM**              | BCNF                                                                                                     |
 
 | **TABLE R12**                | report                                                 |
 | ---------------------------- | ------------------------------------------------------ |
@@ -193,8 +193,8 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
 | R06                    | task                    | 100k                   | 10 / day             |
 | R07                    | task_comment            | 100k                   | 10 / day             |
 | R08                    | tag                     | 1k                     | 10 / month           |
-| R09                    | topic                   | 1k                     | 10 / month           |
-| R10                    | topic_comment           | 10k                    | 1 / day              |
+| R09                    | thread                  | 1k                     | 10 / month           |
+| R10                    | thread_comment          | 10k                    | 1 / day              |
 | R11                    | notification            | 100k                   | 100 / day            |
 | R12                    | report                  | 100                    | 1 / month            |
 | R13                    | project_member          | 10k                    | 10 / day             |
@@ -266,7 +266,7 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
 
 > The complete database creation must be included here and also as a script in the repository.
 
-```postgresql
+```pgsql
 DROP TABLE IF EXISTS
     user_profile,
     project,
@@ -276,8 +276,8 @@ DROP TABLE IF EXISTS
     task,
     task_comment,
     tag,
-    topic,
-    topic_comment,
+    thread,
+    thread_comment,
     notification,
     report,
     project_member,
@@ -375,7 +375,7 @@ CREATE TABLE tag (
     FOREIGN KEY (project) REFERENCES project
 );
 
-CREATE TABLE topic (
+CREATE TABLE thread (
     id SERIAL PRIMARY KEY,
     title TEXT NOT NULL,
     content TEXT NOT NULL,
@@ -387,14 +387,14 @@ CREATE TABLE topic (
     FOREIGN KEY (project) REFERENCES project
 );
 
-CREATE TABLE topic_comment (
+CREATE TABLE thread_comment (
     id SERIAL PRIMARY KEY,
     content TEXT NOT NULL,
     creation_date TODAY NOT NULL,
     edit_date TIMESTAMP CHECK (edit_date <= CURRENT_TIMESTAMP),
-    topic INTEGER NOT NULL,
+    thread INTEGER NOT NULL,
     author INTEGER NOT NULL,
-    FOREIGN KEY (topic) REFERENCES topic,
+    FOREIGN KEY (thread) REFERENCES thread,
     FOREIGN KEY (author) REFERENCES user_profile
 );
 
@@ -404,15 +404,15 @@ CREATE TABLE notification (
     dismissed BOOLEAN NOT NULL DEFAULT FALSE,
     user_profile INTEGER NOT NULL,
     invitation INTEGER,
-    topic INTEGER,
-    topic_comment INTEGER,
+    thread INTEGER,
+    thread_comment INTEGER,
     task INTEGER,
     task_comment INTEGER,
     project INTEGER,
     FOREIGN KEY (user_profile) REFERENCES user_profile,
     FOREIGN KEY (invitation) REFERENCES project_invitation,
-    FOREIGN KEY (topic) REFERENCES topic,
-    FOREIGN KEY (topic_comment) REFERENCES topic_comment,
+    FOREIGN KEY (thread) REFERENCES thread,
+    FOREIGN KEY (thread_comment) REFERENCES thread_comment,
     FOREIGN KEY (task) REFERENCES task,
     FOREIGN KEY (task_comment) REFERENCES task_comment,
     FOREIGN KEY (project) REFERENCES project
