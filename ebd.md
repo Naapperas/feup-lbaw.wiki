@@ -287,7 +287,7 @@ BEGIN
 			setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task))), 'C')
 		) WHERE id = (SELECT id FROM curr_task);  
     END IF;
-    
+
     -- cleanup
     DROP TABLE IF EXISTS curr_task;
 
@@ -412,6 +412,33 @@ CREATE TRIGGER reorder_tasks
     FOR EACH ROW
     WHEN (pg_trigger_depth() = 0)
     EXECUTE FUNCTION reorder_tasks();
+</code></pre></td></tr>
+</table>
+
+<table>
+<tr><th>Trigger</th><td>TRIGGER03</td></tr>
+<tr><th>Description</th><td>Raise an error if trying to add a tag to a task that is not of the same project</td></tr>
+<tr><th colspan="2">SQL Code</th></tr>
+<tr><td colspan="2"><pre lang="sql"><code>DROP TRIGGER IF EXISTS invalid_task_tag ON task_tag;
+CREATE TRIGGER invalid_task_tag
+    BEFORE INSERT ON task_tag
+    WHEN (
+            SELECT p.id 
+            FROM tag 
+            JOIN project p ON tag.project = p.id 
+            WHERE tag.id = NEW.tag
+        ) 
+        <>
+        (
+            SELECT p.id 
+            FROM task 
+            JOIN task_group ON task.task_group = task_group.id 
+            JOIN project p ON task_group.project = p.id 
+            WHERE task.id = NEW.task
+        )
+    BEGIN
+        RAISE EXCEPTION "Cannot apply tag to task of another project!"
+    END
 </code></pre></td></tr>
 </table>
 
