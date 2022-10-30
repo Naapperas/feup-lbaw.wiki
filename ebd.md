@@ -35,15 +35,15 @@
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | R01                | user                    (<ins>id</ins>, name **NN**, email **NN UK**, password **NN**, blocked **NN DF** False, is_admin **NN DF** False)                                                                                                                                                               |
 | R02                | project                 (<ins>id</ins>, name **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, last_modification_date **CK** last_modification_date ≤ Today, archived **NN DF** False, coordinator → user **NN**)                                                                     |
-| R03                | project_invitation      (<ins>id</ins>, creator → user **NN**, project → project **NN**)                                                                                                                                                                                        |
+| R03                | project_invitation      (<ins>id</ins>, creator → user **NN**, project → project **NN**)                                                                                                                                                                                                                |
 | R04                | project_timeline_action (<ins>id</ins>, timestamp **NN DF** Today **CK** timestamp ≤ Today, description **NN**, project → project **NN**)                                                                                                                                                               |
 | R05                | task_group              (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, position **NN**, project → project **NN**, (position, project) **UK**)                                                                                                    |
 | R06                | task                    (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, state **NN CK** state **IN** task_state, creator → user **NN**, position **NN**, group → task_group **NN**, (position, group) **UK**) |
 | R07                | task_comment            (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, task → task **NN**)                                                                                                       |
 | R08                | tag                     (<ins>id</ins>, title **NN**, description, color **NN**, project -> Project **NN**)                                                                                                                                                                                             |
-| R09                | thread                   (<ins>id</ins>, title **NN**, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, project → project **NN**)                                                                                   |
-| R10                | thread_comment           (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, thread → thread **NN**, author → user **NN**)                                                                                                     |
-| R11                | notification            (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, dismissed **NN DF** False, user → user **NN**, invitation → invitation, thread → thread, thread_comment → thread_comment, task → task, task_comment → task_comment, project → project)                  |
+| R09                | thread                   (<ins>id</ins>, title **NN**, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, project → project **NN**)                                                                                  |
+| R10                | thread_comment           (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, thread → thread **NN**, author → user **NN**)                                                                                                  |
+| R11                | notification            (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, dismissed **NN DF** False, user → user **NN**, invitation → invitation, thread → thread, thread_comment → thread_comment, task → task, task_comment → task_comment, project → project)              |
 | R12                | report                  (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, reason **NN**, project → project, user → user, creator → user **NN**, **CK** project **NN XOR** user **NN**)                                                                                        |
 | R13                | project_member          (<ins>user</ins> → user, <ins>project</ins> → project, is_favorite **NN DF** False)                                                                                                                                                                                             |
 | R14                | task_assignee           (<ins>user</ins> → user, <ins>task</ins> → task)                                                                                                                                                                                                                                |
@@ -79,12 +79,12 @@
 | FD0201                       | {id} → {name, creation_date, last_modification_date, archived, coordinator} |
 | **NORMAL FORM**              | BCNF                                                                        |
 
-| **TABLE R03**                | project_invitation                         |
-| ---------------------------- | ------------------------------------------ |
-| **Keys**                     | {id}                                       |
-| **Functional Dependencies:** |                                            |
+| **TABLE R03**                | project_invitation        |
+| ---------------------------- | ------------------------- |
+| **Keys**                     | {id}                      |
+| **Functional Dependencies:** |                           |
 | FD0301                       | {id} → {creator, project} |
-| **NORMAL FORM**              | BCNF                                       |
+| **NORMAL FORM**              | BCNF                      |
 
 | **TABLE R04**                | project_timeline_action                  |
 | ---------------------------- | ---------------------------------------- |
@@ -123,12 +123,12 @@
 | FD0801                       | {id} → {title, description, color, project} |
 | **NORMAL FORM**              | BCNF                                        |
 
-| **TABLE R09**                | thread                                                              |
-| ---------------------------- | ------------------------------------------------------------------- |
-| **Keys**                     | {id}                                                                |
-| **Functional Dependencies:** |                                                                     |
-| FD0901                       | {id} → {title, content, creation_date, edit_date, author, project}  |
-| **NORMAL FORM**              | BCNF                                                                |
+| **TABLE R09**                | thread                                                             |
+| ---------------------------- | ------------------------------------------------------------------ |
+| **Keys**                     | {id}                                                               |
+| **Functional Dependencies:** |                                                                    |
+| FD0901                       | {id} → {title, content, creation_date, edit_date, author, project} |
+| **NORMAL FORM**              | BCNF                                                               |
 
 | **TABLE R10**                | thread_comment                                             |
 | ---------------------------- | ---------------------------------------------------------- |
@@ -236,10 +236,62 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
  
 > User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.  
 
-| **Trigger**     | TRIGGER01                                                               |
-| --------------- | ----------------------------------------------------------------------- |
-| **Description** | Trigger description, including reference to the business rules involved |
-| `SQL code`      |                                                                         |
+<table>
+<tr><th>Trigger</th><td>TRIGGER01</td></tr>
+<tr><th>Description</th><td>Adjusts the order of all task groups within a project when one of them is changed.</td></tr>
+<tr><th colspan="2">SQL Code</th></tr>
+<tr><td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION reorder_task_groups() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    UPDATE task_group
+        SET position = position + SIGN(OLD.position - NEW.position)
+        WHERE id <> OLD.id AND position BETWEEN SYMMETRIC OLD.position AND NEW.position;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS reorder_task_groups ON task_group;
+CREATE TRIGGER reorder_task_groups
+    BEFORE UPDATE OF position ON task_group
+    FOR EACH ROW
+    EXECUTE FUNCTION reorder_task_groups();
+</code></pre></td></tr>
+</table>
+
+<table>
+<tr><th>Trigger</th><td>TRIGGER02</td></tr>
+<tr><th>Description</th><td>Adjusts the order of all tasks within a task group or across task groups when one of them is changed.</td></tr>
+<tr><th colspan="2">SQL Code</th></tr>
+<tr><td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION reorder_tasks() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF OLD.task_group = NEW.task_group THEN
+        UPDATE task
+            SET position = position + SIGN(OLD.position - NEW.position)
+            WHERE id <> OLD.id AND task_group = OLD.task_group
+            AND position BETWEEN SYMMETRIC OLD.position AND NEW.position;
+    ELSE
+        UPDATE task
+            SET position = position - 1
+            WHERE id <> OLD.id AND task_group = OLD.task_group AND position > OLD.position;
+        UPDATE task
+            SET position = position + 1
+            WHERE id <> OLD.id AND task_group = NEW.task_group AND position >= NEW.position;
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS reorder_tasks ON task;
+CREATE TRIGGER reorder_tasks
+    BEFORE UPDATE OF position, task_group ON task
+    FOR EACH ROW
+    WHEN (pg_trigger_depth() = 0)
+    EXECUTE FUNCTION reorder_tasks();
+</code></pre></td></tr>
+</table>
 
 ### 4. Transactions
  
@@ -266,7 +318,7 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
 
 > The complete database creation must be included here and also as a script in the repository.
 
-```pgsql
+```sql
 DROP TABLE IF EXISTS
     user_profile,
     project,
@@ -320,7 +372,7 @@ CREATE TABLE task_group (
     position INTEGER NOT NULL,
     project INTEGER NOT NULL,
     FOREIGN KEY (project) REFERENCES project,
-    UNIQUE (position, project)
+    UNIQUE (position, project) DEFERRABLE INITIALLY DEFERRED
 );
 
 CREATE TABLE project_invitation (
@@ -346,13 +398,13 @@ CREATE TABLE task (
     description TEXT,
     creation_date TODAY NOT NULL,
     edit_date TIMESTAMP CHECK (edit_date <= CURRENT_TIMESTAMP),
-    state TASK_STATE NOT NULL,
+    state TASK_STATE NOT NULL DEFAULT 'created',
     creator INTEGER NOT NULL,
     position INTEGER NOT NULL,
     task_group INTEGER NOT NULL,
     FOREIGN KEY (creator) REFERENCES user_profile,
     FOREIGN KEY (task_group) REFERENCES task_group,
-    UNIQUE (position, task_group)
+    UNIQUE (position, task_group) DEFERRABLE INITIALLY DEFERRED
 );
 
 CREATE TABLE task_comment (
