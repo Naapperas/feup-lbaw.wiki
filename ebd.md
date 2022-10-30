@@ -17,7 +17,7 @@
 </figure>
 
 ### 2. Additional Business Rules
-
+****
 > Business rules can be included in the UML diagram as UML notes or in a table in this section.
 
 ---
@@ -31,23 +31,23 @@
 > The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
 > Relation schemas are specified in the compact notation:
 
-| Relation reference | Relation Compact Notation                                                                                                                                                                                                                                                                               |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R01                | user                    (<ins>id</ins>, name **NN**, email **NN UK**, password **NN**, blocked **NN DF** False, is_admin **NN DF** False)                                                                                                                                                               |
-| R02                | project                 (<ins>id</ins>, name **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, last_modification_date **CK** last_modification_date ≤ Today, archived **NN DF** False, coordinator → user **NN**)                                                                     |
-| R03                | project_invitation      (<ins>id</ins>, creator → user **NN**, project → project **NN**)                                                                                                                                                                                                                |
-| R04                | project_timeline_action (<ins>id</ins>, timestamp **NN DF** Today **CK** timestamp ≤ Today, description **NN**, project → project **NN**)                                                                                                                                                               |
-| R05                | task_group              (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, position **NN**, project → project **NN**, (position, project) **UK**)                                                                                                    |
-| R06                | task                    (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, state **NN CK** state **IN** task_state, creator → user **NN**, position **NN**, group → task_group **NN**, (position, group) **UK**) |
-| R07                | task_comment            (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, task → task **NN**)                                                                                                       |
-| R08                | tag                     (<ins>id</ins>, title **NN**, description, color **NN**, project -> Project **NN**)                                                                                                                                                                                             |
-| R09                | thread                   (<ins>id</ins>, title **NN**, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, project → project **NN**)                                                                                  |
-| R10                | thread_comment           (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, thread → thread **NN**, author → user **NN**)                                                                                                  |
-| R11                | notification            (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, dismissed **NN DF** False, user → user **NN**, invitation → invitation, thread → thread, thread_comment → thread_comment, task → task, task_comment → task_comment, project → project)              |
-| R12                | report                  (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, reason **NN**, project → project, user → user, creator → user **NN**, **CK** project **NN XOR** user **NN**)                                                                                        |
-| R13                | project_member          (<ins>user</ins> → user, <ins>project</ins> → project, is_favorite **NN DF** False)                                                                                                                                                                                             |
-| R14                | task_assignee           (<ins>user</ins> → user, <ins>task</ins> → task)                                                                                                                                                                                                                                |
-| R15                | task_tag                (<ins>task</ins> → task, <ins>tag</ins> → tag)                                                                                                                                                                                                                                  |
+| Relation reference | Relation Compact Notation                                                                                                                                                                                                                                                                                |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R01                | user                     (<ins>id</ins>, name **NN**, email **NN UK**, password **NN**, blocked **NN DF** False, is_admin **NN DF** False)                                                                                                                                                               |
+| R02                | project                  (<ins>id</ins>, name **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, last_modification_date **CK** last_modification_date ≤ Today, archived **NN DF** False, coordinator → user **NN**)                                                                     |
+| R03                | project_invitation       (<ins>id</ins>, creator → user **NN**, project → project **NN**)                                                                                                                                                                                                                |
+| R04                | project_timeline_action  (<ins>id</ins>, timestamp **NN DF** Today **CK** timestamp ≤ Today, description **NN**, project → project **NN**)                                                                                                                                                               |
+| R05                | task_group               (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, position **NN**, project → project **NN**, (position, project) **UK**)                                                                                                    |
+| R06                | task                     (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, state **NN CK** state **IN** task_state, creator → user **NN**, position **NN**, group → task_group **NN**, (position, group) **UK**) |
+| R07                | task_comment             (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, task → task **NN**)                                                                                                       |
+| R08                | tag                      (<ins>id</ins>, title **NN**, description, color **NN**, project -> Project **NN**)                                                                                                                                                                                             |
+| R09                | thread                   (<ins>id</ins>, title **NN**, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, project → project **NN**)                                                                                   |
+| R10                | thread_comment           (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, thread → thread **NN**, author → user **NN**)                                                                                                   |
+| R11                | notification             (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, dismissed **NN DF** False, notified_user → user **NN**, invitation → invitation, thread → thread, thread_comment → thread_comment, task → task, task_comment → task_comment, project → project)     |
+| R12                | report                   (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, reason **NN**, project → project, user → user, creator → user **NN**, **CK** project **NN XOR** user **NN**)                                                                                        |
+| R13                | project_member           (<ins>user</ins> → user, <ins>project</ins> → project, is_favorite **NN DF** False)                                                                                                                                                                                             |
+| R14                | task_assignee            (<ins>user</ins> → user, <ins>task</ins> → task)                                                                                                                                                                                                                                |
+| R15                | task_tag                 (<ins>task</ins> → task, <ins>tag</ins> → tag)                                                                                                                                                                                                                                  |
 
 > Caption: UK = UNIQUE KEY, NN = NOT NULL, DF = DEFAULT, CK = CHECK  
 
@@ -137,12 +137,12 @@
 | FD1001                       | {id} → {content, creation_date, edit_date, thread, author} |
 | **NORMAL FORM**              | BCNF                                                       |
 
-| **TABLE R11**                | notification                                                                                             |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------- |
-| **Keys**                     | {id}                                                                                                     |
-| **Functional Dependencies:** |                                                                                                          |
-| FD1101                       | {id} → {creation_date, dismissed, user, invitation, thread, thread_comment, task, task_comment, project} |
-| **NORMAL FORM**              | BCNF                                                                                                     |
+| **TABLE R11**                | notification                                                                                                      |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **Keys**                     | {id}                                                                                                              |
+| **Functional Dependencies:** |                                                                                                                   |
+| FD1101                       | {id} → {creation_date, dismissed, notified_user, invitation, thread, thread_comment, task, task_comment, project} |
+| **NORMAL FORM**              | BCNF                                                                                                              |
 
 | **TABLE R12**                | report                                                 |
 | ---------------------------- | ------------------------------------------------------ |
@@ -207,30 +207,152 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
  
 > Indices proposed to improve performance of the identified queries.
 
-| **Index**         | IDX01                                  |
-| ----------------- | -------------------------------------- |
-| **Relation**      | Relation where the index is applied    |
-| **Attribute**     | Attribute where the index is applied   |
-| **Type**          | B-tree, Hash, GiST or GIN              |
-| **Cardinality**   | Attribute cardinality: low/medium/high |
-| **Clustering**    | Clustering of the index                |
-| **Justification** | Justification for the proposed index   |
-| `SQL code`        |                                        |
-
-
+| **Index**         | IDX101                                                                                                                                                                              |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Relation**      | notification                                                                                                                                                                        |
+| **Attribute**     | notified_user                                                                                                                                                                       |
+| **Type**          | Hash                                                                                                                                                                                |
+| **Cardinality**   | low                                                                                                                                                                                 |
+| **Clustering**    | None                                                                                                                                                                                |
+| **Justification** | This index is useful because the user will have access to all of their unseen notifications, which are connected to a specific user, so searches on that attribute will be frequent |
+| `SQL code`        |                                                                                                                                                                                     |
+```pgsql
+CREATE INDEX notification_search_idx ON notication USING HASH (notified_user);
+```
 #### 2.2. Full-text Search Indices 
 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.  
+| **Index**         | IDX201                                                                                                                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Relation**      | task                                                                                                                                                                           |
+| **Attribute**     | name (A), description (B), tags (C, not an attribute but will be indexed)                                                                                                      |
+| **Type**          | GIN                                                                                                                                                                            |
+| **Clustering**    | None                                                                                                                                                                           |
+| **Justification** | Since the main focus of the product is to provide a task management system for projects, it is important to provide a powerful mechanism to search for tasks, hence this index |
+| `SQL code`        |                                                                                                                                                                                |
+```pgsql
+-- introduce auxiliary field to support FTS
+ALTER TABLE task ADD COLUMN fts_search TSVECTOR;
 
-| **Index**         | IDX01                                |
-| ----------------- | ------------------------------------ |
-| **Relation**      | Relation where the index is applied  |
-| **Attribute**     | Attribute where the index is applied |
-| **Type**          | B-tree, Hash, GiST or GIN            |
-| **Clustering**    | Clustering of the index              |
-| **Justification** | Justification for the proposed index |
-| `SQL code`        |                                      |
+-- helper View to facilitate collecting tags and respective tasks
+DROP VIEW fts_task_tag;
+CREATE VIEW fts_task_tag AS
+    SELECT tsk_tg.task AS task_id, string_agg(tg.title, ' ') AS task_tag_names
+    FROM task_tag tsk_tg
+    JOIN tag tg ON tg.id = tsk_tg.tag
+    GROUP BY tsk_tg.task;
 
+-- automatically keep ts_vectors up to date so that FTS is up to date
+CREATE FUNCTION task_fts_update() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        NEW.fts_search = (
+			setweight(to_tsvector('english', NEW.name), 'A') || 
+			setweight(to_tsvector('english', COALESCE(NEW.description, '')), 'B') ||
+			setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = NEW.id)), 'C')
+		);
+    END IF;
+    IF TG_OP = 'UPDATE' THEN
+        IF (NEW.name <> OLD.name OR NEW.description <> OLD.description) THEN
+			NEW.fts_search = (
+            	setweight(to_tsvector('english', NEW.name), 'A') ||
+            	setweight(to_tsvector('english', COALESCE(NEW.description, '')), 'B') ||
+            	setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = NEW.id)), 'C')
+        	);  
+        END IF;
+    END IF;
+
+    RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE FUNCTION task_tag_fts_update() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+		CREATE TEMP TABLE curr_task AS
+			SELECT * FROM task WHERE id = NEW.task;
+	
+        UPDATE task SET fts_search=(
+			setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
+			setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
+			setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task))), 'C')
+		) WHERE id = (SELECT id FROM curr_task);
+    END IF;
+    IF TG_OP = 'DELETE' THEN
+		CREATE TEMP TABLE curr_task AS
+			SELECT * FROM task WHERE id = OLD.task;
+
+		UPDATE task SET fts_search=(
+			setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
+			setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
+			setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task))), 'C')
+		) WHERE id = (SELECT id FROM curr_task);  
+    END IF;
+    
+    -- cleanup
+    DROP TABLE IF EXISTS curr_task;
+
+    RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER task_search_update
+    BEFORE INSERT OR UPDATE ON task
+    FOR EACH ROW
+    EXECUTE PROCEDURE task_fts_update();
+	
+CREATE TRIGGER task_tag_search_update
+	AFTER INSERT OR DELETE ON task_tag
+	FOR EACH ROW
+	EXECUTE PROCEDURE task_tag_fts_update();
+
+
+-- create index to make searches performant on the FTS auxiliary field
+CREATE INDEX task_fts_idx ON task USING GIN (fts_search);
+```
+
+| **Index**         | IDX202                                                                                                                                                                                                                                                                                                    |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Relation**      | project                                                                                                                                                                                                                                                                                                   |
+| **Attribute**     | name (A), coordinator (B, not an attribute but will be indexed)                                                                                                                                                                                                                                           |
+| **Type**          | GIN                                                                                                                                                                                                                                                                                                       |
+| **Clustering**    | None                                                                                                                                                                                                                                                                                                      |
+| **Justification** | Since the main focus of the product is to provide a task management system for projects, it is important to provide a powerful mechanism to search for projects, hence this index. Besides this there might be occasions when the user might want to search for the projects another user is coordinating |
+| `SQL code`        |                                                                                                                                                                                                                                                                                                           |
+```pgsql
+-- introduce auxiliary field to support FTS
+ALTER TABLE project ADD COLUMN fts_search TSVECTOR;
+
+-- automatically keep ts_vectors up to date so that FTS is up to date
+CREATE FUNCTION project_fts_update() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        NEW.fts_search = (
+			setweight(to_tsvector('english', NEW.name), 'A') || 
+			setweight(to_tsvector('english', (SELECT name FROM user_profile WHERE id = NEW.coordinator)), 'B')
+		);
+    END IF;
+    IF TG_OP = 'UPDATE' THEN
+        IF (NEW.name <> OLD.name OR NEW.coordinator <> OLD.coordinator) THEN
+			NEW.fts_search = (
+            	setweight(to_tsvector('english', NEW.name), 'A') ||
+            	setweight(to_tsvector('english', (SELECT name FROM user_profile WHERE id = NEW.coordinator)), 'B')
+        	);  
+        END IF;
+    END IF;
+
+    RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER project_search_update
+    BEFORE INSERT OR UPDATE ON project
+    FOR EACH ROW
+    EXECUTE PROCEDURE project_fts_update();
+
+
+-- create index to make searches performant on the FTS auxiliary field
+CREATE INDEX project_fts_idx ON task USING GIN (fts_search);
+```
 
 ### 3. Triggers
  
@@ -517,9 +639,7 @@ CREATE TABLE task_tag (
 
 ## Revision history
 
-Changes made to the first submission:
-1. Item 1
-1. ..
+N/A
 
 ***
 GROUP21gg, DD/MM/2021
