@@ -18,7 +18,7 @@
 
 ### 2. Additional Business Rules
 ****
-> Business rules can be included in the UML diagram as UML notes or in a table in this section.
+> Additional business rules are represented as UML notes in the Class Diagram.
 
 ---
 
