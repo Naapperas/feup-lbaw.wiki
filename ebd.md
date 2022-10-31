@@ -29,34 +29,39 @@
 > The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
 > Relation schemas are specified in the compact notation:
 
-| Relation reference | Relation Compact Notation                                                                                                                                                                                                                                                                                                                                                                     |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R01                | user                     (<ins>id</ins>, name **NN**, email **NN UK**, password **NN**, blocked **NN DF** False, is_admin **NN DF** False)                                                                                                                                                                                                                                                    |
-| R02                | project                  (<ins>id</ins>, name **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, last_modification_date **CK** last_modification_date ≤ Today, archived **NN DF** False, coordinator → user **NN**)                                                                                                                                                          |
-| R03                | project_invitation       (<ins>id</ins>, creator → user **NN**, project → project **NN**)                                                                                                                                                                                                                                                                                                     |
-| R04                | project_timeline_action  (<ins>id</ins>, timestamp **NN DF** Today **CK** timestamp ≤ Today, description **NN**, project → project **NN**)                                                                                                                                                                                                                                                    |
-| R05                | task_group               (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, position **NN**, project → project **NN**, (position, project) **UK**)                                                                                                                                                                                         |
-| R06                | task                     (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, state **NN CK** state **IN** task_state, creator → user **NN**, position **NN**, group → task_group **NN**, (position, group) **UK**)                                                                                      |
-| R07                | task_comment             (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, task → task **NN**)                                                                                                                                                                                            |
-| R08                | tag                      (<ins>id</ins>, title **NN**, description, color **NN**, project -> Project **NN**)                                                                                                                                                                                                                                                                                  |
-| R09                | thread                   (<ins>id</ins>, title **NN**, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, project → project **NN**)                                                                                                                                                                        |
-| R10                | thread_comment           (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, thread → thread **NN**, author → user **NN**)                                                                                                                                                                                        |
-| R11                | notification             (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, dismissed **NN DF** False, notified_user → user **NN**, invitation → project_invitation, thread → thread, thread_comment → thread_comment, task → task, task_comment → task_comment, project → project, **CK** invitation + thread + thread_comment + task + task_comment + project = 1) |
-| R12                | report                   (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, reason **NN**, project → project, user → user, creator → user **NN**, **CK** project **NN XOR** user **NN**)                                                                                                                                                                             |
-| R13                | project_member           (<ins>user</ins> → user, <ins>project</ins> → project, is_favorite **NN DF** False)                                                                                                                                                                                                                                                                                  |
-| R14                | task_assignee            (<ins>user</ins> → user, <ins>task</ins> → task)                                                                                                                                                                                                                                                                                                                     |
-| R15                | task_tag                 (<ins>task</ins> → task, <ins>tag</ins> → tag)                                                                                                                                                                                                                                                                                                                       |
+| Relation reference | Relation Compact Notation                                                                                                                                                                                                                                                                                                          |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R01                | user                     (<ins>id</ins>, name **NN**, email **NN UK**, password **NN**, blocked **NN DF** False, is_admin **NN DF** False)                                                                                                                                                                                         |
+| R02                | project                  (<ins>id</ins>, name **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, last_modification_date **CK** last_modification_date ≤ Today, archived **NN DF** False, coordinator → user **NN**)                                                                                               |
+| R03                | project_invitation       (<ins>id</ins>, creator → user **NN**, project → project **NN**)                                                                                                                                                                                                                                          |
+| R04                | project_timeline_action  (<ins>id</ins>, timestamp **NN DF** Today **CK** timestamp ≤ Today, description **NN**, project → project **NN**)                                                                                                                                                                                         |
+| R05                | task_group               (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, position **NN**, project → project **NN**, (position, project) **UK**)                                                                                                                              |
+| R06                | task                     (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, state **NN CK** state **IN** task_state, creator → user **NN**, position **NN**, group → task_group **NN**, (position, group) **UK**)                           |
+| R07                | task_comment             (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, task → task **NN**)                                                                                                                                 |
+| R08                | tag                      (<ins>id</ins>, title **NN**, description, color **NN**, project -> Project **NN**)                                                                                                                                                                                                                       |
+| R09                | thread                   (<ins>id</ins>, title **NN**, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, project → project **NN**)                                                                                                             |
+| R10                | thread_comment           (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, thread → thread **NN**, author → user **NN**)                                                                                                                             |
+| R11                | notification             (<ins>id</ins>, type **IN** notification_type,creation_date **NN DF** Today **CK** creation_date ≤ Today, dismissed **NN DF** False, notified_user → user **NN**, invitation → invitation, thread → thread, thread_comment → thread_comment, task → task, task_comment → task_comment, project → project) |
+| R12                | report                   (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, reason **NN**, project → project, user → user, creator → user **NN**, **CK** project **NN XOR** user **NN**)                                                                                                                  |
+| R13                | project_member           (<ins>user</ins> → user, <ins>project</ins> → project, is_favorite **NN DF** False)                                                                                                                                                                                                                       |
+| R14                | task_assignee            (<ins>user</ins> → user, <ins>task</ins> → task)                                                                                                                                                                                                                                                          |
+| R15                | task_tag                 (<ins>task</ins> → task, <ins>tag</ins> → tag)                                                                                                                                                                                                                                                            |
 
 > Caption: UK = UNIQUE KEY, NN = NOT NULL, DF = DEFAULT, CK = CHECK  
 
+#### 1.1 Generalization justification
+
+- The only thing that distinguishes admins from regular users is that admins can only moderate the system: they cannot perform (modifying) actions that a normal member can. Given this, it is correct to have a separate attribute that tells if the user is an admin or not and any restrictions on the actions they can perform are enforced by the application;
+- Reports can be made on projects **or** users, but not both at the same time. This way, we should have both be stored but check that only one of them is actually set. This form of generalization follows a "NULL Values" approach; 
+- Notifications can reference multiple entities at the same time (for example, "\<user> has been assigned to \<task>"). Because of that we should be able to store as many references as needed, and differentiate notifications by their type. Any additional checks are made based on the notification type. This form of generalization follows a "NULL Values" approach;
+
 ### 2. Domains
 
-> The specification of additional domains can also be made in a compact form, using the notation:  
-
-| Domain Name | Domain Specification                             |
-| ----------- | ------------------------------------------------ |
-| today       | TIMESTAMP DEFAULT CURRENT_DATE                   |
-| task_state  | ENUM ('CREATED', 'MEMBER_ASSIGNED', 'COMPLETED') |
+| Domain Name       | Domain Specification                                                                                                                                     |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| today             | TIMESTAMP DEFAULT CURRENT_DATE                                                                                                                           |
+| task_state        | ENUM ('CREATED', 'MEMBER_ASSIGNED', 'COMPLETED')                                                                                                         |
+| notification_type | ENUM ('InvitationNotification', 'ThreadNotification', 'ThreadCommentNotification', 'TaskNotification', 'TaskCommentNotification', 'ProjectNotification') |
 
 ### 3. Schema validation
 
@@ -404,7 +409,7 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
 
 ## A6: Indexes, triggers, transactions and database population
 
-> Brief presentation of the artefact goals.
+> This artifact contains the DDL- and DML-specific instructions in order to properly configure and populate the database.
 
 ### 1. Database Workload
 
@@ -433,7 +438,7 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
 
 #### 2.1. Performance Indices
 
-> Indices proposed to improve performance of the identified queries.
+> Indices proposed to improve performance on certain queries.
 
 <table>
     <tr>
@@ -472,6 +477,80 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
     </tr>
 </table>
 
+<table>
+    <tr>
+        <th><strong>Index</strong></th>
+        <th>IDX102</th>
+    </tr>
+    <tr>
+        <td><strong>Relation</strong></td>
+        <td>task_group</td>
+    </tr>
+    <tr>
+        <td><strong>Attributes</strong></td>
+        <td>project, position</td>
+    </tr>
+    <tr>
+        <td><strong>Type</strong></td>
+        <td>BTree</td>
+    </tr>
+    <tr>
+        <td><strong>Cardinality</strong></td>
+        <td>medium</td>
+    </tr>
+    <tr>
+        <td><strong>Clustering</strong></td>
+        <td>None</td>
+    </tr>
+    <tr>
+        <td><strong>Justification</strong></td>
+        <td>Since task groups are going to be queried frequently (when viewing a projects main page, for example), it makes sense to add an index to speed up that search. Besides that, this can benefit queries that make use of the <em>position</em> attribute.</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>SQL Code</strong></td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>CREATE INDEX task_group_project ON task_group (project, position);</code></pre></td>
+    </tr>
+</table>
+
+<table>
+    <tr>
+        <th><strong>Index</strong></th>
+        <th>IDX103</th>
+    </tr>
+    <tr>
+        <td><strong>Relation</strong></td>
+        <td>task</td>
+    </tr>
+    <tr>
+        <td><strong>Attributes</strong></td>
+        <td>task_group, position</td>
+    </tr>
+    <tr>
+        <td><strong>Type</strong></td>
+        <td>BTree</td>
+    </tr>
+    <tr>
+        <td><strong>Cardinality</strong></td>
+        <td>medium</td>
+    </tr>
+    <tr>
+        <td><strong>Clustering</strong></td>
+        <td>None</td>
+    </tr>
+    <tr>
+        <td><strong>Justification</strong></td>
+        <td>Since tasks are going to be queried frequently (when viewing a projects main page, for example), it makes sense to add an index to speed up that search. Besides that, this can benefit queries that make use of the <em>position</em> attribute.</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>SQL Code</strong></td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>CREATE INDEX task_task_group ON task (task_group, position);</code></pre></td>
+    </tr>
+</table>
+
 #### 2.2. Full-text Search Indices
 
 <table>
@@ -484,7 +563,7 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
         <td>task</td>
     </tr>
     <tr>
-        <td><strong>Attribute</strong></td>
+        <td><strong>Attributes</strong></td>
         <td>name (A), description (B), tags (C, not an attribute but will be indexed)</td>
     </tr>
     <tr>
@@ -596,7 +675,7 @@ CREATE INDEX task_fts_idx ON task USING GIN (fts_search);
         <td>project</td>
     </tr>
     <tr>
-        <td><strong>Attribute</strong></td>
+        <td><strong>Attributes</strong></td>
         <td>name (A), coordinator (B, not an attribute but will be indexed)</td>
     </tr>
     <tr>
@@ -650,8 +729,6 @@ CREATE INDEX project_fts_idx ON task USING GIN (fts_search);
 </table>
 
 ### 3. Triggers
-
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.  
 
 <table>
     <tr>
@@ -775,6 +852,40 @@ CREATE TRIGGER invalid_task_tag
 </code></pre></td></tr>
 </table>
 
+<table>
+    <tr>
+        <th><strong>Trigger</strong></th>
+        <th>TRIGGER04</th>
+    </tr>
+    <tr>
+        <td><strong>Description</strong></td>
+        <td>Ensure that notifications reference only one entity</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>SQL Code</strong></td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION validate_notification_type() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    -- in the future we can support multiple entities referenced.
+    IF ((NEW.invitation IS NOT NULL)::INTEGER + (NEW.thread IS NOT NULL)::INTEGER + (NEW.thread_comment IS NOT NULL)::INTEGER + (NEW.task IS NOT NULL)::INTEGER + (NEW.task_comment IS NOT NULL)::INTEGER + (NEW.project IS NOT NULL)::INTEGER = 1) THEN
+        RETURN NEW;
+    ELSE
+        RAISE EXCEPTION 'Invalid notification data for %!', NEW.type;
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS validate_notification_type ON notification;
+CREATE TRIGGER validate_notification_type
+    BEFORE INSERT ON notification
+    FOR EACH ROW
+    EXECUTE FUNCTION validate_notification_type();
+</code></pre></td></tr>
+</table>
+
 ### 4. Transactions
 
 > Transactions needed to assure the integrity of the data.  
@@ -827,6 +938,7 @@ DROP TYPE IF EXISTS TODAY, TASK_STATE, COLOR CASCADE;
 CREATE DOMAIN TODAY AS TIMESTAMP DEFAULT CURRENT_TIMESTAMP CHECK (VALUE <= CURRENT_TIMESTAMP);
 
 CREATE TYPE TASK_STATE AS ENUM ('created', 'member_assigned', 'completed');
+CREATE TYPE NOTIFICATION_TYPE AS ENUM ('InvitationNotification', 'ThreadNotification', 'ThreadCommentNotification', 'TaskNotification', 'TaskCommentNotification', 'ProjectNotification');
 
 CREATE DOMAIN COLOR AS INTEGER;
 
@@ -941,6 +1053,7 @@ CREATE TABLE thread_comment (
 
 CREATE TABLE notification (
     id SERIAL PRIMARY KEY,
+    type NOTIFICATION_TYPE NOT NULL,
     creation_date TODAY NOT NULL,
     dismissed BOOLEAN NOT NULL DEFAULT FALSE,
     notified_user INTEGER NOT NULL,
@@ -1008,6 +1121,12 @@ CREATE TABLE task_tag (
 
 -- IDX101
 CREATE INDEX notification_search_idx ON notification USING HASH (notified_user);
+
+-- IDX102
+CREATE INDEX task_group_project ON task_group USING HASH (project);
+
+-- IDX103
+CREATE INDEX task_task_group ON task USING HASH (task_group);
 
 -- IDX201
 -- introduce auxiliary field to support FTS
@@ -1299,10 +1418,9 @@ VALUES
 
 N/A
 
----
-
-GROUP21gg, DD/MM/2021
-
+***
+GROUP2265, 31/10/2021
+ 
 * Beatriz Maia da Silva Cruz, up201905517@edu.fe.up.pt
 * João António Semedo Pereira, up202007145@edu.fe.up.pt
 * Nuno Afonso Anjos Pereira, up202007865@edu.fe.up.pt (Editor)
