@@ -1634,87 +1634,57 @@ CREATE TRIGGER validate_thread_comment_author_project_member
 
 ```sql
 INSERT INTO
-    user_profile(id, name, email, password, blocked, is_admin)
-VALUES
+    user_profile(
+        id, 
+        name, 
+        email, 
+        password, 
+        blocked, 
+        is_admin
+    )
+VALUES 
     (
         1,
         'Gleda Goodram',
         'ggoodram0@booking.com',
         'vvAKpaezQOO',
-        true,
+        false,
         true
     ),
-    (
-        2,
-        'Gareth Edinburough',
-        'gedinburough1@gnu.org',
-        'd0U1Xs',
-        true,
-        true
-    ),
-    (
-        3,
-        'Brita Behrend',
-        'bbehrend2@google.co.jp',
-        'AT2Kwhvo4WNb',
-        true,
-        false
-    ),
-    (
-        4,
-        'Dev Camin',
-        'dcamin3@gmpg.org',
-        'vfW1BNW12T',
-        true,
-        false
-    ),
-    (
-        5,
-        'Syd McCerery',
-        'smccerery4@nymag.com',
-        'reEn1CiKgadp',
-        true,
-        true
-    ),
-    (
-        6,
-        'Edee Spillane',
-        'espillane5@google.de',
-        'Xg6elqWh2usd',
-        true,
-        true
-    ),
-    (
+        (
         7,
         'Emmi Pestor',
         'epestor6@google.co.uk',
         'sn6pA7E',
-        false,
+        true,
         false
     ),
-    (
+        (
         8,
         'Hillard Britton',
         'hbritton7@woothemes.com',
         '9o1pW1hlQk13',
-        true,
-        true
-    ),
-    (
-        9,
-        'Katuscha Scarrisbrick',
-        'kscarrisbrick8@ox.ac.uk',
-        'yo2iNxDv',
         false,
         false
-    ),
+    );
+
+INSERT INTO
+    project(
+        id,
+        name,
+        creation_date,
+        last_modification_date,
+        archived,
+        coordinator
+    )
+VALUES
     (
-        10,
-        'Romain Kernell',
-        'rkernell9@tripadvisor.com',
-        'IfEHbvYoa',
+        1,
+        'Wyman Inc',
+        '2021-08-26',
+        '2022-01-26',
         true,
-        true
+        8
     );
 ```
 
