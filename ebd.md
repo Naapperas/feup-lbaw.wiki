@@ -29,23 +29,23 @@
 > The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
 > Relation schemas are specified in the compact notation:
 
-| Relation reference | Relation Compact Notation                                                                                                                                                                                                                                                                                                          |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R01                | user                     (<ins>id</ins>, name **NN**, email **NN UK**, password **NN**, blocked **NN DF** False, is_admin **NN DF** False)                                                                                                                                                                                         |
-| R02                | project                  (<ins>id</ins>, name **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, last_modification_date **CK** last_modification_date ≤ Today, archived **NN DF** False, coordinator → user **NN**)                                                                                               |
-| R03                | project_invitation       (<ins>id</ins>, creator → user **NN**, project → project **NN**)                                                                                                                                                                                                                                          |
-| R04                | project_timeline_action  (<ins>id</ins>, timestamp **NN DF** Today **CK** timestamp ≤ Today, description **NN**, project → project **NN**)                                                                                                                                                                                         |
-| R05                | task_group               (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, position **NN**, project → project **NN**, (position, project) **UK**)                                                                                                                              |
-| R06                | task                     (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, state **NN CK** state **IN** task_state, creator → user **NN**, position **NN**, group → task_group **NN**, (position, group) **UK**)                           |
-| R07                | task_comment             (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, task → task **NN**)                                                                                                                                 |
-| R08                | tag                      (<ins>id</ins>, title **NN**, description, color **NN**, project -> Project **NN**)                                                                                                                                                                                                                       |
-| R09                | thread                   (<ins>id</ins>, title **NN**, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user **NN**, project → project **NN**)                                                                                                             |
-| R10                | thread_comment           (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, thread → thread **NN**, author → user **NN**)                                                                                                                             |
-| R11                | notification             (<ins>id</ins>, type **IN** notification_type,creation_date **NN DF** Today **CK** creation_date ≤ Today, dismissed **NN DF** False, notified_user → user **NN**, invitation → invitation, thread → thread, thread_comment → thread_comment, task → task, task_comment → task_comment, project → project) |
-| R12                | report                   (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, reason **NN**, project → project, user → user, creator → user **NN**, **CK** project **NN XOR** user **NN**)                                                                                                                  |
-| R13                | project_member           (<ins>user</ins> → user, <ins>project</ins> → project, is_favorite **NN DF** False)                                                                                                                                                                                                                       |
-| R14                | task_assignee            (<ins>user</ins> → user, <ins>task</ins> → task)                                                                                                                                                                                                                                                          |
-| R15                | task_tag                 (<ins>task</ins> → task, <ins>tag</ins> → tag)                                                                                                                                                                                                                                                            |
+| Relation reference | Relation Compact Notation                                                                                                                                                                                                                                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| R01                | user_profile             (<ins>id</ins>, name **NN**, email **NN UK**, password **NN**, blocked **NN DF** False, is_admin **NN DF** False)                                                                                                                                                                                                 |
+| R02                | project                  (<ins>id</ins>, name **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, last_modification_date **CK** last_modification_date ≤ Today, archived **NN DF** False, coordinator → user_profile **NN**)                                                                                               |
+| R03                | project_invitation       (<ins>id</ins>, creator → user_profile **NN**, project → project **NN**)                                                                                                                                                                                                                                          |
+| R04                | project_timeline_action  (<ins>id</ins>, timestamp **NN DF** Today **CK** timestamp ≤ Today, description **NN**, project → project **NN**)                                                                                                                                                                                                 |
+| R05                | task_group               (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, position **NN**, project → project **NN**, (position, project) **UK**)                                                                                                                                      |
+| R06                | task                     (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, state **NN CK** state **IN** task_state, creator → user_profile **NN**, position **NN**, group → task_group **NN**, (position, group) **UK**)                           |
+| R07                | task_comment             (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user_profile **NN**, task → task **NN**)                                                                                                                                 |
+| R08                | tag                      (<ins>id</ins>, title **NN**, description, color **NN**, project -> Project **NN**)                                                                                                                                                                                                                               |
+| R09                | thread                   (<ins>id</ins>, title **NN**, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user_profile **NN**, project → project **NN**)                                                                                                             |
+| R10                | thread_comment           (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, thread → thread **NN**, author → user_profile **NN**)                                                                                                                             |
+| R11                | notification             (<ins>id</ins>, type **IN** notification_type,creation_date **NN DF** Today **CK** creation_date ≤ Today, dismissed **NN DF** False, notified_user → user_profile **NN**, invitation → invitation, thread → thread, thread_comment → thread_comment, task → task, task_comment → task_comment, project → project) |
+| R12                | report                   (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, reason **NN**, project → project, user_profile → user_profile, creator → user_profile **NN**, **CK** project **NN XOR** user_profile **NN**)                                                                                          |
+| R13                | project_member           (<ins>user_profile</ins> → user_profile, <ins>project</ins> → project, is_favorite **NN DF** False)                                                                                                                                                                                                               |
+| R14                | task_assignee            (<ins>user_profile</ins> → user_profile, <ins>task</ins> → task)                                                                                                                                                                                                                                                  |
+| R15                | task_tag                 (<ins>task</ins> → task, <ins>tag</ins> → tag)                                                                                                                                                                                                                                                                    |
 
 > Caption: UK = UNIQUE KEY, NN = NOT NULL, DF = DEFAULT, CK = CHECK  
 
@@ -70,7 +70,7 @@
 <table>
     <tr>
         <th><strong>TABLE R01</strong></th>
-        <th>user</th>
+        <th>user_profile</th>
     </tr>
     <tr>
         <td><strong>Keys</strong></td>
@@ -335,7 +335,7 @@
     </tr>
     <tr>
         <td>FD1201</td>
-        <td>{id} → {creation_date, reason, project, user, creator}</td>
+        <td>{id} → {creation_date, reason, project, user_profile, creator}</td>
     </tr>
     <tr>
         <td><strong>NORMAL FORM</strong></td>
@@ -350,14 +350,14 @@
     </tr>
     <tr>
         <td><strong>Keys</strong></td>
-        <td>{user, project}</td>
+        <td>{user_profile, project}</td>
     </tr>
     <tr>
         <td colspan="2"><strong>Functional Dependencies:</strong></td>
     </tr>
     <tr>
         <td>FD1301</td>
-        <td>{user, project} → {is_favorite}</td>
+        <td>{user_profile, project} → {is_favorite}</td>
     </tr>
     <tr>
         <td><strong>NORMAL FORM</strong></td>
@@ -372,7 +372,7 @@
     </tr>
     <tr>
         <td><strong>Keys</strong></td>
-        <td>{user, task}</td>
+        <td>{user_profile, task}</td>
     </tr>
     <tr>
         <td><strong>Functional Dependencies:</strong></td>
@@ -418,7 +418,7 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
 
 | **Relation reference** | **Relation Name**       | **Order of magnitude** | **Estimated growth** |
 | ---------------------- | ----------------------- | ---------------------- | -------------------- |
-| R01                    | user                    | 10k                    | 10 / day             |
+| R01                    | user_profile            | 10k                    | 10 / day             |
 | R02                    | project                 | 1k                     | 10 / month           |
 | R03                    | project_invitation      | 1k                     | 1 / day              |
 | R04                    | project_timeline_action | 100k                   | 100 / day            |
@@ -886,6 +886,138 @@ CREATE TRIGGER validate_notification_type
 </code></pre></td></tr>
 </table>
 
+<table>
+    <tr>
+        <th><strong>Trigger</strong></th>
+        <th>TRIGGER05</th>
+    </tr>
+    <tr>
+        <td><strong>Description</strong></td>
+        <td>Ensure that a task's assignee is a member of the task's project</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>SQL Code</strong></td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION validate_assignee_project_member() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF EXISTS (SELECT * FROM project_member pm JOIN task t ON t.id = NEW.task JOIN task_group tg ON tg.id = t.task_group WHERE pm.user_profile = NEW.user_profile AND tg.project = pm.project) THEN
+        RETURN NEW;
+    ELSE
+        RAISE EXCEPTION 'Task assignee must be a member of the task''s project!';
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS validate_assignee_project_member ON notification;
+CREATE TRIGGER validate_assignee_project_member
+    BEFORE INSERT OR UPDATE ON task_assignee
+    FOR EACH ROW
+    EXECUTE FUNCTION validate_assignee_project_member();
+</code></pre></td></tr>
+</table>
+
+<table>
+    <tr>
+        <th><strong>Trigger</strong></th>
+        <th>TRIGGER06</th>
+    </tr>
+    <tr>
+        <td><strong>Description</strong></td>
+        <td>Ensure that a task comment's author is a member of the tasks project</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>SQL Code</strong></td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION validate_task_comment_author_project_member() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF EXISTS (SELECT * FROM project_member pm JOIN task t ON t.id = NEW.task JOIN task_group tg ON tg.id = t.task_group WHERE pm.user_profile = NEW.author AND tg.project = pm.project) THEN
+        RETURN NEW;
+    ELSE
+        RAISE EXCEPTION 'Task comment author must be a member of the task''s project!';
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS validate_task_comment_author_project_member ON notification;
+CREATE TRIGGER validate_task_comment_author_project_member
+    BEFORE INSERT ON task_comment
+    FOR EACH ROW
+    EXECUTE FUNCTION validate_task_comment_author_project_member();
+</code></pre></td></tr>
+</table>
+
+<table>
+    <tr>
+        <th><strong>Trigger</strong></th>
+        <th>TRIGGER07</th>
+    </tr>
+    <tr>
+        <td><strong>Description</strong></td>
+        <td>Ensure that a thread's author is a member of the thread's project</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>SQL Code</strong></td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION validate_thread_author_project_member() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF EXISTS (SELECT * FROM project_member WHERE project = NEW.project AND user_profile = NEW.author) THEN
+        RETURN NEW;
+    ELSE
+        RAISE EXCEPTION 'Thread author must be a member of the thread''s project!';
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS validate_thread_author_project_member ON notification;
+CREATE TRIGGER validate_thread_author_project_member
+    BEFORE INSERT ON thread
+    FOR EACH ROW
+    EXECUTE FUNCTION validate_thread_author_project_member();
+</code></pre></td></tr>
+</table>
+
+<table>
+    <tr>
+        <th><strong>Trigger</strong></th>
+        <th>TRIGGER08</th>
+    </tr>
+    <tr>
+        <td><strong>Description</strong></td>
+        <td>Ensure that a thread comments's author is a member of the thread's project</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>SQL Code</strong></td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION validate_thread_comment_author_project_member() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF EXISTS (SELECT * FROM project_member pm JOIN thread t ON NEW.thread = t.id WHERE t.project = pm.project AND pm.user_profile = NEW.author) THEN
+        RETURN NEW;
+    ELSE
+        RAISE EXCEPTION 'Thread comment author must be a member of the thread''s project!';
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS validate_thread_comment_author_project_member ON notification;
+CREATE TRIGGER validate_thread_comment_author_project_member
+    BEFORE INSERT ON thread_comment
+    FOR EACH ROW
+    EXECUTE FUNCTION validate_thread_comment_author_project_member();
+</code></pre></td></tr>
+</table>
+
 ### 4. Transactions
 
 > Transactions needed to assure the integrity of the data.  
@@ -929,7 +1061,7 @@ DROP TABLE IF EXISTS
     task_tag
 CASCADE;
 
-DROP TYPE IF EXISTS TODAY, TASK_STATE, COLOR CASCADE;
+DROP TYPE IF EXISTS TODAY, TASK_STATE, COLOR, NOTIFICATION_TYPE CASCADE;
 
 ------------------------------------------------------------
 -- Types
@@ -1344,6 +1476,82 @@ CREATE TRIGGER validate_notification_type
     BEFORE INSERT ON notification
     FOR EACH ROW
     EXECUTE FUNCTION validate_notification_type();
+
+--TRIGGER05
+CREATE OR REPLACE FUNCTION validate_assignee_project_member() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF EXISTS (SELECT * FROM project_member pm JOIN task t ON t.id = NEW.task JOIN task_group tg ON tg.id = t.task_group WHERE pm.user_profile = NEW.user_profile AND tg.project = pm.project) THEN
+        RETURN NEW;
+    ELSE
+        RAISE EXCEPTION 'Task assignee must be a member of the task''s project!';
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS validate_assignee_project_member ON notification;
+CREATE TRIGGER validate_assignee_project_member
+    BEFORE INSERT OR UPDATE ON task_assignee
+    FOR EACH ROW
+    EXECUTE FUNCTION validate_assignee_project_member();
+
+-- TRIGGER06
+CREATE OR REPLACE FUNCTION validate_task_comment_author_project_member() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF EXISTS (SELECT * FROM project_member pm JOIN task t ON t.id = NEW.task JOIN task_group tg ON tg.id = t.task_group WHERE pm.user_profile = NEW.author AND tg.project = pm.project) THEN
+        RETURN NEW;
+    ELSE
+        RAISE EXCEPTION 'Task comment author must be a member of the task''s project!';
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS validate_task_comment_author_project_member ON notification;
+CREATE TRIGGER validate_task_comment_author_project_member
+    BEFORE INSERT ON task_comment
+    FOR EACH ROW
+    EXECUTE FUNCTION validate_task_comment_author_project_member();
+
+-- TRIGGER07
+CREATE OR REPLACE FUNCTION validate_thread_author_project_member() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF EXISTS (SELECT * FROM project_member WHERE project = NEW.project AND user_profile = NEW.user_profile) THEN
+        RETURN NEW;
+    ELSE
+        RAISE EXCEPTION 'Thread author must be a member of the thread''s project!';
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS validate_thread_author_project_member ON notification;
+CREATE TRIGGER validate_thread_author_project_member
+    BEFORE INSERT ON thread
+    FOR EACH ROW
+    EXECUTE FUNCTION validate_thread_author_project_member();
+
+-- TRIGGER08
+CREATE OR REPLACE FUNCTION validate_thread_comment_author_project_member() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF EXISTS (SELECT * FROM project_member pm JOIN thread t ON NEW.thread = t.id WHERE t.project = pm.project AND pm.user_profile = NEW.author) THEN
+        RETURN NEW;
+    ELSE
+        RAISE EXCEPTION 'Thread comment author must be a member of the thread''s project!';
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS validate_thread_comment_author_project_member ON notification;
+CREATE TRIGGER validate_thread_comment_author_project_member
+    BEFORE INSERT ON thread_comment
+    FOR EACH ROW
+    EXECUTE FUNCTION validate_thread_comment_author_project_member();
 
 ```
 
