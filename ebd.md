@@ -1020,28 +1020,41 @@ CREATE TRIGGER validate_thread_comment_author_project_member
 
 ### 4. Transactions
 
-| TRANS101            | Create Project Template                                                                                                  |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Justification       | This transactions is to be used when and if users want to setup a new project if some some sane defaults already present |
-| Isolation level     | Read Committed                                                                                                           |
-| `Complete SQL Code` |                                                                                                                          |
-```pgsql
-BEGIN TRANSACTION; 
-
+<table>
+    <tr>
+        <th><strong>TRANS101</strong></th>
+        <th>Create Project Template</th>
+    </tr>
+    <tr>
+        <td><strong>Justification</strong></td>
+        <td>This transactions is to be used when and if users want to setup a new project if some some sane defaults already present</td>
+    </tr>
+    <tr>
+        <td><strong>Isolation level</strong></td>
+        <td>Read Committed</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>SQL Code</strong></td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>BEGIN TRANSACTION;
+--
 SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
-
-INSERT INTO project (name, creation_date, last_modification_date, coordinator) VALUES ('TESTE TESTE', CURRENT_TIMESTAMP, NULL, 1); 
-
+--
+INSERT INTO project (name, coordinator)
+    VALUES ('TESTE TESTE', 1);
+--
 CREATE TEMP TABLE new_project AS SELECT currval(pg_get_serial_sequence('project','id')) AS id;
-
-INSERT INTO task_group (name, description, creation_date, position, project) VALUES ('Backlog', 'Backlog', CURRENT_TIMESTAMP, 1, (SELECT id FROM new_project)); 
-
-INSERT INTO task_group (name, description, creation_date, position, project) VALUES ('In progress', 'In progress', CURRENT_TIMESTAMP, 2, (SELECT id FROM new_project)); 
-
-INSERT INTO task_group (name, description, creation_date, position, project) VALUES ('Done', 'Done', CURRENT_TIMESTAMP, 3, (SELECT id FROM new_project)); 
-
+--
+INSERT INTO task_group (name, position, project)
+    VALUES ('Backlog', 1, (SELECT id FROM new_project)),
+           ('In progress', 2, (SELECT id FROM new_project)),
+           ('Done', 3, (SELECT id FROM new_project));
+--
 END TRANSACTION;
-```
+</code></pre></td></tr>
+</table>
+
 ## Annex A. SQL Code
 
 > The database scripts are included in this annex to the EBD component.
@@ -1084,7 +1097,14 @@ DROP TYPE IF EXISTS TODAY, TASK_STATE, COLOR, NOTIFICATION_TYPE CASCADE;
 CREATE DOMAIN TODAY AS TIMESTAMP DEFAULT CURRENT_TIMESTAMP CHECK (VALUE <= CURRENT_TIMESTAMP);
 
 CREATE TYPE TASK_STATE AS ENUM ('created', 'member_assigned', 'completed');
-CREATE TYPE NOTIFICATION_TYPE AS ENUM ('InvitationNotification', 'ThreadNotification', 'ThreadCommentNotification', 'TaskNotification', 'TaskCommentNotification', 'ProjectNotification');
+CREATE TYPE NOTIFICATION_TYPE AS ENUM (
+    'invitation_notification',
+    'thread_notification',
+    'thread_comment_notification',
+    'task_notification',
+    'task_comment_notification',
+    'project_notification'
+);
 
 CREATE DOMAIN COLOR AS INTEGER;
 
@@ -1108,7 +1128,7 @@ CREATE TABLE project (
     last_modification_date TIMESTAMP,
     archived BOOLEAN NOT NULL DEFAULT false,
     coordinator INTEGER NOT NULL,
-    FOREIGN KEY (coordinator) REFERENCES user_profile
+    FOREIGN KEY (coordinator) REFERENCES user_profile ON DELETE RESTRICT
 );
 
 CREATE TABLE task_group (
@@ -1118,7 +1138,7 @@ CREATE TABLE task_group (
     creation_date TODAY NOT NULL,
     position INTEGER NOT NULL,
     project INTEGER NOT NULL,
-    FOREIGN KEY (project) REFERENCES project,
+    FOREIGN KEY (project) REFERENCES project ON DELETE CASCADE,
     UNIQUE (position, project) DEFERRABLE INITIALLY DEFERRED
 );
 
@@ -1127,8 +1147,8 @@ CREATE TABLE project_invitation (
     expiration_date TIMESTAMP NOT NULL,
     creator INTEGER NOT NULL,
     project INTEGER NOT NULL,
-    FOREIGN KEY (creator) REFERENCES user_profile,
-    FOREIGN KEY (project) REFERENCES project
+    FOREIGN KEY (creator) REFERENCES user_profile ON DELETE CASCADE,
+    FOREIGN KEY (project) REFERENCES project ON DELETE CASCADE
 );
 
 CREATE TABLE project_timeline_action (
@@ -1136,7 +1156,7 @@ CREATE TABLE project_timeline_action (
     timestamp TODAY NOT NULL,
     description TEXT NOT NULL,
     project INTEGER NOT NULL,
-    FOREIGN KEY (project) REFERENCES project
+    FOREIGN KEY (project) REFERENCES project ON DELETE CASCADE
 );
 
 CREATE TABLE task (
@@ -1146,11 +1166,11 @@ CREATE TABLE task (
     creation_date TODAY NOT NULL,
     edit_date TIMESTAMP CHECK (edit_date <= CURRENT_TIMESTAMP),
     state TASK_STATE NOT NULL DEFAULT 'created',
-    creator INTEGER NOT NULL,
+    creator INTEGER,
     position INTEGER NOT NULL,
     task_group INTEGER NOT NULL,
-    FOREIGN KEY (creator) REFERENCES user_profile,
-    FOREIGN KEY (task_group) REFERENCES task_group,
+    FOREIGN KEY (creator) REFERENCES user_profile ON DELETE SET NULL,
+    FOREIGN KEY (task_group) REFERENCES task_group ON DELETE CASCADE,
     UNIQUE (position, task_group) DEFERRABLE INITIALLY DEFERRED
 );
 
@@ -1159,10 +1179,10 @@ CREATE TABLE task_comment (
     content TEXT NOT NULL,
     creation_date TODAY NOT NULL,
     edit_date TIMESTAMP CHECK (edit_date <= CURRENT_TIMESTAMP),
-    author INTEGER NOT NULL,
+    author INTEGER,
     task INTEGER NOT NULL,
-    FOREIGN KEY (author) REFERENCES user_profile,
-    FOREIGN KEY (task) REFERENCES task
+    FOREIGN KEY (author) REFERENCES user_profile ON DELETE SET NULL,
+    FOREIGN KEY (task) REFERENCES task ON DELETE CASCADE
 );
 
 CREATE TABLE tag (
@@ -1171,7 +1191,7 @@ CREATE TABLE tag (
     description TEXT,
     color COLOR NOT NULL,
     project INTEGER NOT NULL,
-    FOREIGN KEY (project) REFERENCES project
+    FOREIGN KEY (project) REFERENCES project ON DELETE CASCADE
 );
 
 CREATE TABLE thread (
@@ -1180,10 +1200,10 @@ CREATE TABLE thread (
     content TEXT NOT NULL,
     creation_date TODAY NOT NULL,
     edit_date TIMESTAMP CHECK (edit_date <= CURRENT_TIMESTAMP),
-    author INTEGER NOT NULL,
+    author INTEGER,
     project INTEGER NOT NULL,
-    FOREIGN KEY (author) REFERENCES user_profile,
-    FOREIGN KEY (project) REFERENCES project
+    FOREIGN KEY (author) REFERENCES user_profile ON DELETE SET NULL,
+    FOREIGN KEY (project) REFERENCES project ON DELETE CASCADE
 );
 
 CREATE TABLE thread_comment (
@@ -1192,9 +1212,9 @@ CREATE TABLE thread_comment (
     creation_date TODAY NOT NULL,
     edit_date TIMESTAMP CHECK (edit_date <= CURRENT_TIMESTAMP),
     thread INTEGER NOT NULL,
-    author INTEGER NOT NULL,
-    FOREIGN KEY (thread) REFERENCES thread,
-    FOREIGN KEY (author) REFERENCES user_profile
+    author INTEGER,
+    FOREIGN KEY (thread) REFERENCES thread ON DELETE CASCADE,
+    FOREIGN KEY (author) REFERENCES user_profile ON DELETE SET NULL
 );
 
 CREATE TABLE notification (
@@ -1209,13 +1229,13 @@ CREATE TABLE notification (
     task INTEGER,
     task_comment INTEGER,
     project INTEGER,
-    FOREIGN KEY (notified_user) REFERENCES user_profile,
-    FOREIGN KEY (invitation) REFERENCES project_invitation,
-    FOREIGN KEY (thread) REFERENCES thread,
-    FOREIGN KEY (thread_comment) REFERENCES thread_comment,
-    FOREIGN KEY (task) REFERENCES task,
-    FOREIGN KEY (task_comment) REFERENCES task_comment,
-    FOREIGN KEY (project) REFERENCES project,
+    FOREIGN KEY (notified_user) REFERENCES user_profile ON DELETE CASCADE,
+    FOREIGN KEY (invitation) REFERENCES project_invitation ON DELETE CASCADE,
+    FOREIGN KEY (thread) REFERENCES thread ON DELETE CASCADE,
+    FOREIGN KEY (thread_comment) REFERENCES thread_comment ON DELETE CASCADE,
+    FOREIGN KEY (task) REFERENCES task ON DELETE CASCADE,
+    FOREIGN KEY (task_comment) REFERENCES task_comment ON DELETE CASCADE,
+    FOREIGN KEY (project) REFERENCES project ON DELETE CASCADE,
     CHECK (
         (invitation IS NOT NULL)::INTEGER + (thread IS NOT NULL)::INTEGER +
         (thread_comment IS NOT NULL)::INTEGER + (task IS NOT NULL)::INTEGER +
@@ -1229,10 +1249,10 @@ CREATE TABLE report (
     reason TEXT NOT NULL,
     project INTEGER,
     user_profile INTEGER,
-    creator INTEGER NOT NULL,
-    FOREIGN KEY (project) REFERENCES project,
-    FOREIGN KEY (user_profile) REFERENCES user_profile,
-    FOREIGN KEY (creator) REFERENCES user_profile,
+    creator INTEGER,
+    FOREIGN KEY (project) REFERENCES project ON DELETE CASCADE,
+    FOREIGN KEY (user_profile) REFERENCES user_profile ON DELETE CASCADE,
+    FOREIGN KEY (creator) REFERENCES user_profile ON DELETE SET NULL,
     CHECK ((project IS NULL)::INTEGER + (user_profile IS NULL)::INTEGER = 1)
 );
 
@@ -1241,24 +1261,24 @@ CREATE TABLE project_member (
     project INTEGER,
     is_favorite BOOLEAN NOT NULL DEFAULT false,
     PRIMARY KEY (user_profile, project),
-    FOREIGN KEY (user_profile) REFERENCES user_profile,
-    FOREIGN KEY (project) REFERENCES project
+    FOREIGN KEY (user_profile) REFERENCES user_profile ON DELETE CASCADE,
+    FOREIGN KEY (project) REFERENCES project ON DELETE CASCADE
 );
 
 CREATE TABLE task_assignee (
     user_profile INTEGER,
     task INTEGER,
     PRIMARY KEY (user_profile, task),
-    FOREIGN KEY (user_profile) REFERENCES user_profile,
-    FOREIGN KEY (task) REFERENCES task
+    FOREIGN KEY (user_profile) REFERENCES user_profile ON DELETE CASCADE,
+    FOREIGN KEY (task) REFERENCES task ON DELETE CASCADE
 );
 
 CREATE TABLE task_tag (
     task INTEGER,
     tag INTEGER,
     PRIMARY KEY (task, tag),
-    FOREIGN KEY (task) REFERENCES task,
-    FOREIGN KEY (tag) REFERENCES tag
+    FOREIGN KEY (task) REFERENCES task ON DELETE CASCADE,
+    FOREIGN KEY (tag) REFERENCES tag ON DELETE CASCADE
 );
 
 ------------------------------------------------------------
@@ -1269,10 +1289,10 @@ CREATE TABLE task_tag (
 CREATE INDEX notification_search_idx ON notification USING HASH (notified_user);
 
 -- IDX102
-CREATE INDEX task_group_project ON task_group (project, position);
+CREATE INDEX task_group_project ON task_group USING HASH (project);
 
 -- IDX103
-CREATE INDEX task_group_project ON task_group (project, position);
+CREATE INDEX task_task_group ON task USING HASH (task_group);
 
 -- IDX201
 -- introduce auxiliary field to support FTS
@@ -1339,7 +1359,7 @@ LANGUAGE plpgsql;
 --
 DROP TRIGGER IF EXISTS task_search_update ON task;
 CREATE TRIGGER task_search_update
-    BEFORE INSERT OR UPDATE ON task
+    BEFORE INSERT OR UPDATE of name, description ON task
     FOR EACH ROW
     EXECUTE PROCEDURE task_fts_update();
 --
@@ -1491,7 +1511,7 @@ CREATE TRIGGER validate_notification_type
     FOR EACH ROW
     EXECUTE FUNCTION validate_notification_type();
 
---TRIGGER05
+-- TRIGGER05
 CREATE OR REPLACE FUNCTION validate_assignee_project_member() RETURNS TRIGGER AS
 $BODY$
 BEGIN
@@ -1533,7 +1553,7 @@ CREATE TRIGGER validate_task_comment_author_project_member
 CREATE OR REPLACE FUNCTION validate_thread_author_project_member() RETURNS TRIGGER AS
 $BODY$
 BEGIN
-    IF EXISTS (SELECT * FROM project_member WHERE project = NEW.project AND user_profile = NEW.user_profile) THEN
+    IF EXISTS (SELECT * FROM project_member WHERE project = NEW.project AND user_profile = NEW.author) THEN
         RETURN NEW;
     ELSE
         RAISE EXCEPTION 'Thread author must be a member of the thread''s project!';
@@ -1555,7 +1575,7 @@ BEGIN
     IF EXISTS (SELECT * FROM project_member pm JOIN thread t ON NEW.thread = t.id WHERE t.project = pm.project AND pm.user_profile = NEW.author) THEN
         RETURN NEW;
     ELSE
-        RAISE EXCEPTION 'Thread comment author must be a member of the thread''s project!';
+        RAISE EXCEPTION 'Thread author must be a member of the thread''s project!';
     END IF;
 END
 $BODY$
@@ -1566,7 +1586,6 @@ CREATE TRIGGER validate_thread_comment_author_project_member
     BEFORE INSERT ON thread_comment
     FOR EACH ROW
     EXECUTE FUNCTION validate_thread_comment_author_project_member();
-
 ```
 
 ### A.2. Database population
