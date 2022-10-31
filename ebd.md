@@ -17,7 +17,9 @@
 </figure>
 
 ### 2. Additional Business Rules
-****
+
+---
+
 > Additional business rules are represented as UML notes in the Class Diagram.
 
 ---
@@ -64,111 +66,341 @@
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.  
 
-| **TABLE R01**                | user                                              |
-| ---------------------------- | ------------------------------------------------- |
-| **Keys**                     | {id}, {email}                                     |
-| **Functional Dependencies:** |                                                   |
-| FD0101                       | {id} → {email, name, password, blocked, is_admin} |
-| FD0102                       | {email} → {id, name, password, blocked, is_admin} |
-| **NORMAL FORM**              | BCNF                                              |
+<table>
+    <tr>
+        <th><strong>TABLE R01</strong></th>
+        <th>user</th>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{id}, {email}</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies:</strong></td>
+    </tr>
+    <tr>
+        <td>FD0101</td>
+        <td>{id} → {email, name, password, blocked, is_admin}</td>
+    </tr>
+    <tr>
+        <td>FD0102</td>
+        <td>{email} → {id, name, password, blocked, is_admin}</td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| **TABLE R02**                | project                                                                     |
-| ---------------------------- | --------------------------------------------------------------------------- |
-| **Keys**                     | {id}                                                                        |
-| **Functional Dependencies:** |                                                                             |
-| FD0201                       | {id} → {name, creation_date, last_modification_date, archived, coordinator} |
-| **NORMAL FORM**              | BCNF                                                                        |
+<table>
+    <tr>
+        <th><strong>TABLE R02</strong></th>
+        <th>project</th>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{id}</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies:</strong></td>
+    </tr>
+    <tr>
+        <td>FD0201</td>
+        <td>{id} → {name, creation_date, last_modification_date, archived, coordinator}</td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| **TABLE R03**                | project_invitation        |
-| ---------------------------- | ------------------------- |
-| **Keys**                     | {id}                      |
-| **Functional Dependencies:** |                           |
-| FD0301                       | {id} → {creator, project} |
-| **NORMAL FORM**              | BCNF                      |
+<table>
+    <tr>
+        <th><strong>TABLE R03</strong></th>
+        <th>project_invitation</th>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{id}</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies:</strong></td>
+    </tr>
+    <tr>
+        <td>FD0301</td>
+        <td>{id} → {creator, project}</td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| **TABLE R04**                | project_timeline_action                  |
-| ---------------------------- | ---------------------------------------- |
-| **Keys**                     | {id}                                     |
-| **Functional Dependencies:** |                                          |
-| FD0401                       | {id} → {timestamp, description, project} |
-| **NORMAL FORM**              | BCNF                                     |
+<table>
+    <tr>
+        <th><strong>TABLE R04</strong></td>
+        <th>project_timeline_action</td>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{id}</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies:</strong></td>
+    </tr>
+    <tr>
+        <td>FD0401</td>
+        <td>{id} → {timestamp, description, project}</td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| **TABLE R05**                | task_group                                                   |
-| ---------------------------- | ------------------------------------------------------------ |
-| **Keys**                     | {id}, {position, project}                                    |
-| **Functional Dependencies:** |                                                              |
-| FD0501                       | {id} → {name, description, creation_date, position, project} |
-| FD0502                       | {position, project} → {id, name, description, creation_date} |
-| **NORMAL FORM**              | BCNF                                                         |
+<table>
+    <tr>
+        <th><strong>TABLE R05</strong></th>
+        <th>task_group</th>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{id}, {position, project}</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies:</strong></td>
+    </tr>
+    <tr>
+        <td>FD0501</td>
+        <td>{id} → {name, description, creation_date, position, project}</td>
+    </tr>
+    <tr>
+        <td>FD0502</td>
+        <td>{position, project} → {id, name, description, creation_date}</td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| **TABLE R06**                | task                                                                                  |
-| ---------------------------- | ------------------------------------------------------------------------------------- |
-| **Keys**                     | {id}, {position, group}                                                               |
-| **Functional Dependencies:** |                                                                                       |
-| FD0601                       | {id} → {name, description, creation_date, edit_date, state, creator, position, group} |
-| FD0602                       | {position, group} → {id, name, description, creation_date, edit_date, state, creator} |
-| **NORMAL FORM**              | BCNF                                                                                  |
+<table>
+    <tr>
+        <th><strong>TABLE R06</strong></th>
+        <th>task</th>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{id}, {position, group}</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies:</strong></td>
+    </tr>
+    <tr>
+        <td>FD0601</td>
+        <td>{id} → {name, description, creation_date, edit_date, state, creator, position, group}</td>
+    </tr>
+    <tr>
+        <td>FD0602</td>
+        <td>{position, group} → {id, name, description, creation_date, edit_date, state, creator}</td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| **TABLE R07**                | task_comment                                             |
-| ---------------------------- | -------------------------------------------------------- |
-| **Keys**                     | {id}                                                     |
-| **Functional Dependencies:** |                                                          |
-| FD0701                       | {id} → {content, creation_date, edit_date, author, task} |
-| **NORMAL FORM**              | BCNF                                                     |
+<table>
+    <tr>
+        <th><strong>TABLE R07</strong></th>
+        <th>task_comment</th>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{id}</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies:</strong></td>
+    </tr>
+    <tr>
+        <td>FD0701</td>
+        <td>{id} → {content, creation_date, edit_date, author, task}</td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| **TABLE R08**                | tag                                         |
-| ---------------------------- | ------------------------------------------- |
-| **Keys**                     | {id}                                        |
-| **Functional Dependencies:** |                                             |
-| FD0801                       | {id} → {title, description, color, project} |
-| **NORMAL FORM**              | BCNF                                        |
+<table>
+    <tr>
+        <th><strong>TABLE R08</strong></td>
+        <th>tag</td>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{id}</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies:</strong></td>
+    </tr>
+    <tr>
+        <td>FD0801</td>
+        <td>{id} → {title, description, color, project}</td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| **TABLE R09**                | thread                                                             |
-| ---------------------------- | ------------------------------------------------------------------ |
-| **Keys**                     | {id}                                                               |
-| **Functional Dependencies:** |                                                                    |
-| FD0901                       | {id} → {title, content, creation_date, edit_date, author, project} |
-| **NORMAL FORM**              | BCNF                                                               |
+<table>
+    <tr>
+        <th><strong>TABLE R09</strong></th>
+        <th>thread</th>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{id}</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies:</strong></td>
+    </tr>
+    <tr>
+        <td>FD0901</td>
+        <td>{id} → {title, content, creation_date, edit_date, author, project}</td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| **TABLE R10**                | thread_comment                                             |
-| ---------------------------- | ---------------------------------------------------------- |
-| **Keys**                     | {id}                                                       |
-| **Functional Dependencies:** |                                                            |
-| FD1001                       | {id} → {content, creation_date, edit_date, thread, author} |
-| **NORMAL FORM**              | BCNF                                                       |
+<table>
+    <tr>
+        <th><strong>TABLE R10</strong></th>
+        <th>thread_comment</th>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{id}</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies:</strong></td>
+    </tr>
+    <tr>
+        <td>FD1001</td>
+        <td>{id} → {content, creation_date, edit_date, thread, author}</td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| **TABLE R11**                | notification                                                                                                      |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| **Keys**                     | {id}                                                                                                              |
-| **Functional Dependencies:** |                                                                                                                   |
-| FD1101                       | {id} → {creation_date, dismissed, notified_user, invitation, thread, thread_comment, task, task_comment, project} |
-| **NORMAL FORM**              | BCNF                                                                                                              |
+<table>
+    <tr>
+        <th><strong>TABLE R11</strong></th>
+        <th>notification</th>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{id}</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies:</strong></td>
+    </tr>
+    <tr>
+        <td>FD1101</td>
+        <td>{id} → {creation_date, dismissed, notified_user, invitation, thread, thread_comment, task, task_comment, project}</td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| **TABLE R12**                | report                                                 |
-| ---------------------------- | ------------------------------------------------------ |
-| **Keys**                     | {id}                                                   |
-| **Functional Dependencies:** |                                                        |
-| FD1201                       | {id} → {creation_date, reason, project, user, creator} |
-| **NORMAL FORM**              | BCNF                                                   |
+<table>
+    <tr>
+        <th><strong>TABLE R12</strong></th>
+        <th>report</th>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{id}</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies:</strong></td>
+    </tr>
+    <tr>
+        <td>FD1201</td>
+        <td>{id} → {creation_date, reason, project, user, creator}</td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| **TABLE R13**                | project_member                  |
-| ---------------------------- | ------------------------------- |
-| **Keys**                     | {user, project}                 |
-| **Functional Dependencies:** |                                 |
-| FD1301                       | {user, project} → {is_favorite} |
-| **NORMAL FORM**              | BCNF                            |
+<table>
+    <tr>
+        <th><strong>TABLE R13</strong></th>
+        <th>project_member</th>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{user, project}</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies:</strong></td>
+    </tr>
+    <tr>
+        <td>FD1301</td>
+        <td>{user, project} → {is_favorite}</td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| **TABLE R14**                | task_assignee |
-| ---------------------------- | ------------- |
-| **Keys**                     | {user, task}  |
-| **Functional Dependencies:** | *none*        |
-| **NORMAL FORM**              | BCNF          |
+<table>
+    <tr>
+        <th><strong>TABLE R14</strong></th>
+        <th>task_assignee</th>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{user, task}</td>
+    </tr>
+    <tr>
+        <td><strong>Functional Dependencies:</strong></td>
+        <td><em>none</em></td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| **TABLE R15**                | TaskTag     |
-| ---------------------------- | ----------- |
-| **Keys**                     | {task, tag} |
-| **Functional Dependencies:** | *none*      |
-| **NORMAL FORM**              | BCNF        |
+<table>
+    <tr>
+        <th><strong>TABLE R15</strong></th>
+        <th>TaskTag</th>
+    </tr>
+    <tr>
+        <td><strong>Keys</strong></td>
+        <td>{task, tag}</td>
+    </tr>
+    <tr>
+        <td><strong>Functional Dependencies:</strong></td>
+        <td><em>none</em></td>
+    </tr>
+    <tr>
+        <td><strong>NORMAL FORM</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
 Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational schema is also in the BCNF and, therefore, the schema does not need to be further normalized.
 
@@ -179,7 +411,7 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
 > Brief presentation of the artefact goals.
 
 ### 1. Database Workload
- 
+
 > A study of the predicted system load (database load).
 > Estimate of tuples at each relation.
 
@@ -204,33 +436,72 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
 ### 2. Proposed Indices
 
 #### 2.1. Performance Indices
- 
+
 > Indices proposed to improve performance of the identified queries.
 
-| **Index**         | IDX101                                                                                                                                                                              |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Relation**      | notification                                                                                                                                                                        |
-| **Attribute**     | notified_user                                                                                                                                                                       |
-| **Type**          | Hash                                                                                                                                                                                |
-| **Cardinality**   | low                                                                                                                                                                                 |
-| **Clustering**    | None                                                                                                                                                                                |
-| **Justification** | This index is useful because the user will have access to all of their unseen notifications, which are connected to a specific user, so searches on that attribute will be frequent |
-| `SQL code`        |                                                                                                                                                                                     |
-```pgsql
-CREATE INDEX notification_search_idx ON notication USING HASH (notified_user);
-```
-#### 2.2. Full-text Search Indices 
+<table>
+    <tr>
+        <th><strong>Index</strong></th>
+        <th>IDX101</th>
+    </tr>
+    <tr>
+        <td><strong>Relation</strong></td>
+        <td>notification</td>
+    </tr>
+    <tr>
+        <td><strong>Attribute</strong></td>
+        <td>notified_user</td>
+    </tr>
+    <tr>
+        <td><strong>Type</strong></td>
+        <td>Hash</td>
+    </tr>
+    <tr>
+        <td><strong>Cardinality</strong></td>
+        <td>low</td>
+    </tr>
+    <tr>
+        <td><strong>Clustering</strong></td>
+        <td>None</td>
+    </tr>
+    <tr>
+        <td><strong>Justification</strong></td>
+        <td>This index is useful because the user will have access to all of their unseen notifications, which are connected to a specific user, so searches on that attribute will be frequent</td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>CREATE INDEX notification_search_idx ON notication USING HASH (notified_user);</code></pre></td>
+    </tr>
+</table>
 
-| **Index**         | IDX201                                                                                                                                                                         |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Relation**      | task                                                                                                                                                                           |
-| **Attribute**     | name (A), description (B), tags (C, not an attribute but will be indexed)                                                                                                      |
-| **Type**          | GIN                                                                                                                                                                            |
-| **Clustering**    | None                                                                                                                                                                           |
-| **Justification** | Since the main focus of the product is to provide a task management system for projects, it is important to provide a powerful mechanism to search for tasks, hence this index |
-| `SQL code`        |                                                                                                                                                                                |
-```pgsql
--- introduce auxiliary field to support FTS
+#### 2.2. Full-text Search Indices
+
+<table>
+    <tr>
+        <th><strong>Index</strong></th>
+        <th>IDX201</th>
+    </tr>
+    <tr>
+        <td><strong>Relation</strong></td>
+        <td>task</td>
+    </tr>
+    <tr>
+        <td><strong>Attribute</strong></td>
+        <td>name (A), description (B), tags (C, not an attribute but will be indexed)</td>
+    </tr>
+    <tr>
+        <td><strong>Type</strong></td>
+        <td>GIN</td>
+    </tr>
+    <tr>
+        <td><strong>Clustering</strong></td>
+        <td>None</td>
+    </tr>
+    <tr>
+        <td><strong>Justification</strong></td>
+        <td>Since the main focus of the product is to provide a task management system for projects, it is important to provide a powerful mechanism to search for tasks, hence this index</td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>-- introduce auxiliary field to support FTS
 ALTER TABLE task ADD COLUMN fts_search TSVECTOR;
 
 -- helper View to facilitate collecting tags and respective tasks
@@ -246,18 +517,18 @@ CREATE FUNCTION task_fts_update() RETURNS TRIGGER AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
         NEW.fts_search = (
-			setweight(to_tsvector('english', NEW.name), 'A') || 
-			setweight(to_tsvector('english', COALESCE(NEW.description, '')), 'B') ||
-			setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = NEW.id)), 'C')
-		);
+            setweight(to_tsvector('english', NEW.name), 'A') ||
+            setweight(to_tsvector('english', COALESCE(NEW.description, '')), 'B') ||
+            setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = NEW.id)), 'C')
+        );
     END IF;
     IF TG_OP = 'UPDATE' THEN
         IF (NEW.name <> OLD.name OR NEW.description <> OLD.description) THEN
-			NEW.fts_search = (
-            	setweight(to_tsvector('english', NEW.name), 'A') ||
-            	setweight(to_tsvector('english', COALESCE(NEW.description, '')), 'B') ||
-            	setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = NEW.id)), 'C')
-        	);  
+            NEW.fts_search = (
+                setweight(to_tsvector('english', NEW.name), 'A') ||
+                setweight(to_tsvector('english', COALESCE(NEW.description, '')), 'B') ||
+                setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = NEW.id)), 'C')
+            );  
         END IF;
     END IF;
 
@@ -268,24 +539,24 @@ LANGUAGE plpgsql;
 CREATE FUNCTION task_tag_fts_update() RETURNS TRIGGER AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
-		CREATE TEMP TABLE curr_task AS
-			SELECT * FROM task WHERE id = NEW.task;
-	
+        CREATE TEMP TABLE curr_task AS
+            SELECT * FROM task WHERE id = NEW.task;
+
         UPDATE task SET fts_search=(
-			setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
-			setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
-			setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task))), 'C')
-		) WHERE id = (SELECT id FROM curr_task);
+            setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
+            setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
+            setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task))), 'C')
+        ) WHERE id = (SELECT id FROM curr_task);
     END IF;
     IF TG_OP = 'DELETE' THEN
-		CREATE TEMP TABLE curr_task AS
-			SELECT * FROM task WHERE id = OLD.task;
+        CREATE TEMP TABLE curr_task AS
+            SELECT * FROM task WHERE id = OLD.task;
 
-		UPDATE task SET fts_search=(
-			setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
-			setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
-			setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task))), 'C')
-		) WHERE id = (SELECT id FROM curr_task);  
+        UPDATE task SET fts_search=(
+            setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
+            setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
+            setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task))), 'C')
+        ) WHERE id = (SELECT id FROM curr_task);  
     END IF;
 
     -- cleanup
@@ -299,27 +570,45 @@ CREATE TRIGGER task_search_update
     BEFORE INSERT OR UPDATE ON task
     FOR EACH ROW
     EXECUTE PROCEDURE task_fts_update();
-	
-CREATE TRIGGER task_tag_search_update
-	AFTER INSERT OR DELETE ON task_tag
-	FOR EACH ROW
-	EXECUTE PROCEDURE task_tag_fts_update();
 
+CREATE TRIGGER task_tag_search_update
+    AFTER INSERT OR DELETE ON task_tag
+    FOR EACH ROW
+    EXECUTE PROCEDURE task_tag_fts_update();
 
 -- create index to make searches performant on the FTS auxiliary field
 CREATE INDEX task_fts_idx ON task USING GIN (fts_search);
-```
+</code></pre></td>
+    </tr>
+</table>                                                                                                                                                                             |
 
-| **Index**         | IDX202                                                                                                                                                                                                                                                                                                    |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Relation**      | project                                                                                                                                                                                                                                                                                                   |
-| **Attribute**     | name (A), coordinator (B, not an attribute but will be indexed)                                                                                                                                                                                                                                           |
-| **Type**          | GIN                                                                                                                                                                                                                                                                                                       |
-| **Clustering**    | None                                                                                                                                                                                                                                                                                                      |
-| **Justification** | Since the main focus of the product is to provide a task management system for projects, it is important to provide a powerful mechanism to search for projects, hence this index. Besides this there might be occasions when the user might want to search for the projects another user is coordinating |
-| `SQL code`        |                                                                                                                                                                                                                                                                                                           |
-```pgsql
--- introduce auxiliary field to support FTS
+<table>
+    <tr>
+        <td><strong>Index</strong></td>
+        <td>IDX202</td>
+    </tr>
+    <tr>
+        <td><strong>Relation</strong></td>
+        <td>project</td>
+    </tr>
+    <tr>
+        <td><strong>Attribute</strong></td>
+        <td>name (A), coordinator (B, not an attribute but will be indexed)</td>
+    </tr>
+    <tr>
+        <td><strong>Type</strong></td>
+        <td>GIN</td>
+    </tr>
+    <tr>
+        <td><strong>Clustering</strong></td>
+        <td>None</td>
+    </tr>
+    <tr>
+        <td><strong>Justification</strong></td>
+        <td>Since the main focus of the product is to provide a task management system for projects, it is important to provide a powerful mechanism to search for projects, hence this index. Besides this there might be occasions when the user might want to search for the projects another user is coordinating</td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>-- introduce auxiliary field to support FTS
 ALTER TABLE project ADD COLUMN fts_search TSVECTOR;
 
 -- automatically keep ts_vectors up to date so that FTS is up to date
@@ -327,16 +616,16 @@ CREATE FUNCTION project_fts_update() RETURNS TRIGGER AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
         NEW.fts_search = (
-			setweight(to_tsvector('english', NEW.name), 'A') || 
-			setweight(to_tsvector('english', (SELECT name FROM user_profile WHERE id = NEW.coordinator)), 'B')
-		);
+            setweight(to_tsvector('english', NEW.name), 'A') || 
+            setweight(to_tsvector('english', (SELECT name FROM user_profile WHERE id = NEW.coordinator)), 'B')
+        );
     END IF;
     IF TG_OP = 'UPDATE' THEN
         IF (NEW.name <> OLD.name OR NEW.coordinator <> OLD.coordinator) THEN
-			NEW.fts_search = (
-            	setweight(to_tsvector('english', NEW.name), 'A') ||
-            	setweight(to_tsvector('english', (SELECT name FROM user_profile WHERE id = NEW.coordinator)), 'B')
-        	);  
+            NEW.fts_search = (
+                setweight(to_tsvector('english', NEW.name), 'A') ||
+                setweight(to_tsvector('english', (SELECT name FROM user_profile WHERE id = NEW.coordinator)), 'B')
+            );  
         END IF;
     END IF;
 
@@ -349,20 +638,30 @@ CREATE TRIGGER project_search_update
     FOR EACH ROW
     EXECUTE PROCEDURE project_fts_update();
 
-
 -- create index to make searches performant on the FTS auxiliary field
 CREATE INDEX project_fts_idx ON task USING GIN (fts_search);
-```
+</code></pre></td>
+    </tr>
+</table>
 
 ### 3. Triggers
- 
+
 > User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.  
 
 <table>
-<tr><th>Trigger</th><td>TRIGGER01</td></tr>
-<tr><th>Description</th><td>Adjusts the order of all task groups within a project when one of them is changed.</td></tr>
-<tr><th colspan="2">SQL Code</th></tr>
-<tr><td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION reorder_task_groups() RETURNS TRIGGER AS
+    <tr>
+        <th>**Trigger**</th>
+        <th>TRIGGER01</th>
+    </tr>
+    <tr>
+        <td>**Description**</td>
+        <td>Adjusts the order of all task groups within a project when one of them is changed.</td>
+    </tr>
+    <tr>
+        <td colspan="2">**SQL Code**</td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION reorder_task_groups() RETURNS TRIGGER AS
 $BODY$
 BEGIN
     UPDATE task_group
@@ -377,15 +676,25 @@ DROP TRIGGER IF EXISTS reorder_task_groups ON task_group;
 CREATE TRIGGER reorder_task_groups
     BEFORE UPDATE OF position ON task_group
     FOR EACH ROW
+    WHEN (pg_trigger_depth() = 0)
     EXECUTE FUNCTION reorder_task_groups();
 </code></pre></td></tr>
 </table>
 
 <table>
-<tr><th>Trigger</th><td>TRIGGER02</td></tr>
-<tr><th>Description</th><td>Adjusts the order of all tasks within a task group or across task groups when one of them is changed.</td></tr>
-<tr><th colspan="2">SQL Code</th></tr>
-<tr><td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION reorder_tasks() RETURNS TRIGGER AS
+    <tr>
+        <th>**Trigger**</th>
+        <th>TRIGGER02</th>
+    </tr>
+    <tr>
+        <td>**Description**</td>
+        <td>Adjusts the order of all tasks within a task group or across task groups when one of them is changed.</td>
+    </tr>
+    <tr>
+        <td colspan="2">**SQL Code**</td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION reorder_tasks() RETURNS TRIGGER AS
 $BODY$
 BEGIN
     IF OLD.task_group = NEW.task_group THEN
@@ -416,24 +725,33 @@ CREATE TRIGGER reorder_tasks
 </table>
 
 <table>
-<tr><th>Trigger</th><td>TRIGGER03</td></tr>
-<tr><th>Description</th><td>Raise an error if trying to add a tag to a task that is not of the same project</td></tr>
-<tr><th colspan="2">SQL Code</th></tr>
-<tr><td colspan="2"><pre lang="sql"><code>DROP TRIGGER IF EXISTS invalid_task_tag ON task_tag;
+    <tr>
+        <th>**Trigger**</th>
+        <th>TRIGGER03</th>
+    </tr>
+    <tr>
+        <td>**Description**</td>
+        <td>Raise an error if trying to add a tag to a task that is not of the same project</td>
+    </tr>
+    <tr>
+        <td colspan="2">**SQL Code**</td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>DROP TRIGGER IF EXISTS invalid_task_tag ON task_tag;
 CREATE TRIGGER invalid_task_tag
     BEFORE INSERT ON task_tag
     WHEN (
-            SELECT p.id 
-            FROM tag 
-            JOIN project p ON tag.project = p.id 
+            SELECT p.id
+            FROM tag
+            JOIN project p ON tag.project = p.id
             WHERE tag.id = NEW.tag
-        ) 
+        )
         <>
         (
-            SELECT p.id 
-            FROM task 
-            JOIN task_group ON task.task_group = task_group.id 
-            JOIN project p ON task_group.project = p.id 
+            SELECT p.id
+            FROM task
+            JOIN task_group ON task.task_group = task_group.id
+            JOIN project p ON task_group.project = p.id
             WHERE task.id = NEW.task
         )
     BEGIN
@@ -443,7 +761,7 @@ CREATE TRIGGER invalid_task_tag
 </table>
 
 ### 4. Transactions
- 
+
 > Transactions needed to assure the integrity of the data.  
 
 | SQL Reference       | Transaction Name                    |
@@ -452,11 +770,10 @@ CREATE TRIGGER invalid_task_tag
 | Isolation level     | Isolation level of the transaction. |
 | `Complete SQL Code` |                                     |
 
-
 ## Annex A. SQL Code
 
 > The database scripts are included in this annex to the EBD component.
-> 
+>
 > The database creation script and the population script should be presented as separate elements.
 > The creation script includes the code necessary to build (and rebuild) the database.
 > The population script includes an amount of tuples suitable for testing and with plausible values for the fields of the database.
@@ -663,14 +980,14 @@ CREATE TABLE task_tag (
 
 ---
 
-
 ## Revision history
 
 N/A
 
-***
+---
+
 GROUP21gg, DD/MM/2021
- 
+
 * Beatriz Maia da Silva Cruz, up201905517@edu.fe.up.pt
 * João António Semedo Pereira, up202007145@edu.fe.up.pt
 * Nuno Afonso Anjos Pereira, up202007865@edu.fe.up.pt (Editor)
