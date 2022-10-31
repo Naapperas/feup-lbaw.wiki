@@ -18,11 +18,7 @@
 
 ### 2. Additional Business Rules
 
----
-
 > Additional business rules are represented as UML notes in the Class Diagram.
-
----
 
 ## A5: Relational Schema, validation and schema refinement
 
@@ -509,15 +505,13 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
     <tr>
         <td colspan="2"><pre lang="sql"><code>-- introduce auxiliary field to support FTS
 ALTER TABLE task ADD COLUMN fts_search TSVECTOR;
-
 -- helper View to facilitate collecting tags and respective tasks
-DROP VIEW fts_task_tag;
+DROP VIEW IF EXISTS fts_task_tag;
 CREATE VIEW fts_task_tag AS
     SELECT tsk_tg.task AS task_id, string_agg(tg.title, ' ') AS task_tag_names
     FROM task_tag tsk_tg
     JOIN tag tg ON tg.id = tsk_tg.tag
     GROUP BY tsk_tg.task;
-
 -- automatically keep ts_vectors up to date so that FTS is up to date
 CREATE FUNCTION task_fts_update() RETURNS TRIGGER AS $$
 BEGIN
@@ -537,17 +531,15 @@ BEGIN
             );  
         END IF;
     END IF;
-
     RETURN NEW;
 END $$
 LANGUAGE plpgsql;
-
+--
 CREATE FUNCTION task_tag_fts_update() RETURNS TRIGGER AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
         CREATE TEMP TABLE curr_task AS
             SELECT * FROM task WHERE id = NEW.task;
-
         UPDATE task SET fts_search=(
             setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
             setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
@@ -557,31 +549,29 @@ BEGIN
     IF TG_OP = 'DELETE' THEN
         CREATE TEMP TABLE curr_task AS
             SELECT * FROM task WHERE id = OLD.task;
-
         UPDATE task SET fts_search=(
             setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
             setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
             setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task))), 'C')
         ) WHERE id = (SELECT id FROM curr_task);  
     END IF;
-
     -- cleanup
     DROP TABLE IF EXISTS curr_task;
-
     RETURN NEW;
 END $$
 LANGUAGE plpgsql;
-
+--
+DROP TRIGGER IF EXISTS task_search_update ON task;
 CREATE TRIGGER task_search_update
     BEFORE INSERT OR UPDATE ON task
     FOR EACH ROW
     EXECUTE PROCEDURE task_fts_update();
-
+--
+DROP TRIGGER IF EXISTS task_tag_search_update ON task_tag;
 CREATE TRIGGER task_tag_search_update
     AFTER INSERT OR DELETE ON task_tag
     FOR EACH ROW
     EXECUTE PROCEDURE task_tag_fts_update();
-
 -- create index to make searches performant on the FTS auxiliary field
 CREATE INDEX task_fts_idx ON task USING GIN (fts_search);
 </code></pre></td>
@@ -619,7 +609,6 @@ CREATE INDEX task_fts_idx ON task USING GIN (fts_search);
     <tr>
         <td colspan="2"><pre lang="sql"><code>-- introduce auxiliary field to support FTS
 ALTER TABLE project ADD COLUMN fts_search TSVECTOR;
-
 -- automatically keep ts_vectors up to date so that FTS is up to date
 CREATE FUNCTION project_fts_update() RETURNS TRIGGER AS $$
 BEGIN
@@ -637,16 +626,15 @@ BEGIN
             );  
         END IF;
     END IF;
-
     RETURN NEW;
 END $$
 LANGUAGE plpgsql;
-
+--
+DROP TRIGGER IF EXISTS project_search_update ON project;
 CREATE TRIGGER project_search_update
     BEFORE INSERT OR UPDATE ON project
     FOR EACH ROW
     EXECUTE PROCEDURE project_fts_update();
-
 -- create index to make searches performant on the FTS auxiliary field
 CREATE INDEX project_fts_idx ON task USING GIN (fts_search);
 </code></pre></td>
@@ -680,7 +668,7 @@ BEGIN
 END
 $BODY$
 LANGUAGE plpgsql;
-
+--
 DROP TRIGGER IF EXISTS reorder_task_groups ON task_group;
 CREATE TRIGGER reorder_task_groups
     BEFORE UPDATE OF position ON task_group
@@ -723,7 +711,7 @@ BEGIN
 END
 $BODY$
 LANGUAGE plpgsql;
-
+--
 DROP TRIGGER IF EXISTS reorder_tasks ON task;
 CREATE TRIGGER reorder_tasks
     BEFORE UPDATE OF position, task_group ON task
@@ -986,8 +974,6 @@ CREATE TABLE task_tag (
 ### A.2. Database population
 
 > Only a sample of the database population script may be included here, e.g. the first 10 lines. The full script must be available in the repository.
-
----
 
 ## Revision history
 
