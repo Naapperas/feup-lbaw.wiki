@@ -32,17 +32,17 @@
 | Relation reference | Relation Compact Notation                                                                                                                                                                                                                                                                                                                  |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | R01                | user_profile             (<ins>id</ins>, name **NN**, email **NN UK**, password **NN**, blocked **NN DF** False, is_admin **NN DF** False)                                                                                                                                                                                                 |
-| R02                | project                  (<ins>id</ins>, name **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, last_modification_date **CK** last_modification_date ≤ Today, archived **NN DF** False, coordinator → user_profile **NN**)                                                                                               |
+| R02                | project                  (<ins>id</ins>, name **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, last_modification_date **CK** last_modification_date ≤ Today, archived **NN DF** False, coordinator → user_profile)                                                                                               |
 | R03                | project_invitation       (<ins>id</ins>, creator → user_profile **NN**, project → project **NN**)                                                                                                                                                                                                                                          |
 | R04                | project_timeline_action  (<ins>id</ins>, timestamp **NN DF** Today **CK** timestamp ≤ Today, description **NN**, project → project **NN**)                                                                                                                                                                                                 |
 | R05                | task_group               (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, position **NN**, project → project **NN**, (position, project) **UK**)                                                                                                                                      |
-| R06                | task                     (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, state **NN CK** state **IN** task_state, creator → user_profile **NN**, position **NN**, group → task_group **NN**, (position, group) **UK**)                           |
-| R07                | task_comment             (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user_profile **NN**, task → task **NN**)                                                                                                                                 |
+| R06                | task                     (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, state **NN CK** state **IN** task_state, creator → user_profile, position **NN**, group → task_group **NN**, (position, group) **UK**)                           |
+| R07                | task_comment             (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user_profile, task → task **NN**)                                                                                                                                 |
 | R08                | tag                      (<ins>id</ins>, title **NN**, description, color **NN**, project -> Project **NN**)                                                                                                                                                                                                                               |
-| R09                | thread                   (<ins>id</ins>, title **NN**, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user_profile **NN**, project → project **NN**)                                                                                                             |
-| R10                | thread_comment           (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, thread → thread **NN**, author → user_profile **NN**)                                                                                                                             |
+| R09                | thread                   (<ins>id</ins>, title **NN**, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user_profile, project → project **NN**)                                                                                                             |
+| R10                | thread_comment           (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, thread → thread **NN**, author → user_profile)                                                                                                                             |
 | R11                | notification             (<ins>id</ins>, type **IN** notification_type,creation_date **NN DF** Today **CK** creation_date ≤ Today, dismissed **NN DF** False, notified_user → user_profile **NN**, invitation → invitation, thread → thread, thread_comment → thread_comment, task → task, task_comment → task_comment, project → project) |
-| R12                | report                   (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, reason **NN**, project → project, user_profile → user_profile, creator → user_profile **NN**, **CK** project **NN XOR** user_profile **NN**)                                                                                          |
+| R12                | report                   (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, reason **NN**, project → project, user_profile → user_profile, creator → user_profile, **CK** project **NN XOR** user_profile **NN**)                                                                                          |
 | R13                | project_member           (<ins>user_profile</ins> → user_profile, <ins>project</ins> → project, is_favorite **NN DF** False)                                                                                                                                                                                                               |
 | R14                | task_assignee            (<ins>user_profile</ins> → user_profile, <ins>task</ins> → task)                                                                                                                                                                                                                                                  |
 | R15                | task_tag                 (<ins>task</ins> → task, <ins>tag</ins> → tag)                                                                                                                                                                                                                                                                    |
@@ -622,7 +622,7 @@ CREATE OR REPLACE FUNCTION task_tag_fts_update() RETURNS TRIGGER AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
         CREATE TEMP TABLE curr_task AS
-            SELECT * FROM task WHERE id = NEW.task;
+            SELECT * FROM task WHERE id = NEW.task ON COMMIT DROP;
         UPDATE task SET fts_search=(
             setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
             setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
@@ -633,7 +633,7 @@ BEGIN
     END IF;
     IF TG_OP = 'DELETE' THEN
         CREATE TEMP TABLE curr_task AS
-            SELECT * FROM task WHERE id = OLD.task;
+            SELECT * FROM task WHERE id = OLD.task ON COMMIT DROP;
         UPDATE task SET fts_search=(
             setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
             setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
@@ -1027,7 +1027,7 @@ CREATE TRIGGER validate_thread_comment_author_project_member
     </tr>
     <tr>
         <td><strong>Justification</strong></td>
-        <td>This transactions is to be used when and if users want to setup a new project if some some sane defaults already present</td>
+        <td>This transactions is to be used when and if users want to setup a new project with some sane defaults already present.</td>
     </tr>
     <tr>
         <td><strong>Isolation level</strong></td>
@@ -1044,7 +1044,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 INSERT INTO project (name, coordinator)
     VALUES ($project_name, $coordinator);
 --
-CREATE TEMP TABLE new_project AS SELECT currval(pg_get_serial_sequence('project','id')) AS id;
+CREATE TEMP TABLE new_project AS SELECT currval(pg_get_serial_sequence('project','id')) AS id ON COMMIT DROP;
 --
 INSERT INTO task_group (name, position, project)
     VALUES ('Backlog', 1, (SELECT id FROM new_project)),
@@ -1331,7 +1331,7 @@ CREATE OR REPLACE FUNCTION task_tag_fts_update() RETURNS TRIGGER AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
         CREATE TEMP TABLE curr_task AS
-            SELECT * FROM task WHERE id = NEW.task;
+            SELECT * FROM task WHERE id = NEW.task ON COMMIT DROP;
         UPDATE task SET fts_search=(
             setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
             setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
@@ -1342,7 +1342,7 @@ BEGIN
     END IF;
     IF TG_OP = 'DELETE' THEN
         CREATE TEMP TABLE curr_task AS
-            SELECT * FROM task WHERE id = OLD.task;
+            SELECT * FROM task WHERE id = OLD.task ON COMMIT DROP;
         UPDATE task SET fts_search=(
             setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
             setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
