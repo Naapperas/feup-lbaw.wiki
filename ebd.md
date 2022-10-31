@@ -1324,6 +1324,27 @@ CREATE TRIGGER invalid_task_tag
     BEFORE INSERT ON task_tag
     FOR EACH ROW
     EXECUTE FUNCTION invalid_task_tag();
+
+-- TRIGGER04
+CREATE OR REPLACE FUNCTION validate_notification_type() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    -- in the future we can support multiple entities referenced.
+    IF ((NEW.invitation IS NOT NULL)::INTEGER + (NEW.thread IS NOT NULL)::INTEGER + (NEW.thread_comment IS NOT NULL)::INTEGER + (NEW.task IS NOT NULL)::INTEGER + (NEW.task_comment IS NOT NULL)::INTEGER + (NEW.project IS NOT NULL)::INTEGER = 1) THEN
+        RETURN NEW;
+    ELSE
+        RAISE EXCEPTION 'Invalid notification data for %!', NEW.type;
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS validate_notification_type ON notification;
+CREATE TRIGGER validate_notification_type
+    BEFORE INSERT ON notification
+    FOR EACH ROW
+    EXECUTE FUNCTION validate_notification_type();
+
 ```
 
 ### A.2. Database population
