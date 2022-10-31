@@ -386,7 +386,7 @@
 <table>
     <tr>
         <th><strong>TABLE R15</strong></th>
-        <th>TaskTag</th>
+        <th>task_tag</th>
     </tr>
     <tr>
         <td><strong>Keys</strong></td>
@@ -469,6 +469,9 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
         <td>This index is useful because the user will have access to all of their unseen notifications, which are connected to a specific user, so searches on that attribute will be frequent</td>
     </tr>
     <tr>
+        <td colspan="2"><strong>SQL Code</strong></td>
+    </tr>
+    <tr>
         <td colspan="2"><pre lang="sql"><code>CREATE INDEX notification_search_idx ON notication USING HASH (notified_user);</code></pre></td>
     </tr>
 </table>
@@ -499,6 +502,9 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
     <tr>
         <td><strong>Justification</strong></td>
         <td>Since the main focus of the product is to provide a task management system for projects, it is important to provide a powerful mechanism to search for tasks, hence this index</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>SQL Code</strong></td>
     </tr>
     <tr>
         <td colspan="2"><pre lang="sql"><code>-- introduce auxiliary field to support FTS
@@ -608,6 +614,9 @@ CREATE INDEX task_fts_idx ON task USING GIN (fts_search);
         <td>Since the main focus of the product is to provide a task management system for projects, it is important to provide a powerful mechanism to search for projects, hence this index. Besides this there might be occasions when the user might want to search for the projects another user is coordinating</td>
     </tr>
     <tr>
+        <td colspan="2"><strong>SQL Code</strong></td>
+    </tr>
+    <tr>
         <td colspan="2"><pre lang="sql"><code>-- introduce auxiliary field to support FTS
 ALTER TABLE project ADD COLUMN fts_search TSVECTOR;
 
@@ -650,15 +659,15 @@ CREATE INDEX project_fts_idx ON task USING GIN (fts_search);
 
 <table>
     <tr>
-        <th>**Trigger**</th>
+        <th><strong>Trigger</strong></th>
         <th>TRIGGER01</th>
     </tr>
     <tr>
-        <td>**Description**</td>
+        <td><strong>Description</strong></td>
         <td>Adjusts the order of all task groups within a project when one of them is changed.</td>
     </tr>
     <tr>
-        <td colspan="2">**SQL Code**</td>
+        <td colspan="2"><strong>SQL Code</strong></td>
     </tr>
     <tr>
         <td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION reorder_task_groups() RETURNS TRIGGER AS
@@ -683,15 +692,15 @@ CREATE TRIGGER reorder_task_groups
 
 <table>
     <tr>
-        <th>**Trigger**</th>
+        <th><strong>Trigger</strong></th>
         <th>TRIGGER02</th>
     </tr>
     <tr>
-        <td>**Description**</td>
+        <td><strong>Description</strong></td>
         <td>Adjusts the order of all tasks within a task group or across task groups when one of them is changed.</td>
     </tr>
     <tr>
-        <td colspan="2">**SQL Code**</td>
+        <td colspan="2"><strong>SQL Code</strong></td>
     </tr>
     <tr>
         <td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION reorder_tasks() RETURNS TRIGGER AS
@@ -726,15 +735,15 @@ CREATE TRIGGER reorder_tasks
 
 <table>
     <tr>
-        <th>**Trigger**</th>
+        <th><strong>Trigger</strong></th>
         <th>TRIGGER03</th>
     </tr>
     <tr>
-        <td>**Description**</td>
+        <td><strong>Description</strong></td>
         <td>Raise an error if trying to add a tag to a task that is not of the same project</td>
     </tr>
     <tr>
-        <td colspan="2">**SQL Code**</td>
+        <td colspan="2"><strong>SQL Code</strong></td>
     </tr>
     <tr>
         <td colspan="2"><pre lang="sql"><code>DROP TRIGGER IF EXISTS invalid_task_tag ON task_tag;
@@ -969,7 +978,7 @@ CREATE TABLE task_tag (
     task INTEGER,
     tag INTEGER,
     PRIMARY KEY (task, tag),
-    FOREIGN KEY (task) REFERENCES Task,
+    FOREIGN KEY (task) REFERENCES task,
     FOREIGN KEY (tag) REFERENCES tag
 );
 ```
