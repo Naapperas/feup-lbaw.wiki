@@ -793,7 +793,6 @@ CREATE TRIGGER invalid_task_tag
 > The creation script includes the code necessary to build (and rebuild) the database.
 > The population script includes an amount of tuples suitable for testing and with plausible values for the fields of the database.
 
-
 ### A.1. Database schema
 
 ```sql
@@ -974,7 +973,8 @@ CREATE TABLE report (
     creator INTEGER NOT NULL,
     FOREIGN KEY (project) REFERENCES project,
     FOREIGN KEY (user_profile) REFERENCES user_profile,
-    FOREIGN KEY (creator) REFERENCES user_profile
+    FOREIGN KEY (creator) REFERENCES user_profile,
+    CHECK ((project IS NULL)::INTEGER + (user_profile IS NULL)::INTEGER = 1)
 );
 
 CREATE TABLE project_member (
@@ -1050,7 +1050,9 @@ BEGIN
         UPDATE task SET fts_search=(
             setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
             setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
-            setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task))), 'C')
+            setweight(to_tsvector('english', (
+                SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task)
+            )), 'C')
         ) WHERE id = (SELECT id FROM curr_task);
     END IF;
     IF TG_OP = 'DELETE' THEN
@@ -1059,7 +1061,9 @@ BEGIN
         UPDATE task SET fts_search=(
             setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
             setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
-            setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task))), 'C')
+            setweight(to_tsvector('english', (
+                SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task)
+            )), 'C')
         ) WHERE id = (SELECT id FROM curr_task);  
     END IF;
     -- cleanup
@@ -1091,14 +1095,18 @@ BEGIN
     IF TG_OP = 'INSERT' THEN
         NEW.fts_search = (
             setweight(to_tsvector('english', NEW.name), 'A') || 
-            setweight(to_tsvector('english', (SELECT name FROM user_profile WHERE id = NEW.coordinator)), 'B')
+            setweight(to_tsvector('english', (
+                SELECT name FROM user_profile WHERE id = NEW.coordinator
+            )), 'B')
         );
     END IF;
     IF TG_OP = 'UPDATE' THEN
         IF (NEW.name <> OLD.name OR NEW.coordinator <> OLD.coordinator) THEN
             NEW.fts_search = (
                 setweight(to_tsvector('english', NEW.name), 'A') ||
-                setweight(to_tsvector('english', (SELECT name FROM user_profile WHERE id = NEW.coordinator)), 'B')
+                setweight(to_tsvector('english', (
+                    SELECT name FROM user_profile WHERE id = NEW.coordinator
+                )), 'B')
             );  
         END IF;
     END IF;
@@ -1201,49 +1209,90 @@ CREATE TRIGGER invalid_task_tag
 
 ### A.2. Database population
 
-
-```sql 
-INSERT INTO 
-        user_profile(id, name, email, password, blocekd, is_admin)
-
+```sql
+INSERT INTO
+    user_profile(id, name, email, password, blocked, is_admin)
 VALUES
-(1, 'Gleda Goodram', 'ggoodram0@booking.com', 'vvAKpaezQOO', true, true),
-(2, 'Gareth Edinburough', 'gedinburough1@gnu.org', 'd0U1Xs', true, true),
-(3, 'Brita Behrend', 'bbehrend2@google.co.jp', 'AT2Kwhvo4WNb', true, false),
-(4, 'Dev Camin', 'dcamin3@gmpg.org', 'vfW1BNW12T', true, false),
-(5, 'Syd McCerery', 'smccerery4@nymag.com', 'reEn1CiKgadp', true, true),
-(6, 'Edee Spillane', 'espillane5@google.de', 'Xg6elqWh2usd', true, true),
-(7, 'Emmi Pestor', 'epestor6@google.co.uk', 'sn6pA7E', false, false),
-(8, 'Hillard Britton', 'hbritton7@woothemes.com', '9o1pW1hlQk13', true, true),
-(9, 'Katuscha Scarrisbrick', 'kscarrisbrick8@ox.ac.uk', 'yo2iNxDv', false, false),
-(10, 'Romain Kernell', 'rkernell9@tripadvisor.com', 'IfEHbvYoa', true, true);
-
-INSERT INTO 
-        project(id, name, creation_date, last_modification_date, archived, coordinator)
-
-VALUES
-(1, 'Wyman Inc', '26-08-2021', '26-01-2022', true, 11), 
-(2, 'Borer LLC', '09-09-2021', '14-11-2021', true, 7), 
-(3, 'Abshire and Sons', '04-02-2022', '19-05-2022', true, 4), 
-(4, 'Ullrich-Konopelski', '03-08-2021', '28-10-2022', true, 10), 
-(5, 'Armstrong Inc', '08-06-2022', '29-10-2022', false, 1), 
-(6, 'Oberbrunner, Lockman and Schultz', '24-09-2021', '20-10-2022', false, 11);
-
-INSERT INTO 
-        task_group(id, name, description, creation_date, position, project)
-
-VALUES
-(1, 'To be done', 'Task that needs to be done', '04-02-2022', 1, 3), 
-(2, 'Doing', 'Task in progress', '04-02-2022', 2, 3), 
-(3, 'Done', 'Task already completed', '04-02-2022', 3, 3), 
-(4, 'In revision', 'Task than needs to be review', '04-02-2022', 4, 3), 
-(5, 'To be done', 'Task that needs to be done', '09-06-2021', 1, 9), 
-(6, 'Doing', 'Task in progress', '09-06-2021', 2, 9), 
-(7, 'Done', 'Task already completed', '09-06-2021', 3, 9), 
-(8, 'Done', 'Task already completed', '28-03-2022', 3, 7), 
-(9, 'Done', 'Task already completed', '08-06-2022', 8, 5), 
-(10, 'Doing', 'Task in progress', '28-03-2022', 2, 7);
-
+    (
+        1,
+        'Gleda Goodram',
+        'ggoodram0@booking.com',
+        'vvAKpaezQOO',
+        true,
+        true
+    ),
+    (
+        2,
+        'Gareth Edinburough',
+        'gedinburough1@gnu.org',
+        'd0U1Xs',
+        true,
+        true
+    ),
+    (
+        3,
+        'Brita Behrend',
+        'bbehrend2@google.co.jp',
+        'AT2Kwhvo4WNb',
+        true,
+        false
+    ),
+    (
+        4,
+        'Dev Camin',
+        'dcamin3@gmpg.org',
+        'vfW1BNW12T',
+        true,
+        false
+    ),
+    (
+        5,
+        'Syd McCerery',
+        'smccerery4@nymag.com',
+        'reEn1CiKgadp',
+        true,
+        true
+    ),
+    (
+        6,
+        'Edee Spillane',
+        'espillane5@google.de',
+        'Xg6elqWh2usd',
+        true,
+        true
+    ),
+    (
+        7,
+        'Emmi Pestor',
+        'epestor6@google.co.uk',
+        'sn6pA7E',
+        false,
+        false
+    ),
+    (
+        8,
+        'Hillard Britton',
+        'hbritton7@woothemes.com',
+        '9o1pW1hlQk13',
+        true,
+        true
+    ),
+    (
+        9,
+        'Katuscha Scarrisbrick',
+        'kscarrisbrick8@ox.ac.uk',
+        'yo2iNxDv',
+        false,
+        false
+    ),
+    (
+        10,
+        'Romain Kernell',
+        'rkernell9@tripadvisor.com',
+        'IfEHbvYoa',
+        true,
+        true
+    );
 ```
 
 ## Revision history
