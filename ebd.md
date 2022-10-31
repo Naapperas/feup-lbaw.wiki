@@ -468,7 +468,7 @@ Because all relations are in the Boyce-Codd Normal Form (BCNF), the relational s
         <td colspan="2"><strong>SQL Code</strong></td>
     </tr>
     <tr>
-        <td colspan="2"><pre lang="sql"><code>CREATE INDEX notification_search_idx ON notication USING HASH (notified_user);</code></pre></td>
+        <td colspan="2"><pre lang="sql"><code>CREATE INDEX notification_search_idx ON notification USING HASH (notified_user);</code></pre></td>
     </tr>
 </table>
 
@@ -734,10 +734,10 @@ CREATE TRIGGER reorder_tasks
         <td colspan="2"><strong>SQL Code</strong></td>
     </tr>
     <tr>
-        <td colspan="2"><pre lang="sql"><code>DROP TRIGGER IF EXISTS invalid_task_tag ON task_tag;
-CREATE TRIGGER invalid_task_tag
-    BEFORE INSERT ON task_tag
-    WHEN (
+        <td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION invalid_task_tag() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF (
             SELECT p.id
             FROM tag
             JOIN project p ON tag.project = p.id
@@ -750,10 +750,20 @@ CREATE TRIGGER invalid_task_tag
             JOIN task_group ON task.task_group = task_group.id
             JOIN project p ON task_group.project = p.id
             WHERE task.id = NEW.task
-        )
-    BEGIN
-        RAISE EXCEPTION "Cannot apply tag to task of another project!"
-    END
+        ) THEN
+        RAISE EXCEPTION 'Cannot apply tag to task of another project!';
+    ELSE
+        RETURN NEW;
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS invalid_task_tag ON task_tag;
+CREATE TRIGGER invalid_task_tag
+    BEFORE INSERT ON task_tag
+    FOR EACH ROW
+    EXECUTE FUNCTION invalid_task_tag();
 </code></pre></td></tr>
 </table>
 
@@ -782,6 +792,10 @@ CREATE TRIGGER invalid_task_tag
 > The complete database creation must be included here and also as a script in the repository.
 
 ```sql
+------------------------------------------------------------
+-- Drop old schema
+------------------------------------------------------------
+
 DROP TABLE IF EXISTS
     user_profile,
     project,
@@ -802,11 +816,19 @@ CASCADE;
 
 DROP TYPE IF EXISTS TODAY, TASK_STATE, COLOR CASCADE;
 
+------------------------------------------------------------
+-- Types
+------------------------------------------------------------
+
 CREATE DOMAIN TODAY AS TIMESTAMP DEFAULT CURRENT_TIMESTAMP CHECK (VALUE <= CURRENT_TIMESTAMP);
 
 CREATE TYPE TASK_STATE AS ENUM ('created', 'member_assigned', 'completed');
 
 CREATE DOMAIN COLOR AS INTEGER;
+
+------------------------------------------------------------
+-- Tables
+------------------------------------------------------------
 
 CREATE TABLE user_profile (
     id SERIAL PRIMARY KEY,
@@ -917,14 +939,14 @@ CREATE TABLE notification (
     id SERIAL PRIMARY KEY,
     creation_date TODAY NOT NULL,
     dismissed BOOLEAN NOT NULL DEFAULT FALSE,
-    user_profile INTEGER NOT NULL,
+    notified_user INTEGER NOT NULL,
     invitation INTEGER,
     thread INTEGER,
     thread_comment INTEGER,
     task INTEGER,
     task_comment INTEGER,
     project INTEGER,
-    FOREIGN KEY (user_profile) REFERENCES user_profile,
+    FOREIGN KEY (notified_user) REFERENCES user_profile,
     FOREIGN KEY (invitation) REFERENCES project_invitation,
     FOREIGN KEY (thread) REFERENCES thread,
     FOREIGN KEY (thread_comment) REFERENCES thread_comment,
@@ -969,6 +991,202 @@ CREATE TABLE task_tag (
     FOREIGN KEY (task) REFERENCES task,
     FOREIGN KEY (tag) REFERENCES tag
 );
+
+------------------------------------------------------------
+-- Indices
+------------------------------------------------------------
+
+-- IDX101
+CREATE INDEX notification_search_idx ON notification USING HASH (notified_user);
+
+-- IDX201
+-- introduce auxiliary field to support FTS
+ALTER TABLE task ADD COLUMN fts_search TSVECTOR;
+-- helper View to facilitate collecting tags and respective tasks
+DROP VIEW IF EXISTS fts_task_tag;
+CREATE VIEW fts_task_tag AS
+    SELECT tsk_tg.task AS task_id, string_agg(tg.title, ' ') AS task_tag_names
+    FROM task_tag tsk_tg
+    JOIN tag tg ON tg.id = tsk_tg.tag
+    GROUP BY tsk_tg.task;
+-- automatically keep ts_vectors up to date so that FTS is up to date
+CREATE FUNCTION task_fts_update() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        NEW.fts_search = (
+            setweight(to_tsvector('english', NEW.name), 'A') ||
+            setweight(to_tsvector('english', COALESCE(NEW.description, '')), 'B') ||
+            setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = NEW.id)), 'C')
+        );
+    END IF;
+    IF TG_OP = 'UPDATE' THEN
+        IF (NEW.name <> OLD.name OR NEW.description <> OLD.description) THEN
+            NEW.fts_search = (
+                setweight(to_tsvector('english', NEW.name), 'A') ||
+                setweight(to_tsvector('english', COALESCE(NEW.description, '')), 'B') ||
+                setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = NEW.id)), 'C')
+            );  
+        END IF;
+    END IF;
+    RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+--
+CREATE FUNCTION task_tag_fts_update() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        CREATE TEMP TABLE curr_task AS
+            SELECT * FROM task WHERE id = NEW.task;
+        UPDATE task SET fts_search=(
+            setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
+            setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
+            setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task))), 'C')
+        ) WHERE id = (SELECT id FROM curr_task);
+    END IF;
+    IF TG_OP = 'DELETE' THEN
+        CREATE TEMP TABLE curr_task AS
+            SELECT * FROM task WHERE id = OLD.task;
+        UPDATE task SET fts_search=(
+            setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
+            setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
+            setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task))), 'C')
+        ) WHERE id = (SELECT id FROM curr_task);  
+    END IF;
+    -- cleanup
+    DROP TABLE IF EXISTS curr_task;
+    RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS task_search_update ON task;
+CREATE TRIGGER task_search_update
+    BEFORE INSERT OR UPDATE ON task
+    FOR EACH ROW
+    EXECUTE PROCEDURE task_fts_update();
+--
+DROP TRIGGER IF EXISTS task_tag_search_update ON task_tag;
+CREATE TRIGGER task_tag_search_update
+    AFTER INSERT OR DELETE ON task_tag
+    FOR EACH ROW
+    EXECUTE PROCEDURE task_tag_fts_update();
+-- create index to make searches performant on the FTS auxiliary field
+CREATE INDEX task_fts_idx ON task USING GIN (fts_search);
+
+-- IDX202
+-- introduce auxiliary field to support FTS
+ALTER TABLE project ADD COLUMN fts_search TSVECTOR;
+-- automatically keep ts_vectors up to date so that FTS is up to date
+CREATE FUNCTION project_fts_update() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        NEW.fts_search = (
+            setweight(to_tsvector('english', NEW.name), 'A') || 
+            setweight(to_tsvector('english', (SELECT name FROM user_profile WHERE id = NEW.coordinator)), 'B')
+        );
+    END IF;
+    IF TG_OP = 'UPDATE' THEN
+        IF (NEW.name <> OLD.name OR NEW.coordinator <> OLD.coordinator) THEN
+            NEW.fts_search = (
+                setweight(to_tsvector('english', NEW.name), 'A') ||
+                setweight(to_tsvector('english', (SELECT name FROM user_profile WHERE id = NEW.coordinator)), 'B')
+            );  
+        END IF;
+    END IF;
+    RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS project_search_update ON project;
+CREATE TRIGGER project_search_update
+    BEFORE INSERT OR UPDATE ON project
+    FOR EACH ROW
+    EXECUTE PROCEDURE project_fts_update();
+-- create index to make searches performant on the FTS auxiliary field
+CREATE INDEX project_fts_idx ON task USING GIN (fts_search);
+
+------------------------------------------------------------
+-- Triggers
+------------------------------------------------------------
+
+-- TRIGGER01
+CREATE OR REPLACE FUNCTION reorder_task_groups() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    UPDATE task_group
+        SET position = position + SIGN(OLD.position - NEW.position)
+        WHERE id <> OLD.id AND position BETWEEN SYMMETRIC OLD.position AND NEW.position;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS reorder_task_groups ON task_group;
+CREATE TRIGGER reorder_task_groups
+    BEFORE UPDATE OF position ON task_group
+    FOR EACH ROW
+    WHEN (pg_trigger_depth() = 0)
+    EXECUTE FUNCTION reorder_task_groups();
+
+-- TRIGGER02
+CREATE OR REPLACE FUNCTION reorder_tasks() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF OLD.task_group = NEW.task_group THEN
+        UPDATE task
+            SET position = position + SIGN(OLD.position - NEW.position)
+            WHERE id <> OLD.id AND task_group = OLD.task_group
+            AND position BETWEEN SYMMETRIC OLD.position AND NEW.position;
+    ELSE
+        UPDATE task
+            SET position = position - 1
+            WHERE id <> OLD.id AND task_group = OLD.task_group AND position > OLD.position;
+        UPDATE task
+            SET position = position + 1
+            WHERE id <> OLD.id AND task_group = NEW.task_group AND position >= NEW.position;
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS reorder_tasks ON task;
+CREATE TRIGGER reorder_tasks
+    BEFORE UPDATE OF position, task_group ON task
+    FOR EACH ROW
+    WHEN (pg_trigger_depth() = 0)
+    EXECUTE FUNCTION reorder_tasks();
+
+-- TRIGGER03
+CREATE OR REPLACE FUNCTION invalid_task_tag() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF (
+            SELECT p.id
+            FROM tag
+            JOIN project p ON tag.project = p.id
+            WHERE tag.id = NEW.tag
+        )
+        <>
+        (
+            SELECT p.id
+            FROM task
+            JOIN task_group ON task.task_group = task_group.id
+            JOIN project p ON task_group.project = p.id
+            WHERE task.id = NEW.task
+        ) THEN
+        RAISE EXCEPTION 'Cannot apply tag to task of another project!';
+    ELSE
+        RETURN NEW;
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+--
+DROP TRIGGER IF EXISTS invalid_task_tag ON task_tag;
+CREATE TRIGGER invalid_task_tag
+    BEFORE INSERT ON task_tag
+    FOR EACH ROW
+    EXECUTE FUNCTION invalid_task_tag();
 ```
 
 ### A.2. Database population
