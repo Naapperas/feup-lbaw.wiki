@@ -513,7 +513,7 @@ CREATE VIEW fts_task_tag AS
     JOIN tag tg ON tg.id = tsk_tg.tag
     GROUP BY tsk_tg.task;
 -- automatically keep ts_vectors up to date so that FTS is up to date
-CREATE FUNCTION task_fts_update() RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION task_fts_update() RETURNS TRIGGER AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
         NEW.fts_search = (
@@ -535,7 +535,7 @@ BEGIN
 END $$
 LANGUAGE plpgsql;
 --
-CREATE FUNCTION task_tag_fts_update() RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION task_tag_fts_update() RETURNS TRIGGER AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
         CREATE TEMP TABLE curr_task AS
@@ -543,7 +543,9 @@ BEGIN
         UPDATE task SET fts_search=(
             setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
             setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
-            setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task))), 'C')
+            setweight(to_tsvector('english', (
+                SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task)
+            )), 'C')
         ) WHERE id = (SELECT id FROM curr_task);
     END IF;
     IF TG_OP = 'DELETE' THEN
@@ -552,7 +554,9 @@ BEGIN
         UPDATE task SET fts_search=(
             setweight(to_tsvector('english', (SELECT name FROM curr_task)), 'A') || 
             setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
-            setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task))), 'C')
+            setweight(to_tsvector('english', (
+                SELECT task_tag_names FROM fts_task_tag WHERE task_id = (SELECT id FROM curr_task)
+            )), 'C')
         ) WHERE id = (SELECT id FROM curr_task);  
     END IF;
     -- cleanup
