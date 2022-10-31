@@ -792,12 +792,9 @@ CREATE TRIGGER invalid_task_tag
 > The database creation script and the population script should be presented as separate elements.
 > The creation script includes the code necessary to build (and rebuild) the database.
 > The population script includes an amount of tuples suitable for testing and with plausible values for the fields of the database.
->
-> The complete code of each script must be included in the group's git repository and links added here.
+
 
 ### A.1. Database schema
-
-> The complete database creation must be included here and also as a script in the repository.
 
 ```sql
 ------------------------------------------------------------
@@ -1204,7 +1201,7 @@ CREATE TRIGGER invalid_task_tag
 
 ### A.2. Database population
 
-> Only a sample of the database population script may be included here, e.g. the first 10 lines. The full script must be available in the repository.
+
 ```sql 
 INSERT INTO 
         user_profile(id, name, email, password, blocekd, is_admin)
