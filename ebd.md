@@ -32,17 +32,17 @@
 | Relation reference | Relation Compact Notation                                                                                                                                                                                                                                                                                                                  |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | R01                | user_profile             (<ins>id</ins>, name **NN**, email **NN UK**, password **NN**, blocked **NN DF** False, is_admin **NN DF** False)                                                                                                                                                                                                 |
-| R02                | project                  (<ins>id</ins>, name **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, last_modification_date **CK** last_modification_date ≤ Today, archived **NN DF** False, coordinator → user_profile)                                                                                               |
+| R02                | project                  (<ins>id</ins>, name **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, last_modification_date **CK** last_modification_date ≤ Today, archived **NN DF** False, coordinator → user_profile)                                                                                                      |
 | R03                | project_invitation       (<ins>id</ins>, creator → user_profile **NN**, project → project **NN**)                                                                                                                                                                                                                                          |
 | R04                | project_timeline_action  (<ins>id</ins>, timestamp **NN DF** Today **CK** timestamp ≤ Today, description **NN**, project → project **NN**)                                                                                                                                                                                                 |
 | R05                | task_group               (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, position **NN**, project → project **NN**, (position, project) **UK**)                                                                                                                                      |
-| R06                | task                     (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, state **NN CK** state **IN** task_state, creator → user_profile, position **NN**, group → task_group **NN**, (position, group) **UK**)                           |
-| R07                | task_comment             (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user_profile, task → task **NN**)                                                                                                                                 |
+| R06                | task                     (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, state **NN CK** state **IN** task_state, creator → user_profile, position **NN**, group → task_group **NN**, (position, group) **UK**)                                  |
+| R07                | task_comment             (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user_profile, task → task **NN**)                                                                                                                                        |
 | R08                | tag                      (<ins>id</ins>, title **NN**, description, color **NN**, project -> Project **NN**)                                                                                                                                                                                                                               |
-| R09                | thread                   (<ins>id</ins>, title **NN**, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user_profile, project → project **NN**)                                                                                                             |
-| R10                | thread_comment           (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, thread → thread **NN**, author → user_profile)                                                                                                                             |
+| R09                | thread                   (<ins>id</ins>, title **NN**, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, author → user_profile, project → project **NN**)                                                                                                                    |
+| R10                | thread_comment           (<ins>id</ins>, content **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, edit_date **CK** edit_date ≤ Today, thread → thread **NN**, author → user_profile)                                                                                                                                    |
 | R11                | notification             (<ins>id</ins>, type **IN** notification_type,creation_date **NN DF** Today **CK** creation_date ≤ Today, dismissed **NN DF** False, notified_user → user_profile **NN**, invitation → invitation, thread → thread, thread_comment → thread_comment, task → task, task_comment → task_comment, project → project) |
-| R12                | report                   (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, reason **NN**, project → project, user_profile → user_profile, creator → user_profile, **CK** project **NN XOR** user_profile **NN**)                                                                                          |
+| R12                | report                   (<ins>id</ins>, creation_date **NN DF** Today **CK** creation_date ≤ Today, reason **NN**, project → project, user_profile → user_profile, creator → user_profile, **CK** project **NN XOR** user_profile **NN**)                                                                                                 |
 | R13                | project_member           (<ins>user_profile</ins> → user_profile, <ins>project</ins> → project, is_favorite **NN DF** False)                                                                                                                                                                                                               |
 | R14                | task_assignee            (<ins>user_profile</ins> → user_profile, <ins>task</ins> → task)                                                                                                                                                                                                                                                  |
 | R15                | task_tag                 (<ins>task</ins> → task, <ins>tag</ins> → tag)                                                                                                                                                                                                                                                                    |
@@ -869,7 +869,11 @@ CREATE TRIGGER invalid_task_tag
 $BODY$
 BEGIN
     -- in the future we can support multiple entities referenced.
-    IF ((NEW.invitation IS NOT NULL)::INTEGER + (NEW.thread IS NOT NULL)::INTEGER + (NEW.thread_comment IS NOT NULL)::INTEGER + (NEW.task IS NOT NULL)::INTEGER + (NEW.task_comment IS NOT NULL)::INTEGER + (NEW.project IS NOT NULL)::INTEGER = 1) THEN
+    IF (
+        (NEW.invitation IS NOT NULL)::INTEGER + (NEW.thread IS NOT NULL)::INTEGER +
+        (NEW.thread_comment IS NOT NULL)::INTEGER + (NEW.task IS NOT NULL)::INTEGER +
+        (NEW.task_comment IS NOT NULL)::INTEGER + (NEW.project IS NOT NULL)::INTEGER = 1
+    ) THEN
         RETURN NEW;
     ELSE
         RAISE EXCEPTION 'Invalid notification data for %!', NEW.type;
@@ -902,7 +906,10 @@ CREATE TRIGGER validate_notification_type
         <td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION validate_assignee_project_member() RETURNS TRIGGER AS
 $BODY$
 BEGIN
-    IF EXISTS (SELECT * FROM project_member pm JOIN task t ON t.id = NEW.task JOIN task_group tg ON tg.id = t.task_group WHERE pm.user_profile = NEW.user_profile AND tg.project = pm.project) THEN
+    IF EXISTS (
+        SELECT * FROM project_member pm JOIN task t ON t.id = NEW.task JOIN task_group tg ON tg.id = t.task_group 
+        WHERE pm.user_profile = NEW.user_profile AND tg.project = pm.project
+    ) THEN
         RETURN NEW;
     ELSE
         RAISE EXCEPTION 'Task assignee must be a member of the task''s project!';
@@ -935,7 +942,10 @@ CREATE TRIGGER validate_assignee_project_member
         <td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION validate_task_comment_author_project_member() RETURNS TRIGGER AS
 $BODY$
 BEGIN
-    IF EXISTS (SELECT * FROM project_member pm JOIN task t ON t.id = NEW.task JOIN task_group tg ON tg.id = t.task_group WHERE pm.user_profile = NEW.author AND tg.project = pm.project) THEN
+    IF EXISTS (
+        SELECT * FROM project_member pm JOIN task t ON t.id = NEW.task JOIN task_group tg ON tg.id = t.task_group
+        WHERE pm.user_profile = NEW.author AND tg.project = pm.project
+    ) THEN
         RETURN NEW;
     ELSE
         RAISE EXCEPTION 'Task comment author must be a member of the task''s project!';
@@ -1001,7 +1011,10 @@ CREATE TRIGGER validate_thread_author_project_member
         <td colspan="2"><pre lang="sql"><code>CREATE OR REPLACE FUNCTION validate_thread_comment_author_project_member() RETURNS TRIGGER AS
 $BODY$
 BEGIN
-    IF EXISTS (SELECT * FROM project_member pm JOIN thread t ON NEW.thread = t.id WHERE t.project = pm.project AND pm.user_profile = NEW.author) THEN
+    IF EXISTS (
+        SELECT * FROM project_member pm JOIN thread t ON NEW.thread = t.id
+        WHERE t.project = pm.project AND pm.user_profile = NEW.author
+    ) THEN
         RETURN NEW;
     ELSE
         RAISE EXCEPTION 'Thread comment author must be a member of the thread''s project!';
