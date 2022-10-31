@@ -1042,7 +1042,7 @@ CREATE TRIGGER validate_thread_comment_author_project_member
 SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 --
 INSERT INTO project (name, coordinator)
-    VALUES ('TESTE TESTE', 1);
+    VALUES ($project_name, $coordinator);
 --
 CREATE TEMP TABLE new_project AS SELECT currval(pg_get_serial_sequence('project','id')) AS id;
 --
