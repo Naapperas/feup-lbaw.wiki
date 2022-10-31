@@ -57,11 +57,11 @@
 
 ### 2. Domains
 
-| Domain Name       | Domain Specification                                                                                                                                     |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| today             | TIMESTAMP DEFAULT CURRENT_DATE                                                                                                                           |
-| task_state        | ENUM ('CREATED', 'MEMBER_ASSIGNED', 'COMPLETED')                                                                                                         |
-| notification_type | ENUM ('InvitationNotification', 'ThreadNotification', 'ThreadCommentNotification', 'TaskNotification', 'TaskCommentNotification', 'ProjectNotification') |
+| Domain Name       | Domain Specification                                                                                                                                             |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| today             | TIMESTAMP DEFAULT CURRENT_DATE                                                                                                                                   |
+| task_state        | ENUM ('CREATED', 'MEMBER_ASSIGNED', 'COMPLETED')                                                                                                                 |
+| notification_type | ENUM ('invitation_notification', 'thread_notification', 'thread_comment_notification', 'task_notification', 'task_comment_notification', 'project_notification') |
 
 ### 3. Schema validation
 
