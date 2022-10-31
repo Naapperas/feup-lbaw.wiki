@@ -580,8 +580,8 @@ CREATE INDEX task_fts_idx ON task USING GIN (fts_search);
 
 <table>
     <tr>
-        <td><strong>Index</strong></td>
-        <td>IDX202</td>
+        <th><strong>Index</strong></th>
+        <th>IDX202</th>
     </tr>
     <tr>
         <td><strong>Relation</strong></td>
