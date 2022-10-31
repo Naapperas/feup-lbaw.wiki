@@ -1040,7 +1040,7 @@ CREATE TRIGGER validate_thread_comment_author_project_member
     </tr>
     <tr>
         <td><strong>Justification</strong></td>
-        <td>This transactions is to be used when and if users want to setup a new project with some sane defaults already present.</td>
+        <td>This transaction is to be used when and if users want to setup a new project with some sane defaults already present.</td>
     </tr>
     <tr>
         <td><strong>Isolation level</strong></td>
@@ -1063,6 +1063,35 @@ INSERT INTO task_group (name, position, project)
     VALUES ('Backlog', 1, (SELECT id FROM new_project)),
            ('In progress', 2, (SELECT id FROM new_project)),
            ('Done', 3, (SELECT id FROM new_project));
+--
+END TRANSACTION;
+</code></pre></td></tr>
+</table>
+
+<table>
+    <tr>
+        <th><strong>TRANS102</strong></th>
+        <th>Get Task Comments</th>
+    </tr>
+    <tr>
+        <td><strong>Justification</strong></td>
+        <td>During the transaction execution, new records could be added to both tables, which could result in wrong results if these operations where to be executed normally (i.e., outside a transaction).
+    </tr>
+    <tr>
+        <td><strong>Isolation level</strong></td>
+        <td>Serializable Read Only</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>SQL Code</strong></td>
+    </tr>
+    <tr>
+        <td colspan="2"><pre lang="sql"><code>BEGIN TRANSACTION; 
+--
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ ONLY;
+--
+SELECT COUNT(*) FROM task, task_comment WHERE task.id == task_comment.task AND task.id == $task;
+--
+SELECT (task_comment.content, task_comment.creation_date, task_comment.edit_date, task_comment.author) FROM task, task_comment WHERE task.id == task_comment.task AND task.id == $task ORDER BY task_comment.creation_date;
 --
 END TRANSACTION;
 </code></pre></td></tr>
@@ -1302,10 +1331,10 @@ CREATE TABLE task_tag (
 CREATE INDEX notification_search_idx ON notification USING HASH (notified_user);
 
 -- IDX102
-CREATE INDEX task_group_project ON task_group USING HASH (project);
+CREATE INDEX task_group_project ON task_group (project, position);
 
 -- IDX103
-CREATE INDEX task_task_group ON task USING HASH (task_group);
+CREATE INDEX task_task_group ON task (task_group, position);
 
 -- IDX201
 -- introduce auxiliary field to support FTS
