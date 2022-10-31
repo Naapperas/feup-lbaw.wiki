@@ -519,7 +519,9 @@ BEGIN
         NEW.fts_search = (
             setweight(to_tsvector('english', NEW.name), 'A') ||
             setweight(to_tsvector('english', COALESCE(NEW.description, '')), 'B') ||
-            setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = NEW.id)), 'C')
+            setweight(to_tsvector('english', (
+                SELECT task_tag_names FROM fts_task_tag WHERE task_id = NEW.id
+            )), 'C')
         );
     END IF;
     IF TG_OP = 'UPDATE' THEN
@@ -527,7 +529,9 @@ BEGIN
             NEW.fts_search = (
                 setweight(to_tsvector('english', NEW.name), 'A') ||
                 setweight(to_tsvector('english', COALESCE(NEW.description, '')), 'B') ||
-                setweight(to_tsvector('english', (SELECT task_tag_names FROM fts_task_tag WHERE task_id = NEW.id)), 'C')
+                setweight(to_tsvector('english', (
+                    SELECT task_tag_names FROM fts_task_tag WHERE task_id = NEW.id
+                )), 'C')
             );  
         END IF;
     END IF;
