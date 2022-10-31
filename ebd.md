@@ -1020,14 +1020,28 @@ CREATE TRIGGER validate_thread_comment_author_project_member
 
 ### 4. Transactions
 
-> Transactions needed to assure the integrity of the data.  
+| TRANS101            | Create Project Template                                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Justification       | This transactions is to be used when and if users want to setup a new project if some some sane defaults already present |
+| Isolation level     | Read Committed                                                                                                           |
+| `Complete SQL Code` |                                                                                                                          |
+```pgsql
+BEGIN TRANSACTION; 
 
-| SQL Reference       | Transaction Name                    |
-| ------------------- | ----------------------------------- |
-| Justification       | Justification for the transaction.  |
-| Isolation level     | Isolation level of the transaction. |
-| `Complete SQL Code` |                                     |
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
+INSERT INTO project (name, creation_date, last_modification_date, coordinator) VALUES ('TESTE TESTE', CURRENT_TIMESTAMP, NULL, 1); 
+
+CREATE TEMP TABLE new_project AS SELECT currval(pg_get_serial_sequence('project','id')) AS id;
+
+INSERT INTO task_group (name, description, creation_date, position, project) VALUES ('Backlog', 'Backlog', CURRENT_TIMESTAMP, 1, (SELECT id FROM new_project)); 
+
+INSERT INTO task_group (name, description, creation_date, position, project) VALUES ('In progress', 'In progress', CURRENT_TIMESTAMP, 2, (SELECT id FROM new_project)); 
+
+INSERT INTO task_group (name, description, creation_date, position, project) VALUES ('Done', 'Done', CURRENT_TIMESTAMP, 3, (SELECT id FROM new_project)); 
+
+END TRANSACTION;
+```
 ## Annex A. SQL Code
 
 > The database scripts are included in this annex to the EBD component.
@@ -1255,10 +1269,10 @@ CREATE TABLE task_tag (
 CREATE INDEX notification_search_idx ON notification USING HASH (notified_user);
 
 -- IDX102
-CREATE INDEX task_group_project ON task_group USING HASH (project);
+CREATE INDEX task_group_project ON task_group (project, position);
 
 -- IDX103
-CREATE INDEX task_task_group ON task USING HASH (task_group);
+CREATE INDEX task_group_project ON task_group (project, position);
 
 -- IDX201
 -- introduce auxiliary field to support FTS
