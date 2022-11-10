@@ -10,7 +10,7 @@ The system can be accessed by anonymous users, which are considered “visitors�
 
 Once the user logs into the system, at which point they become an “authenticated user”, they are presented with more information, like the projects they are a member of or the tasks that have been assigned to them. If they feel the system no longer suits their needs, they can delete their account. If an administrator happens to block an user’s account, they can issue an appeal to have their account unblocked. In case the user finds some of the content of the platform offensive or not abiding by the platforms terms of use, they can file a report on that content, which can be a project, task comment or even another user.
 
-Authenticated users can create a new project on Atrellado, thus becoming its “project coordinator”, having access to more privileged information and actions to perform on their projects. They can also mark projects as a “favorite” so they are easier to find.
+Authenticated users can create a new project on Atrellado, thus becoming its “project coordinator”, having access to more privileged information and actions to perform on their projects. They can also mark projects as a “favorite” so they are easier to find. If they want, coordintators can also delete a project.
 
 Project coordinators can invite other authenticated users to participate in a project and become a “project member” in doing so. A project member has access to all the private information about the project and, if the coordinator(s) choose so, can also become a coordinator itself. A project member can create and manage tasks, assign other members to complete a certain task, search tasks and complete a task, as well as write comments regarding the task’s contents.They can also leave a project or view a project’s team members/team members’ profiles.
 
@@ -578,6 +578,14 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                     separately from active projects.
                 </td>
             </tr>
+            <tr>
+                <td>US506</td>
+                <td>Delete Project</td>
+                <td>medium</td>
+                <td>
+                    As a Project Coordinator, I want to delete a project if I feel that it no longer makes sense of said project to exist.
+                </td>
+            </tr>
         </tbody>
     </table>
     <figcaption>Table 6: Project Coordinator user stories</figcaption>
@@ -1002,6 +1010,7 @@ Changes made to the first submission:
 - Changed "Password Recovery" user story to "Visitor" (A2)
 - Added "Project Interaction" business rule (A2)
 - Added ability to file reports and report viewing (A2)
+- Added ability to delete a project as a Project Coordinator (A1, A2)
 
 ---
 

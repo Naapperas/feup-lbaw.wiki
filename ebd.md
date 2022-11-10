@@ -723,7 +723,7 @@ CREATE TRIGGER project_search_update
     FOR EACH ROW
     EXECUTE PROCEDURE project_fts_update();
 -- create index to make searches performant on the FTS auxiliary field
-CREATE INDEX project_fts_idx ON task USING GIN (fts_search);
+CREATE INDEX project_fts_idx ON project USING GIN (fts_search);
 </code></pre></td>
     </tr>
 </table>
@@ -1447,7 +1447,7 @@ CREATE TRIGGER project_search_update
     FOR EACH ROW
     EXECUTE PROCEDURE project_fts_update();
 -- create index to make searches performant on the FTS auxiliary field
-CREATE INDEX project_fts_idx ON task USING GIN (fts_search);
+CREATE INDEX project_fts_idx ON project USING GIN (fts_search);
 
 ------------------------------------------------------------
 -- Triggers
@@ -1690,7 +1690,7 @@ VALUES
 
 ## Revision history
 
-N/A
+- Changed the table for which the `project_fts_idx` index was created
 
 ***
 GROUP2265, 31/10/2021

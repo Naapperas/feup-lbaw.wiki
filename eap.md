@@ -4,15 +4,33 @@
 
 ## A7: Web Resources Specification
 
-> Brief presentation of the artefact's goals.
+> This artifact describes the architecture of the system being developed, including a layout of the main system modules, their properties and the format of the JSON responses. The documented specifications adhere to the OpenAPI standard using YAML. 
+
+This artifact presents the documentation for Atrellado, including the CRUD (create, read, update, delete) operations available for each resource.
 
 ### 1. Overview
 
-> Identify and overview the modules that will be part of the application.  
+> This section presents an overview of the system modules, where they are briefly described. Further details regarding each module is present in the OpenAPI specification.
+
+|                                           |                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **M01: Authentication and User Profile**  | Web Resources associated with authenticating into the system and managing each user's profile. Includes the following system features: login/logout, registration, password recovery, viewing and editing personal information.                                                                                                                                                                                                 |
+| **M02: User Administration/Static Pages** | Web resources associated with user administration and platform moderation. Includes the following system features: view reports, block/unblock users, delete projects, delete user accounts, view and change user information, and view system access details for each user. Web resources including static content that are associated with this module: FAQ, About Us, Contacts, Services.                                    |
+| **M03: Projects**                         | Web Resources associated with projects. Includes the following system features: create and edit projects, archive projects, mark projects as favorites, delete projects, create and edit task groups, create and edit tasks, assign users to tasks, create and edit tags, add tags to tasks, create and edit comments on tasks, create and edit threads, create and edit thread comments, create invitations to join a project. |
+| **M04: Search**                           | Web Resources associated with the search system. Includes the following system features: search projects, search tasks inside a project.                                                                                                                                                                                                                                                                                        |
 
 ### 2. Permissions
 
-> Define the permissions used by each module, necessary to access its data and features.  
+> This section defines the permissions used by each module, regulating the users' access to data and functionalities.  
+
+|           |               |                                      |
+| --------- | ------------- | ------------------------------------ |
+| **PUB**   | Public        | Users without privileges             |
+| **USR**   | User          | Authenticated users                  |
+| **OWN**   | Owner         | Users that are owners of information |
+| **COORD** | Coordinator   | Coordinators of projects             |
+| **ADM**   | Administrator | System administrators                |
+
 
 ### 3. OpenAPI Specification
 
@@ -74,12 +92,12 @@ openapi: 3.0.0
 ## Revision history
 
 Changes made to the first submission:
-1. Item 1
-1. ..
+N/A
 
 ***
-GROUP21gg, DD/MM/2021
- 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+GROUP2165, DD/MM/2021
+
+* Beatriz Maia da Silva Cruz, up201905517@edu.fe.up.pt
+* João António Semedo Pereira, up202007145@edu.fe.up.pt
+* Nuno Afonso Anjos Pereira, up202007865@edu.fe.up.pt (Editor)
+* Pedro Miguel Magalhães Nunes, up202004714@edu.fe.up.pt
