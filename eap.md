@@ -28,6 +28,7 @@ This artifact presents the documentation for Atrellado, including the CRUD (crea
 | **PUB**   | Public        | Users without privileges             |
 | **USR**   | User          | Authenticated users                  |
 | **OWN**   | Owner         | Users that are owners of information |
+| **MBR**   | Member        | Members of projects                  |
 | **COORD** | Coordinator   | Coordinators of projects             |
 | **ADM**   | Administrator | System administrators                |
 
