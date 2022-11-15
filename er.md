@@ -428,8 +428,8 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
             </tr>
             <tr>
                 <td>US406</td>
-                <td>Add Tags toTasks</td>
-                <td>high</td>
+                <td>Add Tags to Tasks</td>
+                <td>medium</td>
                 <td>
                     As a Project Member, I want to be able to add tags to tasks so I can append metadata to them or group them according to task type.
                 </td>
@@ -672,7 +672,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
             <tr>
                 <td>US703</td>
                 <td>Administer User Accounts</td>
-                <td>high</td>
+                <td>medium</td>
                 <td>
                     As an Administrator, I want to administer user accounts, so that
                     I can search, view, edit or create accounts.
@@ -1011,6 +1011,7 @@ Changes made to the first submission:
 - Added "Project Interaction" business rule (A2)
 - Added ability to file reports and report viewing (A2)
 - Added ability to delete a project as a Project Coordinator (A1, A2)
+- Changed 'Add tags to Tasks' and 'Administer User Accounts' user stories' priorities
 
 ---
 
