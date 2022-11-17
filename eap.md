@@ -60,10 +60,169 @@ openapi: 3.0.0
 
 > Identify the user stories that were implemented in the prototype.  
 
-| User Story reference | Name                   | Priority                   | Description                   |
-| -------------------- | ---------------------- | -------------------------- | ----------------------------- |
-| US01                 | Name of the user story | Priority of the user story | Description of the user story |
-
+<figure align="center">
+    <table>
+        <thead>
+            <tr>
+                <th>Identifier</th>
+                <th>Name</th>
+                <th>Priority</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>US101</td>
+                <td>See Home</td>
+                <td>high</td>
+                <td>
+                    As a User, I want to access the home page, so that I can see a
+                    brief presentation of the website.
+                </td>
+            </tr
+            <tr>
+               <td>US201</td>
+               <td>Login</td>
+               <td>high</td>
+               <td>
+                   As a Visitor, I want to authenticate into the system, so that I
+                   can access privileged information.
+               </td>
+            </tr>
+            <tr>
+                <td>US202</td>
+                <td>Registration</td>
+                <td>high</td>
+                <td>
+                    As a Visitor, I want to register myself into the system, so that
+                    I can authenticate myself into the system.
+                </td>
+            </tr>
+            <tr>
+                <td>US301</td>
+                <td>Logout</td>
+                <td>high</td>
+                <td>
+                    As an Authenticated User, I want to logout from the app, so that
+                    I can let another user access the app in my system without
+                    compromising my private data.
+                </td>
+            </tr>
+            <tr>
+                <td>US302</td>
+                <td>Create Project</td>
+                <td>high</td>
+                <td>
+                    As an Authenticated User, I want to create a project, so that I
+                    can manage it using the app.
+                </td>
+            </tr>
+            <tr>
+                <td>US303</td>
+                <td>View projects</td>
+                <td>high</td>
+                <td>
+                    As an Authenticated User, I want to view my projects, so that I
+                    can check what projects I’m working on and access them easily.
+                </td>
+            </tr>
+            <tr>
+                <td>US304</td>
+                <td>View Profile</td>
+                <td>high</td>
+                <td>
+                    As an Authenticated User, I want to view my user profile, so
+                    that I can be aware of the information the system has related to
+                    my account (both public and private information).
+                </td>
+            </tr>
+            <tr>
+                <td>US305</td>
+                <td>Edit Profile</td>
+                <td>high</td>
+                <td>
+                    As an Authenticated User, I want to edit my user profile, so
+                    that I can update the information the system has related to my
+                    account (both public and private information).
+                </td>
+            </tr>
+            <tr>
+                <td>US401</td>
+                <td>Create Task</td>
+                <td>high</td>
+                <td>
+                    As a Project Member, I want to create tasks so that they are
+                    available for the rest of the project members to see, as well as
+                    keeping track of what needs to be done.
+                </td>
+            </tr>
+            <tr>
+                <td>US402</td>
+                <td>View Task Details</td>
+                <td>high</td>
+                <td>
+                    As a Project Member, I want to be able to view the details of a
+                    given task.
+                </td>
+            </tr>
+            <tr>
+                <td>US403</td>
+                <td>Complete an Assigned Task</td>
+                <td>high</td>
+                <td>
+                    As a Project Member, I want to be able to complete a task I was
+                    assigned to.
+                </td>
+            </tr>
+            <tr>
+                <td>US404</td>
+                <td>Search Tasks</td>
+                <td>high</td>
+                <td>
+                    As a Project Member, I want to be able to search tasks so I can
+                    easily track them and perform actions on them.
+                </td>
+            </tr>
+            <tr>
+                <td>US405</td>
+                <td>Group Tasks</td>
+                <td>high</td>
+                <td>
+                    As a Project Member, I want to be able to group tasks into logical partitions so contextually similar tasks are close together.
+                </td>
+            </tr>
+            <tr>
+                <td>US501</td>
+                <td>Add User to Project</td>
+                <td>high</td>
+                <td>
+                    As a Project Coordinator, I want to add a user to a project, so
+                    that I can give my team access to the project.
+                </td>
+            </tr>
+            <tr>
+                <td>US701</td>
+                <td>Browse Projects</td>
+                <td>high</td>
+                <td>
+                    As an Administrator, I want to be able to browse the various
+                    projects created on the platform.
+                </td>
+            </tr>
+            <tr>
+                <td>US702</td>
+                <td>Delete Project</td>
+                <td>high</td>
+                <td>
+                    As an Administrator, I want to be able to view a specific
+                    project’s details so that moderating actions can be performed on
+                    that project, if needed.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <figcaption>Table 2: User user stories</figcaption>
+</figure>
 ...
 
 #### 1.2. Implemented Web Resources
