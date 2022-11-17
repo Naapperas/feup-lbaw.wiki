@@ -32,7 +32,7 @@
 | Relation reference | Relation Compact Notation                                                                                                                                                                                                                                                                                                                  |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | R01                | user_profile             (<ins>id</ins>, name **NN**, email **NN UK**, password **NN**, blocked **NN DF** False, is_admin **NN DF** False)                                                                                                                                                                                                 |
-| R02                | project                  (<ins>id</ins>, name **NN**, creation_date **NN DF** Today **CK** creation_date ≤ Today, last_modification_date **CK** last_modification_date ≤ Today, archived **NN DF** False, coordinator → user_profile)                                                                                                      |
+| R02                | project                  (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, last_modification_date **CK** last_modification_date ≤ Today, archived **NN DF** False, coordinator → user_profile)                                                                                                      |
 | R03                | project_invitation       (<ins>id</ins>, creator → user_profile **NN**, project → project **NN**)                                                                                                                                                                                                                                          |
 | R04                | project_timeline_action  (<ins>id</ins>, timestamp **NN DF** Today **CK** timestamp ≤ Today, description **NN**, project → project **NN**)                                                                                                                                                                                                 |
 | R05                | task_group               (<ins>id</ins>, name **NN**, description, creation_date **NN DF** Today **CK** creation_date ≤ Today, position **NN**, project → project **NN**, (position, project) **UK**)                                                                                                                                      |
@@ -107,7 +107,7 @@
     </tr>
     <tr>
         <td>FD0201</td>
-        <td>{id} → {name, creation_date, last_modification_date, archived, coordinator}</td>
+        <td>{id} → {name, description, creation_date, last_modification_date, archived, coordinator}</td>
     </tr>
     <tr>
         <td><strong>NORMAL FORM</strong></td>
@@ -701,15 +701,17 @@ CREATE FUNCTION project_fts_update() RETURNS TRIGGER AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
         NEW.fts_search = (
-            setweight(to_tsvector('english', NEW.name), 'A') || 
-            setweight(to_tsvector('english', (SELECT name FROM user_profile WHERE id = NEW.coordinator)), 'B')
+            setweight(to_tsvector('english', NEW.name), 'A') ||
+            setweight(to_tsvector('english', COALESCE(NEW.description, '')), 'B') ||
+            setweight(to_tsvector('english', (SELECT name FROM user_profile WHERE id = NEW.coordinator)), 'C')
         );
     END IF;
     IF TG_OP = 'UPDATE' THEN
         IF (NEW.name <> OLD.name OR NEW.coordinator <> OLD.coordinator) THEN
             NEW.fts_search = (
                 setweight(to_tsvector('english', NEW.name), 'A') ||
-                setweight(to_tsvector('english', (SELECT name FROM user_profile WHERE id = NEW.coordinator)), 'B')
+                setweight(to_tsvector('english', COALESCE(NEW.description, '')), 'B') ||
+                setweight(to_tsvector('english', (SELECT name FROM user_profile WHERE id = NEW.coordinator)), 'C')
             );  
         END IF;
     END IF;
@@ -1054,8 +1056,8 @@ CREATE TRIGGER validate_thread_comment_author_project_member
 --
 SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 --
-INSERT INTO project (name, coordinator)
-    VALUES ($project_name, $coordinator);
+INSERT INTO project (name, description, coordinator)
+    VALUES ($project_name, $description, $coordinator);
 --
 CREATE TEMP TABLE new_project AS SELECT currval(pg_get_serial_sequence('project','id')) AS id ON COMMIT DROP;
 --
@@ -1166,6 +1168,7 @@ CREATE TABLE user_profile (
 CREATE TABLE project (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
+    description TEXT,
     creation_date TODAY NOT NULL,
     last_modification_date TIMESTAMP,
     archived BOOLEAN NOT NULL DEFAULT false,
@@ -1422,18 +1425,20 @@ BEGIN
     IF TG_OP = 'INSERT' THEN
         NEW.fts_search = (
             setweight(to_tsvector('english', NEW.name), 'A') || 
+            setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
             setweight(to_tsvector('english', (
                 SELECT name FROM user_profile WHERE id = NEW.coordinator
-            )), 'B')
+            )), 'c')
         );
     END IF;
     IF TG_OP = 'UPDATE' THEN
         IF (NEW.name <> OLD.name OR NEW.coordinator <> OLD.coordinator) THEN
             NEW.fts_search = (
                 setweight(to_tsvector('english', NEW.name), 'A') ||
+                setweight(to_tsvector('english', COALESCE((SELECT description FROM curr_task), '')), 'B') ||
                 setweight(to_tsvector('english', (
                     SELECT name FROM user_profile WHERE id = NEW.coordinator
-                )), 'B')
+                )), 'c')
             );  
         END IF;
     END IF;
@@ -1691,6 +1696,7 @@ VALUES
 ## Revision history
 
 - Changed the table for which the `project_fts_idx` index was created
+- Added 'description' column to projects
 
 ***
 GROUP2265, 31/10/2021
