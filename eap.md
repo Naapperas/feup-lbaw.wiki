@@ -221,7 +221,6 @@ openapi: 3.0.0
             </tr>
         </tbody>
     </table>
-    <figcaption>Table 2: User user stories</figcaption>
 </figure>
 ...
 
