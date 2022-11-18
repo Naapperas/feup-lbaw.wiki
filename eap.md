@@ -38,11 +38,1109 @@ This artifact presents the documentation for Atrellado, including the CRUD (crea
 
 OpenAPI specification in YAML format to describe the web application's web resources.
 
-Link to the `a7_openapi.yaml` file in the group's repository.
-
+Link to the [`a7_openapi.yaml`](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2265/-/blob/06f1edd7599b24a103fd6500b1d9c6b18dc35acd/artifacts/EAP/a7_openapi.yaml) file in the group's repository.
 
 ```yaml
 openapi: 3.0.0
+
+info:
+  version: "1.0"
+  title: "LBAW Atrellado Web API"
+  description: "Web Resources Specification (A7) for Atrellado"
+
+servers:
+  - url: http://lbaw2265.lbaw.fe.up.pt
+    description: Production server
+
+externalDocs:
+  description: Find more info here.
+  url: https://git.fe.up.pt/lbaw/lbaw2223/lbaw2265/-/wikis/eap#a7-web-resources-specification
+
+tags:
+  - name: "M01: Authentication and User Profile"
+  - name: "M02: User Administration/Static pages"
+  - name: "M03: Projects"
+  - name: "M04: Project Forum"
+  - name: "M05: Search"
+
+paths:
+  /:
+    get:
+      operationId: R001
+      summary: "R001: Home page"
+      description: "Provides the home page.
+        If the user is authenticated, the projects that the user has marked as favorite or the projects in which the user is a member should appear in this page.
+        If not, a static page with links to sign-in/sign-up is presented.
+        Access: PUB"
+
+      tags:
+        - "M01"
+
+      responses:
+        "200":
+          description: "Ok. Show Home page"
+
+  /login:
+    get:
+      operationId: R101
+      summary: "R101: Login Form"
+      description: "Provide login form. Access: PUB"
+      tags:
+        - "M01"
+      responses:
+        "200":
+          description: "Ok, Show Log-in UI"
+
+    post:
+      operationId: R102
+      summary: "R102: Login action"
+      description: "Process the login form data. Access: PUB"
+      tags:
+        - "M01"
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+              required:
+                - email
+                - password
+
+      responses:
+        "302":
+          description: "See Other. Redirect after processing the login credentials."
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: "Successful authentication: redirecting to home page"
+                  value: "/"
+                302Error:
+                  description: "Failed to authenticate user, going back to login page"
+                  value: "/login"
+
+  /logout:
+    post:
+      operationId: R103
+      summary: "R103: Logout Action"
+      description: "Logout the current authenticated user. Access: USR, ADM"
+      tags:
+        - "M01"
+      responses:
+        "302":
+          description: "Redirect after processing logout."
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: "Successful logout. Redirect to login form."
+                  value: "/"
+
+  /register:
+    get:
+      operationId: R104
+      summary: "R104: Register Form"
+      description: "Provide new user registration form. Access: PUB"
+      tags:
+        - "M01"
+      responses:
+        "200":
+          description: "Ok. Show Sign-Up UI"
+
+    post:
+      operationId: R105
+      summary: "R105: Register Action"
+      description: "Processes the user registration form data. Access: PUB"
+      tags:
+        - "M01"
+
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                picture:
+                  type: string
+                  format: binary
+                password:
+                  type: string
+              required:
+                - name
+                - email
+                - password
+
+      responses:
+        "302":
+          description: "Redirect after processing the new user information."
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: "Successful account creation. Redirect to user profile."
+                  value: "/"
+                302Failure:
+                  description: "Failed user creation. Redirect to register form."
+                  value: "/register"
+
+  /user/{id}:
+    get:
+      operationId: R201
+      summary: "R201: View user profile"
+      description: "Show the individual user profile. Access: USR, ADM"
+      tags:
+        - "M01"
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        "200":
+          description: "Ok. Show user profile UI."
+        "403":
+          description: "Forbidden. The current user cannot access this profile."
+        "404":
+          description: "Not Found. User with the given id not found."
+
+  /user/{id}/edit:
+    get:
+      operationId: R202
+      summary: "R202: Edit user profile page"
+      description: "Show the 'Edit Profile' page. Access: OWN, ADM"
+      tags:
+        - "M01"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Show Edit User profile UI"
+        "403":
+          description: "Forbidden. The current user cannot edit this profile."
+        "404":
+          description: "Not Found. User with the given id not found."
+
+    post:
+      operationId: R203
+      summary: "R203: Edit user profile action"
+      description: "Process the 'Edit Profile' form data. Access: OWN, ADM"
+
+      tags:
+        - "M01"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                picture:
+                  type: string
+                  format: binary
+              required:
+                - name
+                - email
+
+      responses:
+        "302":
+          description: "Redirect after processing the edited user information."
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: "Successful edit. Redirect to user profile."
+                  value: "/user/{id}"
+                302Failure:
+                  description: "Failed edit. Redirect to edit form."
+                  value: "/user{id}/edit"
+
+  /project/{id}:
+    get:
+      operationId: R301
+      summary: "R301: View project main page"
+      description: "Show the specified project main page (Project Board). Access: MBR, ADM"
+
+      tags:
+        - "M03"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Show project board UI"
+        "403":
+          description: "Forbidden. The current user cannot access the project."
+        "404":
+          description: "Not Found. No project with the given id exists."
+
+  /project/new:
+    get:
+      operationId: R302
+      summary: "R302: Create New Project form"
+      description: "Show the 'Create New Project' UI. Access: USR"
+
+      tags:
+        - "M03"
+
+      responses:
+        "200":
+          description: "Ok. Show the 'Create New Project' UI"
+
+    post:
+      operationId: R303
+      summary: "R303: Create new project action"
+      description: "Process the 'Create New Project' form data. Access: USR"
+
+      tags:
+        - "M03"
+
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+              required:
+                - name
+
+      responses:
+        "302":
+          description: "Redirect after processing the new project information."
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: "Successful project creation. Redirect to project board."
+                  value: "/project/{id}"
+                302Failure:
+                  description: "Failed project creation. Redirect to project creation form."
+                  value: "/project/new"
+
+  /project/{id}/task/new:
+    get:
+      operationId: R401
+      summary: "R401: 'Create New Task' UI"
+      description: "Show the task creation UI. Access: MBR"
+
+      tags:
+        - "M03"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Show the Task creation UI"
+        "403":
+          description: "Forbidden. The current user can't create a task on the given project"
+        "404":
+          description: "Not Found. The given project does not exist"
+
+    post:
+      operationId: R402
+      summary: "R402: 'Create New Task' action"
+      description: "Process the 'Create New Task' form data. Access: MBR"
+
+      tags:
+        - "M03"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "302":
+          description: "Redirect after processing the new project information."
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: "Successful task creation. Redirect to project board."
+                  value: "/project/{id}"
+                302Failure:
+                  description: "Failed task creation. Redirect to task creation form."
+                  value: "/project/{id}/task/new"
+
+  /project/{id}/task/{taskId}:
+    get:
+      operationId: R403
+      summary: "R403: View a task in project page"
+      description: "Show the specified task and its details in the project page. Access: MBR, ADM"
+
+      tags:
+        - "M03"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+        - in: path
+          name: taskId
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Show task UI"
+        "403":
+          description: "Forbidden. The current user does not have permission to access this task or project"
+        "404":
+          description: "Not Found. Project or task with the given id not found"
+
+  /api:
+    get:
+      operationId: R501
+
+      summary: "R501: API Health check Endpoint"
+      description: "API health check endpoint. Access: PUB"
+
+      tags:
+        - M03
+
+      responses:
+        "200":
+          description: "Ok. API healthy"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+              examples:
+                200Success:
+                  value:
+                    ok: true
+
+  /api/user:
+    get:
+      operationId: R502
+      summary: "R502: Get Users API Endpoint"
+      description: "Get users. Access: MBR, ADM"
+
+      tags:
+        - "M05"
+
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+          required: false
+
+      responses:
+        "200":
+          description: "Ok. Return as JSON data the users that the user that created the request has permission to access, or all users if the request is made by an admin"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    password:
+                      type: string
+                      format: password
+                    blocked:
+                      type: boolean
+                    is_admin:
+                      type: boolean
+
+  /api/user/{id}:
+    get:
+      operationId: R503
+      summary: "R503: Fetch User By Id API Endpoint"
+      description: "Returns the specified user. MBR, ADM."
+
+      tags:
+        - "M03"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Returns the user specified by the given id as JSON data."
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  password:
+                    type: string
+                    format: password
+                  blocked:
+                    type: boolean
+                  is_admin:
+                    type: boolean
+        "403":
+          description: "Forbidden. The user that made the request foes not have permission to access the specified user information."
+        "404":
+          description: "Not Found. The specified user does not exist or could not be found"
+
+    put:
+      operationId: R504
+      summary: "R504: Edit User Profile"
+      description: "Edit a specific users profile information. Access: OWN, ADM"
+
+      tags:
+        - "M03"
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                password:
+                  type: string
+                  format: password
+              required:
+                - name
+                - password
+
+      responses:
+        "200":
+          description: "Ok. User Profile edited successfully"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  password:
+                    type: string
+                    format: password
+                  blocked:
+                    type: boolean
+                  is_admin:
+                    type: boolean
+        "400":
+          description: "Bad request. The request body contains invalid data."
+        "403":
+          description: "Forbidden. The user that created the request does not have permission to edit the specified user"
+
+  /api/project:
+    get:
+      operationId: R505
+      summary: "R505: Project Fetch API Endpoint"
+      description: "Fetch projects from the Database. Access: MBR, ADM"
+
+      tags:
+        - "M05"
+
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+          required: false
+
+      responses:
+        "200":
+          description: "Ok. Return the projects that the user is a member of, or all the projects if the user is an admin"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    description:
+                      type: string
+                    creation_date:
+                      type: string
+                      format: date
+                    last_modification_date:
+                      type: string
+                      format: date
+                    archived:
+                      type: boolean
+                    coordinator:
+                      type: integer
+
+    post:
+      operationId: R506
+      summary: "R506: Project creation API Endpoint"
+      description: "Endpoint for creation new projects. Access: USR, ADM"
+
+      tags:
+        - "M03"
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+              required:
+                - name
+
+      responses:
+        "201":
+          description: "Created. New project created successfully"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  description:
+                    type: string
+                  creation_date:
+                    type: string
+                    format: date
+                  last_modification_date:
+                    type: string
+                    format: date
+                  archived:
+                    type: boolean
+                  coordinator:
+                    type: integer
+
+        "400":
+          description: "Bad request. The request body contains invalid data."
+        "403":
+          description: "Forbidden. The user that made the request cannot create a task with the given request body."
+
+  /api/project/{id}:
+    get:
+      operationId: R507
+      summary: "R507: Get Project By ID API Endpoint"
+      description: "Fetch a project by id. Access: MBR, ADM"
+
+      tags:
+        - M03
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Return project as JSON data"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  description:
+                    type: string
+                  creation_date:
+                    type: string
+                    format: date
+                  last_modification_date:
+                    type: string
+                    format: date
+                  archived:
+                    type: boolean
+                  coordinator:
+                    type: integer
+
+        "403":
+          description: "Forbidden. The given project is not accessible by the user that created the request"
+
+        "404":
+          description: "Not Found. The given project does not exist or could not be found"
+
+    delete:
+      operationId: R508
+      summary: "R508: Delete Project API Endpoint"
+      description: "Endpoint for project deletion. Access: ADM" # for the prototype only admins can delete projects
+
+      tags:
+        - "M03"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "200":
+          description: "Ok."
+
+  /api/project/{id}/add/{userId}: # this can later be merged or switched by the "invite" endpoint
+    post:
+      operationId: R508
+      summary: "R508: Add User to Project API Endpoint"
+      description: "Endpoint for adding a user to a project so they can become a member. Access: COORD"
+
+      tags:
+        - M03
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: "Project ID"
+        - in: path
+          name: userId
+          schema:
+            type: integer
+          required: true
+          description: "User ID"
+
+      responses:
+        "200":
+          description: "Ok. User was added to the project"
+        "403":
+          description: "Forbidden. The user that created the request either can't access the given project or does not have permissions to add the specified user"
+        "404":
+          description: "Not Found. The given user does not exist or could not be found"
+
+  /api/task:
+    get:
+      operationId: R509
+      summary: "R509: Search Tasks API"
+      description: "Searches for tasks and returns the results as JSON. Access: MBR, ADM."
+
+      tags:
+        - "M05"
+
+      parameters:
+        - in: query
+          name: query
+          description: String to use for full-text search
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: limit
+          description: Number of tasks to return
+          schema:
+            type: integer
+          required: false
+
+      responses:
+        "200":
+          description: "Ok. Return all tasks that the user can see, or all tasks if the user is an admin"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    description:
+                      type: string
+                    creation_date:
+                      type: string
+                      format: date
+                    edit_date:
+                      type: string
+                      format: date
+                    state:
+                      type: string
+                    creator:
+                      type: integer
+                    position:
+                      type: integer
+                    task_group:
+                      type: integer
+
+    post:
+      operationId: R510
+      summary: "R510: Create Task API Endpoint"
+      description: "Create a new task. Access: MBR."
+
+      tags:
+        - "M03"
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                state:
+                  type: string
+                  default: CREATED
+                position:
+                  type: integer
+                task_group:
+                  type: integer
+              required:
+                - name
+                - task_group
+                - position
+
+      responses:
+        "201":
+          description: "Ok. Task created successfully."
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  description:
+                    type: string
+                  creation_date:
+                    type: string
+                    format: date
+                  edit_date:
+                    type: string
+                    format: date
+                  state:
+                    type: string
+                  creator:
+                    type: integer
+                  position:
+                    type: integer
+                  task_group:
+                    type: integer
+
+        "400":
+          description: "Bad request. The request body contains invalid data."
+
+        "403":
+          description: "Forbidden. The user that made the request cannot create a task with the given request body."
+
+  /api/task/{id}:
+    get:
+      operationId: R511
+      summary: "R511: Get Task By Id API Endpoint"
+      description: "Fetch a Task by its id and return it as JSON data. Access: MBR, ADM."
+
+      tags:
+        - "M03"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Returns specified task"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  description:
+                    type: string
+                  creation_date:
+                    type: string
+                    format: date
+                  edit_date:
+                    type: string
+                    format: date
+                  state:
+                    type: string
+                  creator:
+                    type: integer
+                  position:
+                    type: integer
+                  task_group:
+                    type: integer
+        "403":
+          description: "Forbidden. The user that made the request does not have permission to fetch this Task"
+        "404":
+          description: "Not Found. The specified task does not exist or could not be found"
+
+  /api/task/{id}/complete:
+    put:
+      operationId: R512
+      summary: "R512: Complete Task"
+      description: "Mark a given task as completed. Access: MBR."
+
+      tags:
+        - "M03"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Task has successfully been marked as completed."
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  description:
+                    type: string
+                  creation_date:
+                    type: string
+                    format: date
+                  edit_date:
+                    type: string
+                    format: date
+                  state:
+                    type: string
+                    example: COMPLETED
+                  creator:
+                    type: integer
+                  position:
+                    type: integer
+                  task_group:
+                    type: integer
+        "403":
+          description: "Forbidden. The user that made the request does not have permission to marl this task as completed."
+        "404":
+          description: "Not Found. THe given task does not exist or could not be found."
+
+  /api/group:
+    get:
+      operationId: R513
+      summary: "R513: Task Group Fetch API Endpoint"
+      description: "Fetch task groups. Access: MBR, ADM."
+
+      tags:
+        - "M05"
+
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+          required: false
+
+      responses:
+        "200":
+          description: "Ok. Task groups that the user has access to, or all task groups if the user is an admin."
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    description:
+                      type: string
+                    creation_date:
+                      type: string
+                      format: date
+                    project:
+                      type: integer
+                    position:
+                      type: integer
+
+    post:
+      operationId: R514
+      summary: "R514: Create group"
+      description: "Process the 'Create Group' form data. Access: MBR, COORD"
+
+      tags:
+        - "M03"
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                project:
+                  type: integer
+                position:
+                  type: integer
+              required:
+                - name
+                - project
+                - position
+
+      responses:
+        "201":
+          description: "Ok. Task Group created successfully"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  description:
+                    type: string
+                  creation_date:
+                    type: string
+                    format: date
+                  project:
+                    type: integer
+                  position:
+                    type: integer
+        "400":
+          description: "Bad request. The request body contains invalid data."
+        "403":
+          description: "Forbidden. The user that made the request cannot create a task group with the given request body."
+
+  /api/groups/{id}:
+    get:
+      operationId: R515
+      summary: "R515: Get Task Group By Id API Endpoint"
+      description: "Fetch a task group by its id. Access: MBR, ADM"
+
+      tags:
+        - M03
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Returns the fetched task group as JSON data"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  description:
+                    type: string
+                  creation_date:
+                    type: string
+                    format: date
+                  project:
+                    type: integer
+                  position:
+                    type: integer
+        "403":
+          description: "Forbidden. The user that made the request does not have permission to fetch this Task"
+        "404":
+          description: "Not Found. The task group does not exist or could not be found"
+
 
 ...
 ```
