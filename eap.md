@@ -1150,7 +1150,7 @@ paths:
 
 ## A8: Vertical prototype
 
-> Brief presentation of the artefact goals.
+> This sections describes the features implemented for the prototype of the product, including a list of the user stories that are addressed and the web resources developed
 
 ### 1. Implemented Features
 
@@ -1177,7 +1177,7 @@ paths:
                     As a User, I want to access the home page, so that I can see a
                     brief presentation of the website.
                 </td>
-            </tr
+            </tr>
             <tr>
                <td>US201</td>
                <td>Login</td>
@@ -1353,7 +1353,7 @@ Changes made to the first submission:
 N/A
 
 ***
-GROUP2165, DD/MM/2021
+GROUP2265, DD/MM/2021
 
 * Beatriz Maia da Silva Cruz, up201905517@edu.fe.up.pt
 * João António Semedo Pereira, up202007145@edu.fe.up.pt
