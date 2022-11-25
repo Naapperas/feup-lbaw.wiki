@@ -4,35 +4,72 @@
 
 ## A7: Web Resources Specification
 
-> This artifact describes the architecture of the system being developed, including a layout of the main system modules, their properties and the format of the JSON responses. The documented specifications adhere to the OpenAPI standard using YAML. 
-
 This artifact presents the documentation for Atrellado, including the CRUD (create, read, update, delete) operations available for each resource.
 
 ### 1. Overview
 
-> This section presents an overview of the system modules, where they are briefly described. Further details regarding each module is present in the OpenAPI specification.
-
-|                                           |                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **M01: Authentication and User Profile**  | Web Resources associated with authenticating into the system and managing each user's profile. Includes the following system features: login/logout, registration, password recovery, viewing and editing personal information.                                                                                                                                                                                                 |
-| **M02: User Administration/Static Pages** | Web resources associated with user administration and platform moderation. Includes the following system features: view reports, block/unblock users, delete projects, delete user accounts, view and change user information, and view system access details for each user. Web resources including static content that are associated with this module: FAQ, About Us, Contacts, Services.                                    |
-| **M03: Projects**                         | Web Resources associated with projects. Includes the following system features: view project board and info, create and edit projects, archive projects, mark projects as favorites, delete projects, create and edit task groups, create and edit tasks, assign users to tasks, create and edit tags, add tags to tasks, create and edit comments on tasks, create invitations to join a project.                                                           |
-| **M04: Project Forum**                    | Web Resources associated with project forums. Includes the following system features: list, create and edit threads, list, create and edit thread comments.                                                                                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                    |
-| **M05: Search**                           | Web Resources associated with the search system. Includes the following system features: search projects, search tasks inside a project.                                                                                                                                                                                                                                                                                        |
+<table>
+    <tr>
+        <td><strong>M01: Authentication and User Profile</strong></td>
+        <td>Web Resources associated with authenticating into the system and managing each user's profile. Includes the following system features: login/logout, registration, password recovery, viewing and editing personal information.</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><strong>M02: User Administration/Static Pages</strong></td>
+        <td>Web resources associated with user administration and platform moderation. Includes the following system features: view reports, block/unblock users, delete projects, delete user accounts, view and change user information, and view system access details for each user. Web resources including static content that are associated with this module: FAQ, About Us, Contacts, Services.</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><strong>M03: Projects</strong></td>
+        <td>Web Resources associated with projects. Includes the following system features: view project board and info, create and edit projects, archive projects, mark projects as favorites, delete projects, create and edit task groups, create and edit tasks, assign users to tasks, create and edit tags, add tags to tasks, create and edit comments on tasks, create invitations to join a project.</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><strong>M04: Project Forum</strong></td>
+        <td>Web Resources associated with project forums. Includes the following system features: list, create and edit threads, list, create and edit thread comments.</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><strong>M05: Search</strong></td>
+        <td>Web Resources associated with the search system. Includes the following system features: search projects, search tasks inside a project.</td>
+        <td></td>
+    </tr>
+</table>
 
 ### 2. Permissions
 
-> This section defines the permissions used by each module, regulating the users' access to data and functionalities.  
-
-|           |               |                                      |
-| --------- | ------------- | ------------------------------------ |
-| **PUB**   | Public        | Users without privileges             |
-| **USR**   | User          | Authenticated users                  |
-| **OWN**   | Owner         | Users that are owners of information |
-| **MBR**   | Member        | Members of projects                  |
-| **COORD** | Coordinator   | Coordinators of projects             |
-| **ADM**   | Administrator | System administrators                |
-
+<table>
+    <tr>
+        <td><strong>PUB</strong></td>
+        <td>Public</td>
+        <td>Users without privileges</td>
+    </tr>
+    <tr>
+        <td><strong>USR</strong></td>
+        <td>User</td>
+        <td>Authenticated users</td>
+    </tr>
+    <tr>
+        <td><strong>OWN</strong></td>
+        <td>Owner</td>
+        <td>Users that are owners of information</td>
+    </tr>
+    <tr>
+        <td><strong>MBR</strong></td>
+        <td>Member</td>
+        <td>Members of projects</td>
+    </tr>
+    <tr>
+        <td><strong>COORD</strong></td>
+        <td>Coordinator</td>
+        <td>Coordinators of projects</td>
+    </tr>
+    <tr>
+        <td><strong>ADM</strong></td>
+        <td>Administrator</td>
+        <td>System administrators</td>
+    </tr>
+</table>
 
 ### 3. OpenAPI Specification
 
@@ -57,43 +94,61 @@ externalDocs:
   url: https://git.fe.up.pt/lbaw/lbaw2223/lbaw2265/-/wikis/eap#a7-web-resources-specification
 
 tags:
-  - name: "M01: Authentication and User Profile"
-  - name: "M02: User Administration/Static pages"
-  - name: "M03: Projects"
-  - name: "M04: Project Forum"
-  - name: "M05: Search"
+  - name: M01
+    description: Authentication and User Profile
+  - name: M02
+    description: User Administration/Static pages
+  - name: M03
+    description: Projects
+  - name: M04
+    description: Project Forum
+  - name: M05
+    description: Search
 
 paths:
   /:
     get:
-      operationId: R001
-      summary: "R001: Home page"
+      operationId: R101
+      summary: "R101: Home page"
       description: "Provides the home page.
         If the user is authenticated, the projects that the user has marked as favorite or the projects in which the user is a member should appear in this page.
         If not, a static page with links to sign-in/sign-up is presented.
         Access: PUB"
 
       tags:
-        - "M01"
+        - M01
 
       responses:
         "200":
           description: "Ok. Show Home page"
+        "302":
+          description: "Found. Show projects page or administration page"
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302User:
+                  description: "Redirect to user projects"
+                  value: "/project"
+                302Admin:
+                  description: "Redirect to administration page"
+                  value: "/admin"
 
   /login:
     get:
-      operationId: R101
-      summary: "R101: Login Form"
+      operationId: R102
+      summary: "R102: Login Form"
       description: "Provide login form. Access: PUB"
       tags:
         - "M01"
       responses:
         "200":
-          description: "Ok, Show Log-in UI"
+          description: "Ok, Show Login UI"
 
     post:
-      operationId: R102
-      summary: "R102: Login action"
+      operationId: R103
+      summary: "R103: Login action"
       description: "Process the login form data. Access: PUB"
       tags:
         - "M01"
@@ -108,13 +163,16 @@ paths:
                   type: string
                 password:
                   type: string
+                remember:
+                  type: boolean
               required:
                 - email
                 - password
+                - remember
 
       responses:
         "302":
-          description: "See Other. Redirect after processing the login credentials."
+          description: "Found. Redirect after processing the login credentials."
           headers:
             Location:
               schema:
@@ -129,8 +187,8 @@ paths:
 
   /logout:
     post:
-      operationId: R103
-      summary: "R103: Logout Action"
+      operationId: R104
+      summary: "R104: Logout Action"
       description: "Logout the current authenticated user. Access: USR, ADM"
       tags:
         - "M01"
@@ -143,13 +201,13 @@ paths:
                 type: string
               examples:
                 302Success:
-                  description: "Successful logout. Redirect to login form."
+                  description: "Successful logout. Redirect to home page"
                   value: "/"
 
   /register:
     get:
-      operationId: R104
-      summary: "R104: Register Form"
+      operationId: R105
+      summary: "R105: Register Form"
       description: "Provide new user registration form. Access: PUB"
       tags:
         - "M01"
@@ -158,8 +216,8 @@ paths:
           description: "Ok. Show Sign-Up UI"
 
     post:
-      operationId: R105
-      summary: "R105: Register Action"
+      operationId: R106
+      summary: "R106: Register Action"
       description: "Processes the user registration form data. Access: PUB"
       tags:
         - "M01"
@@ -167,7 +225,7 @@ paths:
       requestBody:
         required: true
         content:
-          multipart/form-data:
+          application/x-www-form-urlencoded:
             schema:
               type: object
               properties:
@@ -175,9 +233,6 @@ paths:
                   type: string
                 email:
                   type: string
-                picture:
-                  type: string
-                  format: binary
                 password:
                   type: string
               required:
@@ -223,8 +278,8 @@ paths:
 
   /user/{id}/edit:
     get:
-      operationId: R202
-      summary: "R202: Edit user profile page"
+      operationId: R203
+      summary: "R203: Edit user profile page"
       description: "Show the 'Edit Profile' page. Access: OWN, ADM"
       tags:
         - "M01"
@@ -245,8 +300,8 @@ paths:
           description: "Not Found. User with the given id not found."
 
     post:
-      operationId: R203
-      summary: "R203: Edit user profile action"
+      operationId: R204
+      summary: "R204: Edit user profile action"
       description: "Process the 'Edit Profile' form data. Access: OWN, ADM"
 
       tags:
@@ -292,29 +347,18 @@ paths:
                   description: "Failed edit. Redirect to edit form."
                   value: "/user{id}/edit"
 
-  /project/{id}:
+  /project:
     get:
       operationId: R301
-      summary: "R301: View project main page"
-      description: "Show the specified project main page (Project Board). Access: MBR, ADM"
+      summary: "R301: View user's projects"
+      description: "Show a list with the logged in user's projects. Access: USR"
 
       tags:
         - "M03"
 
-      parameters:
-        - in: path
-          name: id
-          schema:
-            type: integer
-          required: true
-
       responses:
         "200":
-          description: "Ok. Show project board UI"
-        "403":
-          description: "Forbidden. The current user cannot access the project."
-        "404":
-          description: "Not Found. No project with the given id exists."
+          description: "Ok. Show the user's projects"
 
   /project/new:
     get:
@@ -366,34 +410,11 @@ paths:
                   description: "Failed project creation. Redirect to project creation form."
                   value: "/project/new"
 
-  /project/{id}/task/new:
+  /project/{id}:
     get:
-      operationId: R401
-      summary: "R401: 'Create New Task' UI"
-      description: "Show the task creation UI. Access: MBR"
-
-      tags:
-        - "M03"
-
-      parameters:
-        - in: path
-          name: id
-          schema:
-            type: integer
-          required: true
-
-      responses:
-        "200":
-          description: "Ok. Show the Task creation UI"
-        "403":
-          description: "Forbidden. The current user can't create a task on the given project"
-        "404":
-          description: "Not Found. The given project does not exist"
-
-    post:
-      operationId: R402
-      summary: "R402: 'Create New Task' action"
-      description: "Process the 'Create New Task' form data. Access: MBR"
+      operationId: R304
+      summary: "R304: View project main page"
+      description: "Show the specified project main page. Access: MBR, ADM"
 
       tags:
         - "M03"
@@ -407,18 +428,281 @@ paths:
 
       responses:
         "302":
+          description: "Found. Redirect to project board"
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302:
+                  description: "Successful authentication: redirecting to home page"
+                  value: "/project/{id}/board"
+
+  /project/{id}/task-group/new:
+    post:
+      operationId: R305
+      summary: "R305: Create new Task Group"
+      description: "Create a new Task Group on the specified project. Access: MBR"
+
+      tags:
+        - "M03"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                project:
+                  type: integer
+                position:
+                  type: integer
+              required:
+                - "name"
+                - "project"
+                - "position"
+
+      responses:
+        "302":
+          description: "Redirect to project board after creating the new task group"
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                "302":
+                  value: "/project/{id}"
+
+  /project/{id}/add:
+    get:
+      operationId: R306
+      summary: "R306: Get Project Member addition page"
+      description: "Get the 'Add Member to Project' page. Access: COORD"
+
+      tags:
+        - "M03"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Show the project member addition page"
+
+    post:
+      operationId: R307
+      summary: "R307: Process the 'Add member to Project' action data"
+      description: "Process the 'Add member to Project' action data. Access: COORD"
+
+      tags:
+        - "M03"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+              required:
+                - "email"
+
+      responses:
+        "302":
+          description: "Redirect to the project board after adding a user"
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                "302":
+                  value: "/project/{id}"
+
+  /project/{id}/info:
+    get:
+      operationId: R308
+      summary: "R308: View project info page"
+      description: "Show the specified project info page. Access: MBR, ADM"
+
+      tags:
+        - "M03"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Show the specified project info page"
+        "403":
+          description: "Forbidden. The current user can't access the given project"
+        "404":
+          description: "Not found. The given project does not exist"
+
+  /project/{id}/board:
+    get:
+      operationId: R309
+      summary: "R309: View project board page"
+      description: "Show the specified project board page. Access: MBR, ADM"
+
+      tags:
+        - "M03"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Show the specified project board page"
+        "403":
+          description: "Forbidden. The current user can't access the given project"
+        "404":
+          description: "Not found. The given project does not exist"
+
+  /project/{id}/timeline:
+    get:
+      operationId: R310
+      summary: "R310: View project timeline page"
+      description: "Show the specified project timeline page. Access: MBR, ADM"
+
+      tags:
+        - "M03"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Show the specified project timeline page"
+        "403":
+          description: "Forbidden. The current user can't access the given project"
+        "404":
+          description: "Not found. The given project does not exist"
+
+  /project/{id}/forum:
+    get:
+      operationId: R311
+      summary: "R311: View project forum page"
+      description: "Show the specified project forum page. Access: MBR, ADM"
+
+      tags:
+        - "M04"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Show the specified project forum page"
+        "403":
+          description: "Forbidden. The current user can't access the given project"
+        "404":
+          description: "Not found. The given project does not exist"
+
+  /project/{id}/task/search:
+    get:
+      operationId: R401
+      summary: "R401: Task search"
+      description: "Search for a project's tasks. Access: MBR, ADM"
+
+      tags:
+        - "M05"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+        - in: query
+          name: q
+          schema:
+            type: string
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Show the task search UI"
+        "403":
+          description: "The current user does not have permission to access this project or its content"
+        "404":
+          description: "The project with the given id does not exist or cannot be found"
+
+  /project/{id}/task/new:
+    post:
+      operationId: R402
+      summary: "R402: 'Create New Task' action"
+      description: "Process the 'Create New Task' form data. Access: MBR"
+
+      tags:
+        - "M03"
+
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                task_group:
+                  type: integer
+              required:
+                - name
+                - task_group
+
+      responses:
+        "302":
           description: "Redirect after processing the new project information."
           headers:
             Location:
               schema:
                 type: string
               examples:
-                302Success:
+                302:
                   description: "Successful task creation. Redirect to project board."
                   value: "/project/{id}"
-                302Failure:
-                  description: "Failed task creation. Redirect to task creation form."
-                  value: "/project/{id}/task/new"
 
   /project/{id}/task/{taskId}:
     get:
@@ -444,79 +728,17 @@ paths:
       responses:
         "200":
           description: "Ok. Show task UI"
+        "400":
+          description: "Invalid request. The specified task does not belong to the specified project"
         "403":
           description: "Forbidden. The current user does not have permission to access this task or project"
         "404":
           description: "Not Found. Project or task with the given id not found"
 
-  /api:
-    get:
-      operationId: R501
-
-      summary: "R501: API Health check Endpoint"
-      description: "API health check endpoint. Access: PUB"
-
-      tags:
-        - M03
-
-      responses:
-        "200":
-          description: "Ok. API healthy"
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  ok:
-                    type: boolean
-              examples:
-                200Success:
-                  value:
-                    ok: true
-
-  /api/user:
-    get:
-      operationId: R502
-      summary: "R502: Get Users API Endpoint"
-      description: "Get users. Access: MBR, ADM"
-
-      tags:
-        - "M05"
-
-      parameters:
-        - in: query
-          name: limit
-          schema:
-            type: integer
-          required: false
-
-      responses:
-        "200":
-          description: "Ok. Return as JSON data the users that the user that created the request has permission to access, or all users if the request is made by an admin"
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    id:
-                      type: integer
-                    name:
-                      type: string
-                    password:
-                      type: string
-                      format: password
-                    blocked:
-                      type: boolean
-                    is_admin:
-                      type: boolean
-
-  /api/user/{id}:
-    get:
-      operationId: R503
-      summary: "R503: Fetch User By Id API Endpoint"
-      description: "Returns the specified user. MBR, ADM."
+    post:
+      operationId: R404
+      summary: "R404: Edit task details"
+      description: "Process the Edit Task action data. Access: MBR"
 
       tags:
         - "M03"
@@ -527,58 +749,184 @@ paths:
           schema:
             type: integer
           required: true
-
-      responses:
-        "200":
-          description: "Ok. Returns the user specified by the given id as JSON data."
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  id:
-                    type: integer
-                  name:
-                    type: string
-                  password:
-                    type: string
-                    format: password
-                  blocked:
-                    type: boolean
-                  is_admin:
-                    type: boolean
-        "403":
-          description: "Forbidden. The user that made the request foes not have permission to access the specified user information."
-        "404":
-          description: "Not Found. The specified user does not exist or could not be found"
-
-    put:
-      operationId: R504
-      summary: "R504: Edit User Profile"
-      description: "Edit a specific users profile information. Access: OWN, ADM"
-
-      tags:
-        - "M03"
+        - in: path
+          name: taskId
+          schema:
+            type: integer
+          required: true
 
       requestBody:
         required: true
         content:
-          application/json:
+          application/x-www-form-urlencoded:
             schema:
               type: object
               properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                task_group:
+                  type: integer
+
+      responses:
+        "302":
+          description: "Redirect after processing the task edit information"
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302:
+                  description: "Successful task edition. Redirect to project board"
+                  value: "/project/{id}"
+
+  /project/search:
+    get:
+      operationId: R500
+      summary: "R500: Search projects"
+      description: "Search for the user's projects. Access: USR"
+
+      tags:
+        - "M05"
+
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+          required: true
+
+      responses:
+        "200":
+          description: "Ok. Show the project search UI"
+        "403":
+          description: "The current user does not have permission to access this project or its content"
+        "404":
+          description: "The project with the given id does not exist or cannot be found"
+
+  /admin:
+    get:
+      operationId: R600
+      summary: "R600: Administration home page"
+      description: "Home page for administrators. Access: ADM"
+
+      tags:
+        - "M02"
+
+      responses:
+        "302":
+          description: "Redirect to user administration area"
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                "302":
+                  value: "/admin/users"
+
+  /admin/users:
+    get:
+      operationId: R601
+      summary: "R601: User Administration Area"
+      description: "Show the User Administration Area. Access: ADM"
+
+      tags:
+        - "M02"
+
+      responses:
+        "200":
+          description: "Ok. Show the User Administration UI"
+        "403":
+          description: "The current user does not have access to this page"
+
+  /admin/projects:
+    get:
+      operationId: R602
+      summary: "R602: Projects Administration Area"
+      description: "Show the Projects Administration Area. Access: ADM"
+
+      tags:
+        - "M02"
+
+      responses:
+        "200":
+          description: "Ok. Show the Projects Administration UI"
+        "403":
+          description: "The current user does not have access to this page"
+
+  /admin/create/user:
+    get:
+      operationId: R603
+      summary: "R603: Show user creation page"
+      description: "SHow the administration User creation page. Access: ADM"
+
+      tags:
+        - "M02"
+
+      responses:
+        "200":
+          description: "Ok. Show the administration User creation page."
+
+    post:
+      operationId: R604
+      summary: "R604: Process the administration User creation data"
+      description: "Process the administration User creation data. Access: ADM"
+
+      tags:
+        - "M02"
+
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
                 name:
                   type: string
                 password:
                   type: string
                   format: password
+                picture:
+                  type: string
+                  format: binary
               required:
-                - name
-                - password
+                - "name"
+                - "password"
+                - "email"
+
+      responses:
+        "302":
+          description: "Redirect to user administration page after successfully creating new user"
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                "302":
+                  value: "/admin/users"
+
+  /api/user/{id}:
+    delete:
+      operationId: R701
+      summary: "R701: Delete User Profile"
+      description: "Delete a specific users profile information. Access: OWN, ADM"
+
+      tags:
+        - "M01"
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
 
       responses:
         "200":
-          description: "Ok. User Profile edited successfully"
+          description: "Ok. User Profile deleted successfully"
           content:
             application/json:
               schema:
@@ -598,148 +946,13 @@ paths:
         "400":
           description: "Bad request. The request body contains invalid data."
         "403":
-          description: "Forbidden. The user that created the request does not have permission to edit the specified user"
-
-  /api/project:
-    get:
-      operationId: R505
-      summary: "R505: Project Fetch API Endpoint"
-      description: "Fetch projects from the Database. Access: MBR, ADM"
-
-      tags:
-        - "M05"
-
-      parameters:
-        - in: query
-          name: limit
-          schema:
-            type: integer
-          required: false
-
-      responses:
-        "200":
-          description: "Ok. Return the projects that the user is a member of, or all the projects if the user is an admin"
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    id:
-                      type: integer
-                    description:
-                      type: string
-                    creation_date:
-                      type: string
-                      format: date
-                    last_modification_date:
-                      type: string
-                      format: date
-                    archived:
-                      type: boolean
-                    coordinator:
-                      type: integer
-
-    post:
-      operationId: R506
-      summary: "R506: Project creation API Endpoint"
-      description: "Endpoint for creation new projects. Access: USR, ADM"
-
-      tags:
-        - "M03"
-
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                name:
-                  type: string
-                description:
-                  type: string
-              required:
-                - name
-
-      responses:
-        "201":
-          description: "Created. New project created successfully"
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  id:
-                    type: integer
-                  description:
-                    type: string
-                  creation_date:
-                    type: string
-                    format: date
-                  last_modification_date:
-                    type: string
-                    format: date
-                  archived:
-                    type: boolean
-                  coordinator:
-                    type: integer
-
-        "400":
-          description: "Bad request. The request body contains invalid data."
-        "403":
-          description: "Forbidden. The user that made the request cannot create a task with the given request body."
+          description: "Forbidden. The user that created the request does not have permission to delete the specified user"
 
   /api/project/{id}:
-    get:
-      operationId: R507
-      summary: "R507: Get Project By ID API Endpoint"
-      description: "Fetch a project by id. Access: MBR, ADM"
-
-      tags:
-        - M03
-
-      parameters:
-        - in: path
-          name: id
-          schema:
-            type: integer
-          required: true
-
-      responses:
-        "200":
-          description: "Ok. Return project as JSON data"
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  id:
-                    type: integer
-                  description:
-                    type: string
-                  creation_date:
-                    type: string
-                    format: date
-                  last_modification_date:
-                    type: string
-                    format: date
-                  archived:
-                    type: boolean
-                  coordinator:
-                    type: integer
-
-        "403":
-          description: "Forbidden. The given project is not accessible by the user that created the request"
-
-        "404":
-          description: "Not Found. The given project does not exist or could not be found"
-
     delete:
-      operationId: R508
-      summary: "R508: Delete Project API Endpoint"
-      description: "Endpoint for project deletion. Access: ADM" # for the prototype only admins can delete projects
+      operationId: R702
+      summary: "R702: Delete Project API Endpoint"
+      description: "Endpoint for project deletion. Access: COORD, ADM" # for the prototype only admins can delete projects
 
       tags:
         - "M03"
@@ -753,212 +966,16 @@ paths:
 
       responses:
         "200":
-          description: "Ok."
-
-  /api/project/{id}/add/{userId}: # this can later be merged or switched by the "invite" endpoint
-    post:
-      operationId: R508
-      summary: "R508: Add User to Project API Endpoint"
-      description: "Endpoint for adding a user to a project so they can become a member. Access: COORD"
-
-      tags:
-        - M03
-
-      parameters:
-        - in: path
-          name: id
-          schema:
-            type: integer
-          required: true
-          description: "Project ID"
-        - in: path
-          name: userId
-          schema:
-            type: integer
-          required: true
-          description: "User ID"
-
-      responses:
-        "200":
-          description: "Ok. User was added to the project"
-        "403":
-          description: "Forbidden. The user that created the request either can't access the given project or does not have permissions to add the specified user"
-        "404":
-          description: "Not Found. The given user does not exist or could not be found"
-
-  /api/task:
-    get:
-      operationId: R509
-      summary: "R509: Search Tasks API"
-      description: "Searches for tasks and returns the results as JSON. Access: MBR, ADM."
-
-      tags:
-        - "M05"
-
-      parameters:
-        - in: query
-          name: query
-          description: String to use for full-text search
-          schema:
-            type: string
-          required: false
-        - in: query
-          name: limit
-          description: Number of tasks to return
-          schema:
-            type: integer
-          required: false
-
-      responses:
-        "200":
-          description: "Ok. Return all tasks that the user can see, or all tasks if the user is an admin"
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    id:
-                      type: integer
-                    name:
-                      type: string
-                    description:
-                      type: string
-                    creation_date:
-                      type: string
-                      format: date
-                    edit_date:
-                      type: string
-                      format: date
-                    state:
-                      type: string
-                    creator:
-                      type: integer
-                    position:
-                      type: integer
-                    task_group:
-                      type: integer
-
-    post:
-      operationId: R510
-      summary: "R510: Create Task API Endpoint"
-      description: "Create a new task. Access: MBR."
-
-      tags:
-        - "M03"
-
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                name:
-                  type: string
-                description:
-                  type: string
-                state:
-                  type: string
-                  default: CREATED
-                position:
-                  type: integer
-                task_group:
-                  type: integer
-              required:
-                - name
-                - task_group
-                - position
-
-      responses:
-        "201":
-          description: "Ok. Task created successfully."
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  id:
-                    type: integer
-                  name:
-                    type: string
-                  description:
-                    type: string
-                  creation_date:
-                    type: string
-                    format: date
-                  edit_date:
-                    type: string
-                    format: date
-                  state:
-                    type: string
-                  creator:
-                    type: integer
-                  position:
-                    type: integer
-                  task_group:
-                    type: integer
-
+          description: "Ok. project deleted successfully."
         "400":
           description: "Bad request. The request body contains invalid data."
-
         "403":
-          description: "Forbidden. The user that made the request cannot create a task with the given request body."
-
-  /api/task/{id}:
-    get:
-      operationId: R511
-      summary: "R511: Get Task By Id API Endpoint"
-      description: "Fetch a Task by its id and return it as JSON data. Access: MBR, ADM."
-
-      tags:
-        - "M03"
-
-      parameters:
-        - in: path
-          name: id
-          schema:
-            type: integer
-          required: true
-
-      responses:
-        "200":
-          description: "Ok. Returns specified task"
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  id:
-                    type: integer
-                  name:
-                    type: string
-                  description:
-                    type: string
-                  creation_date:
-                    type: string
-                    format: date
-                  edit_date:
-                    type: string
-                    format: date
-                  state:
-                    type: string
-                  creator:
-                    type: integer
-                  position:
-                    type: integer
-                  task_group:
-                    type: integer
-        "403":
-          description: "Forbidden. The user that made the request does not have permission to fetch this Task"
-        "404":
-          description: "Not Found. The specified task does not exist or could not be found"
+          description: "Forbidden. The user that created the request does not have permission to delete the specified project"
 
   /api/task/{id}/complete:
     put:
-      operationId: R512
-      summary: "R512: Complete Task"
+      operationId: R703
+      summary: "R703: Complete Task"
       description: "Mark a given task as completed. Access: MBR."
 
       tags:
@@ -1004,149 +1021,9 @@ paths:
           description: "Forbidden. The user that made the request does not have permission to marl this task as completed."
         "404":
           description: "Not Found. THe given task does not exist or could not be found."
-
-  /api/group:
-    get:
-      operationId: R513
-      summary: "R513: Task Group Fetch API Endpoint"
-      description: "Fetch task groups. Access: MBR, ADM."
-
-      tags:
-        - "M05"
-
-      parameters:
-        - in: query
-          name: limit
-          schema:
-            type: integer
-          required: false
-
-      responses:
-        "200":
-          description: "Ok. Task groups that the user has access to, or all task groups if the user is an admin."
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    id:
-                      type: integer
-                    name:
-                      type: string
-                    description:
-                      type: string
-                    creation_date:
-                      type: string
-                      format: date
-                    project:
-                      type: integer
-                    position:
-                      type: integer
-
-    post:
-      operationId: R514
-      summary: "R514: Create group"
-      description: "Process the 'Create Group' form data. Access: MBR, COORD"
-
-      tags:
-        - "M03"
-
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                name:
-                  type: string
-                description:
-                  type: string
-                project:
-                  type: integer
-                position:
-                  type: integer
-              required:
-                - name
-                - project
-                - position
-
-      responses:
-        "201":
-          description: "Ok. Task Group created successfully"
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  id:
-                    type: integer
-                  name:
-                    type: string
-                  description:
-                    type: string
-                  creation_date:
-                    type: string
-                    format: date
-                  project:
-                    type: integer
-                  position:
-                    type: integer
-        "400":
-          description: "Bad request. The request body contains invalid data."
-        "403":
-          description: "Forbidden. The user that made the request cannot create a task group with the given request body."
-
-  /api/groups/{id}:
-    get:
-      operationId: R515
-      summary: "R515: Get Task Group By Id API Endpoint"
-      description: "Fetch a task group by its id. Access: MBR, ADM"
-
-      tags:
-        - M03
-
-      parameters:
-        - in: path
-          name: id
-          schema:
-            type: integer
-          required: true
-
-      responses:
-        "200":
-          description: "Ok. Returns the fetched task group as JSON data"
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  id:
-                    type: integer
-                  name:
-                    type: string
-                  description:
-                    type: string
-                  creation_date:
-                    type: string
-                    format: date
-                  project:
-                    type: integer
-                  position:
-                    type: integer
-        "403":
-          description: "Forbidden. The user that made the request does not have permission to fetch this Task"
-        "404":
-          description: "Not Found. The task group does not exist or could not be found"
-
-
-...
 ```
 
 ---
-
 
 ## A8: Vertical prototype
 
@@ -1158,194 +1035,240 @@ paths:
 
 > Identify the user stories that were implemented in the prototype.  
 
-<figure align="center">
-    <table>
-        <thead>
-            <tr>
-                <th>Identifier</th>
-                <th>Name</th>
-                <th>Priority</th>
-                <th>Description</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>US101</td>
-                <td>See Home</td>
-                <td>high</td>
-                <td>
-                    As a User, I want to access the home page, so that I can see a
-                    brief presentation of the website.
-                </td>
-            </tr>
-            <tr>
-               <td>US201</td>
-               <td>Login</td>
-               <td>high</td>
-               <td>
-                   As a Visitor, I want to authenticate into the system, so that I
-                   can access privileged information.
-               </td>
-            </tr>
-            <tr>
-                <td>US202</td>
-                <td>Registration</td>
-                <td>high</td>
-                <td>
-                    As a Visitor, I want to register myself into the system, so that
-                    I can authenticate myself into the system.
-                </td>
-            </tr>
-            <tr>
-                <td>US301</td>
-                <td>Logout</td>
-                <td>high</td>
-                <td>
-                    As an Authenticated User, I want to logout from the app, so that
-                    I can let another user access the app in my system without
-                    compromising my private data.
-                </td>
-            </tr>
-            <tr>
-                <td>US302</td>
-                <td>Create Project</td>
-                <td>high</td>
-                <td>
-                    As an Authenticated User, I want to create a project, so that I
-                    can manage it using the app.
-                </td>
-            </tr>
-            <tr>
-                <td>US303</td>
-                <td>View projects</td>
-                <td>high</td>
-                <td>
-                    As an Authenticated User, I want to view my projects, so that I
-                    can check what projects I’m working on and access them easily.
-                </td>
-            </tr>
-            <tr>
-                <td>US304</td>
-                <td>View Profile</td>
-                <td>high</td>
-                <td>
-                    As an Authenticated User, I want to view my user profile, so
-                    that I can be aware of the information the system has related to
-                    my account (both public and private information).
-                </td>
-            </tr>
-            <tr>
-                <td>US305</td>
-                <td>Edit Profile</td>
-                <td>high</td>
-                <td>
-                    As an Authenticated User, I want to edit my user profile, so
-                    that I can update the information the system has related to my
-                    account (both public and private information).
-                </td>
-            </tr>
-            <tr>
-                <td>US401</td>
-                <td>Create Task</td>
-                <td>high</td>
-                <td>
-                    As a Project Member, I want to create tasks so that they are
-                    available for the rest of the project members to see, as well as
-                    keeping track of what needs to be done.
-                </td>
-            </tr>
-            <tr>
-                <td>US402</td>
-                <td>View Task Details</td>
-                <td>high</td>
-                <td>
-                    As a Project Member, I want to be able to view the details of a
-                    given task.
-                </td>
-            </tr>
-            <tr>
-                <td>US403</td>
-                <td>Complete an Assigned Task</td>
-                <td>high</td>
-                <td>
-                    As a Project Member, I want to be able to complete a task I was
-                    assigned to.
-                </td>
-            </tr>
-            <tr>
-                <td>US404</td>
-                <td>Search Tasks</td>
-                <td>high</td>
-                <td>
-                    As a Project Member, I want to be able to search tasks so I can
-                    easily track them and perform actions on them.
-                </td>
-            </tr>
-            <tr>
-                <td>US405</td>
-                <td>Group Tasks</td>
-                <td>high</td>
-                <td>
-                    As a Project Member, I want to be able to group tasks into logical partitions so contextually similar tasks are close together.
-                </td>
-            </tr>
-            <tr>
-                <td>US501</td>
-                <td>Add User to Project</td>
-                <td>high</td>
-                <td>
-                    As a Project Coordinator, I want to add a user to a project, so
-                    that I can give my team access to the project.
-                </td>
-            </tr>
-            <tr>
-                <td>US701</td>
-                <td>Browse Projects</td>
-                <td>high</td>
-                <td>
-                    As an Administrator, I want to be able to browse the various
-                    projects created on the platform.
-                </td>
-            </tr>
-            <tr>
-                <td>US702</td>
-                <td>Delete Project</td>
-                <td>high</td>
-                <td>
-                    As an Administrator, I want to be able to view a specific
-                    project’s details so that moderating actions can be performed on
-                    that project, if needed.
-                </td>
-            </tr>
-        </tbody>
-    </table>
-</figure>
-...
+<table>
+    <thead>
+        <tr>
+            <th>Identifier</th>
+            <th>Name</th>
+            <th>Priority</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>US101</td>
+            <td>See Home</td>
+            <td>high</td>
+            <td>
+                As a User, I want to access the home page, so that I can see a
+                brief presentation of the website.
+            </td>
+        </tr>
+        <tr>
+            <td>US201</td>
+            <td>Login</td>
+            <td>high</td>
+            <td>
+                As a Visitor, I want to authenticate into the system, so that I
+                can access privileged information.
+            </td>
+        </tr>
+        <tr>
+            <td>US202</td>
+            <td>Registration</td>
+            <td>high</td>
+            <td>
+                As a Visitor, I want to register myself into the system, so that
+                I can authenticate myself into the system.
+            </td>
+        </tr>
+        <tr>
+            <td>US301</td>
+            <td>Logout</td>
+            <td>high</td>
+            <td>
+                As an Authenticated User, I want to logout from the app, so that
+                I can let another user access the app in my system without
+                compromising my private data.
+            </td>
+        </tr>
+        <tr>
+            <td>US302</td>
+            <td>Create Project</td>
+            <td>high</td>
+            <td>
+                As an Authenticated User, I want to create a project, so that I
+                can manage it using the app.
+            </td>
+        </tr>
+        <tr>
+            <td>US303</td>
+            <td>View projects</td>
+            <td>high</td>
+            <td>
+                As an Authenticated User, I want to view my projects, so that I
+                can check what projects I’m working on and access them easily.
+            </td>
+        </tr>
+        <tr>
+            <td>US304</td>
+            <td>View Profile</td>
+            <td>high</td>
+            <td>
+                As an Authenticated User, I want to view my user profile, so
+                that I can be aware of the information the system has related to
+                my account (both public and private information).
+            </td>
+        </tr>
+        <tr>
+            <td>US305</td>
+            <td>Edit Profile</td>
+            <td>high</td>
+            <td>
+                As an Authenticated User, I want to edit my user profile, so
+                that I can update the information the system has related to my
+                account (both public and private information).
+            </td>
+        </tr>
+        <tr>
+            <td>US401</td>
+            <td>Create Task</td>
+            <td>high</td>
+            <td>
+                As a Project Member, I want to create tasks so that they are
+                available for the rest of the project members to see, as well as
+                keeping track of what needs to be done.
+            </td>
+        </tr>
+        <tr>
+            <td>US402</td>
+            <td>View Task Details</td>
+            <td>high</td>
+            <td>
+                As a Project Member, I want to be able to view the details of a
+                given task.
+            </td>
+        </tr>
+        <tr>
+            <td>US403</td>
+            <td>Complete an Assigned Task</td>
+            <td>high</td>
+            <td>
+                As a Project Member, I want to be able to complete a task I was
+                assigned to.
+            </td>
+        </tr>
+        <tr>
+            <td>US404</td>
+            <td>Search Tasks</td>
+            <td>high</td>
+            <td>
+                As a Project Member, I want to be able to search tasks so I can
+                easily track them and perform actions on them.
+            </td>
+        </tr>
+        <tr>
+            <td>US405</td>
+            <td>Group Tasks</td>
+            <td>high</td>
+            <td>
+                As a Project Member, I want to be able to group tasks into logical partitions so contextually similar tasks are close together.
+            </td>
+        </tr>
+        <tr>
+            <td>US501</td>
+            <td>Add User to Project</td>
+            <td>high</td>
+            <td>
+                As a Project Coordinator, I want to add a user to a project, so
+                that I can give my team access to the project.
+            </td>
+        </tr>
+        <tr>
+            <td>US701</td>
+            <td>Browse Projects</td>
+            <td>high</td>
+            <td>
+                As an Administrator, I want to be able to browse the various
+                projects created on the platform.
+            </td>
+        </tr>
+        <tr>
+            <td>US702</td>
+            <td>Delete Project</td>
+            <td>high</td>
+            <td>
+                As an Administrator, I want to be able to view a specific
+                project’s details so that moderating actions can be performed on
+                that project, if needed.
+            </td>
+        </tr>
+    </tbody>
+</table>
 
 #### 1.2. Implemented Web Resources
 
-> Identify the web resources that were implemented in the prototype.  
+##### M01: Authentication and User Profile
 
-> Module M01: Module Name  
+| Web Resource Reference         | URL                                                                     |
+| ------------------------------ | ----------------------------------------------------------------------- |
+| R101: Home page                | GET    [/](https://lbaw2265.lbaw.fe.up.pt/)                             |
+| R102: Login form               | GET    [/login](https://lbaw2265.lbaw.fe.up.pt/login)                   |
+| R103: Login action             | POST   /login                                                           |
+| R104: Logout action            | POST   /logout                                                          |
+| R105: Register form            | GET    [/register](https://lbaw2265.lbaw.fe.up.pt/register)             |
+| R106: Register action          | POST   /register                                                        |
+| R201: View user profile        | GET    [/user/{id}](https://lbaw2265.lbaw.fe.up.pt/user/{id})           |
+| R203: Edit user profile page   | GET    [/user/{id}/edit](https://lbaw2265.lbaw.fe.up.pt/user/{id}/edit) |
+| R204: Edit user profile action | POST   /user/{id}/edit                                                  |
+| R701: Delete user profile      | DELETE /api/user/{id}                                                   |
 
-| Web Resource Reference | URL                            |
-| ---------------------- | ------------------------------ |
-| R01: Web resource name | URL to access the web resource |
+##### M02: User Administration/Static pages
 
-...
+| Web Resource Reference            | URL                                                                         |
+| --------------------------------- | --------------------------------------------------------------------------- |
+| R600: Administration home page    | GET  [/admin](https://lbaw2265.lbaw.fe.up.pt/admin)                         |
+| R601: User administration area    | GET  [/admin/users](https://lbaw2265.lbaw.fe.up.pt/admin/users)             |
+| R602: Project administration area | GET  [/admin/projects](https://lbaw2265.lbaw.fe.up.pt/admin/projects)       |
+| R603: Show user creation page     | GET  [/admin/create/user](https://lbaw2265.lbaw.fe.up.pt/admin/create/user) |
+| R604: User creation action        | POST /admin/create/user                                                     |
 
-> Module M02: Module Name  
+##### M03: Projects
 
-...
+| Web Resource Reference               | URL                                                                                             |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| R301: View user's projects           | GET    [/project](https://lbaw2265.lbaw.fe.up.pt/project)                                       |
+| R302: Create new project form        | GET    [/project/new](https://lbaw2265.lbaw.fe.up.pt/project/new)                               |
+| R303: Create new project action      | POST   /project/new                                                                             |
+| R304: View project main page         | GET    [/project/{id}](https://lbaw2265.lbaw.fe.up.pt/project/{id})                             |
+| R305: Create new task group          | POST   /project/{id}/task-group/new                                                             |
+| R306: Project member addition page   | GET    [/project/{id}/add](https://lbaw2265.lbaw.fe.up.pt/project/{id}/add)                     |
+| R307: Project member addition action | POST   /project/{id}/add                                                                        |
+| R308: View project info page         | GET    [/project/{id}/info](https://lbaw2265.lbaw.fe.up.pt/project/{id}/info)                   |
+| R309: View project board page        | GET    [/project/{id}/board](https://lbaw2265.lbaw.fe.up.pt/project/{id}/board)                 |
+| R310: View project timeline page     | GET    [/project/{id}/timeline](https://lbaw2265.lbaw.fe.up.pt/project/{id}/timeline)           |
+| R402: Create new task action         | POST   /project/{id}/task/new                                                                   |
+| R403: View task in project page      | GET    [/project/{id}/task/{taskId}](https://lbaw2265.lbaw.fe.up.pt/project/{id}/task/{taskId}) |
+| R404: Edit task details              | POST   /project/{id}/task/{taskId}                                                              |
+| R702: Delete project                 | DELETE /api/project/{id}                                                                        |
+| R703: Complete task                  | PUT    /api/task/{id}/complete                                                                  |
+
+##### M04: Project forum
+
+| Web Resource Reference        | URL                                                                          |
+| ----------------------------- | ---------------------------------------------------------------------------- |
+| R311: View project forum page | GET [/project/{id}/forum](https://lbaw2265.lbaw.fe.up.pt/project/{id}/forum) |
+
+##### M05: Search
+
+| Web Resource Reference | URL                                                                                      |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| R401: Home page        | GET [/project/{id}/task/search](https://lbaw2265.lbaw.fe.up.pt/project/{id}/task/search) |
+| R500: Login form       | GET [/project/search](https://lbaw2265.lbaw.fe.up.pt/project/search)                     |
 
 ### 2. Prototype
 
-> URL of the prototype plus user credentials necessary to test all features.  
-> Link to the prototype source code in the group's git repository.  
+[Prototype](https://lbaw2265.lbaw.fe.up.pt/)
 
+[Prototype source code](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2265)
+
+| email                 | password    | role        |
+| --------------------- | ----------- | ----------- |
+| ggoodram0@booking.com | password123 | admin       |
+| dcamin3@gmpg.org      | password123 | coordinator |
+| ecairnsa@nhs.uk       | password123 | user        |
 
 ---
-
 
 ## Revision history
 
@@ -1353,7 +1276,7 @@ Changes made to the first submission:
 N/A
 
 ***
-GROUP2265, DD/MM/2021
+GROUP2265, 25/11/2021
 
 * Beatriz Maia da Silva Cruz, up201905517@edu.fe.up.pt
 * João António Semedo Pereira, up202007145@edu.fe.up.pt
