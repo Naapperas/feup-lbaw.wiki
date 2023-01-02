@@ -1,8 +1,10 @@
 # PA: Product and Presentation
 
-> Project vision.
+Atrellado is a product targeted at teams that want to manage collaborative projects effectively.
 
 ## A9: Product
+
+> The Product artifact (A9) is the result of the implementation of the information system designed in the earlier stages, using PHP and the Laravel Framework for producing dynamic web pages, and PostgreSQL as a database management system.
 
 > Brief presentation of the product developed.  
 
@@ -13,11 +15,10 @@
 
 ### 2. Usage
 
-> URL to the product: http://lbaw21gg.lbaw.fe.up.pt  
+> URL to the product: https://lbaw2265.lbaw.fe.up.pt  
 
 #### 2.1. Administration Credentials
 
-> Administration URL: URL  
 
 | Username | Password |
 | -------- | -------- |
@@ -52,9 +53,27 @@
 > HTML: https://validator.w3.org/nu/  
 > CSS: https://jigsaw.w3.org/css-validator/  
 
-### 7. Revisions to the Project
+### 7. Revisions to the Project   
 
-> Describe the revisions made to the project since the requirements specification stage.  
+Revisions made to the [requirements specification](er.md#revision-history):  
+
+- Added user stories for creating task groups and applying tags to tasks (A2)
+- Removed "Assign task to user" user story from Project Coordinators (A2)
+- Changed Editor role
+- Moved password recovery description to Visitors (A1)
+- Added ability to file reports and report viewing (A1)
+- Changed "Password Recovery" user story to "Visitor" (A2)
+- Added "Project Interaction" business rule (A2)
+- Added ability to file reports and report viewing (A2)
+- Added ability to delete a project as a Project Coordinator (A1, A2)
+- Changed 'Add tags to Tasks' and 'Administer User Accounts' user stories' priorities (A2) 
+
+Revisions made to the [database specification](ebd.md#revision-history):  
+
+- Changed the table for which the `project_fts_idx` index was created
+- Added 'description' column to projects  
+
+No revisions were made to the [architecture specification and prototype](eap.md#revision-history).
 
 ### 8. Implementation Details
 
@@ -63,23 +82,410 @@
 > Include reference to all the libraries and frameworks used in the product.  
 > Include library name and reference, description of the use, and link to the example where it's used in the product.  
 
+**[Carbon](https://carbon.nesbot.com/)**:  
+
+- Used for date/time manipulation. Various elements of this application have an associated creation, edition or deletion timestamp. This library makes it easy to present these timestamps in The UI in many different formats, including as a time difference to the current date/time.  
+
+**[SortableJs](https://github.com/SortableJS/Sortable)**:  
+
+- Used to have drag-and-drop lists. In our application, task groups can be reordered inside a project board and, similarly, tasks can be be reordered inside a task group. Furthermore we allow tasks to be interchanged between task groups. This library allows the user to easily take advantage of these functionalities through the application's UI.  
+
+**[Laravel Markdown](https://github.com/spatie/laravel-markdown)**:  
+
+- Used to allow markdown in any long text input, such as threads, comments or descriptions.  
+
+**[Bootstrap](https://github.com/twbs/bootstrap)**:  
+
+- Ease the creation of a responsive web design and customization of a UI. Used in most of the application's frontend development.  
+
 #### 8.2 User Stories
 
-> This subsection should include all high and medium priority user stories, sorted by order of implementation. Implementation should be sequential according to the order identified below. 
->
-> If there are new user stories, also include them in this table. 
-> The owner of the user story should have the name in **bold**.
-> This table should be updated when a user story is completed and another one started. 
 
-| US Identifier | Name    | Module | Priority                       | Team Members               | State  |
-| ------------- | ------- | ------ | ------------------------------ | -------------------------- | ------ |
-|  US01          | US Name 1 | Module A | High/Mandatory | **John Silva**, Ana Alice   |  100%  |
-|  US02          | US Name 2 | Module A | Medium/Important | **Ana Alice**, John Silva                 |   75%  | 
-|  US03          | US Name 3 | Module B | Low/Optional | **Francisco Alves**                 |   5%  | 
-|  US04          | US Name 4 | Module A | Low/Optional | -                 |   0%  | 
-
-
----
+<figure align="center">
+    <table>
+        <thead>
+            <tr>
+                <th>US Identifier</th>
+                <th>Name</th>
+                <th>Module</th>
+                <th>Priority</th>
+                <th>Team Members</th>
+                <th>State</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>US101</td>
+                <td>See Home</td>
+                <td>M01</td>
+                <td>high</td>
+                <td>João Pereira</td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US102</td>
+                <td>See About</td>
+                <td>M02</td>
+                <td>medium</td>
+                <td>Beatriz Cruz</td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US103</td>
+                <td>Consult Services</td>
+                <td>M02</td>
+                <td>medium</td>
+                <td>Beatriz Cruz</td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US104</td>
+                <td>Consult FAQ</td>
+                <td>M02</td>
+                <td>medium</td>
+                <td>Beatriz Cruz</td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US105</td>
+                <td>Consult Contacts</td>
+                <td>M02</td>
+                <td>medium</td>
+                <td>Beatriz Cruz</td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US106</td>
+                <td>File Report</td>
+                <td>M02</td>
+                <td>medium</td>
+                <td></td>
+                <td>0%</td>
+            </tr>
+            <tr>
+                <td>US201</td>
+                <td>Login</td>
+                <td>M01</td>
+                <td>high</td>
+                <td>João Pereira</td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US202</td>
+                <td>Registration</td>
+                <td>M01</td>
+                <td>high</td>
+                <td>João Pereira</td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US301</td>
+                <td>Logout</td>
+                <td>M01</td>
+                <td>high</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US302</td>
+                <td>Create Project</td>
+                <td>M03</td>
+                <td>high</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US303</td>
+                <td>View Projects</td>
+                <td>M03</td>
+                <td>high</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US304</td>
+                <td>View Profile</td>
+                <td>M01</td>
+                <td>high</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US305</td>
+                <td>Edit Profile</td>
+                <td>M01</td>
+                <td>high</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US306</td>
+                <td>General Search</td>
+                <td>M05</td>
+                <td>medium</td>
+                <td></td>
+                <td>80%</td>
+            </tr>
+            <tr>
+                <td>US307</td>
+                <td>Mark Projects as Favorites</td>
+                <td>M03</td>
+                <td>medium</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US308</td>
+                <td>Delete Account</td>
+                <td>M01</td>
+                <td>medium</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US309</td>
+                <td>Profile Picture</td>
+                <td>M01</td>
+                <td>medium</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US310</td>
+                <td>Manage Project Invitation</td>
+                <td>M03</td>
+                <td>low</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US311</td>
+                <td>Accept Email Invitation</td>
+                <td>M03</td>
+                <td>low</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US312</td>
+                <td>View Personal Notifications</td>
+                <td>M01</td>
+                <td>low</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US401</td>
+                <td>Create Task</td>
+                <td>M03</td>
+                <td>high</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US402</td>
+                <td>View Task Details</td>
+                <td>M03</td>
+                <td>high</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US403</td>
+                <td>Complete an Assigned Task</td>
+                <td>M03</td>
+                <td>high</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US404</td>
+                <td>Search Tasks</td>
+                <td>M05</td>
+                <td>high</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US405</td>
+                <td>Group Tasks</td>
+                <td>M03</td>
+                <td>high</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US406</td>
+                <td>Add Tags to Tasks</td>
+                <td>M03</td>
+                <td>medium</td>
+                <td></td>
+                <td>0%</td>
+            </tr>
+            <tr>
+                <td>US407</td>
+                <td>Manage Tasks</td>
+                <td>M03</td>
+                <td>medium</td>
+                <td></td>
+                <td>0%</td>
+            </tr>
+            <tr>
+                <td>US408</td>
+                <td>Assign Users to Tasks</td>
+                <td>M03</td>
+                <td>medium</td>
+                <td></td>
+                <td>0%</td>
+            </tr>
+            <tr>
+                <td>US409</td>
+                <td>Comment on Task</td>
+                <td>M03</td>
+                <td>medium</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US410</td>
+                <td>Leave Project</td>
+                <td>M03</td>
+                <td>medium</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US411</td>
+                <td>View Project Team</td>
+                <td>M03</td>
+                <td>medium</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US412</td>
+                <td>View Team Members' Profiles</td>
+                <td>M03</td>
+                <td>medium</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US414</td>
+                <td>Browse the Project Message Forum</td>
+                <td>M04</td>
+                <td>low</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US501</td>
+                <td>Add User to Project</td>
+                <td>M03</td>
+                <td>high</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US502</td>
+                <td>Assign New Coordinator</td>
+                <td>M03</td>
+                <td>medium</td>
+                <td></td>
+                <td>0%</td>
+            </tr>
+            <tr>
+                <td>US503</td>
+                <td>Edit Project Details</td>
+                <td>M03</td>
+                <td>medium</td>
+                <td></td>
+                <td>0%</td>
+            </tr>
+            <tr>
+                <td>US504</td>
+                <td>Remove Project Member</td>
+                <td>M03</td>
+                <td>medium</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US505</td>
+                <td>Archive Project</td>
+                <td>M03</td>
+                <td>medium</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US506</td>
+                <td>Delete Project</td>
+                <td>M03</td>
+                <td>medium</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US701</td>
+                <td>Browse Projects</td>
+                <td>M02</td>
+                <td>high</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US702</td>
+                <td>Delete Project</td>
+                <td>M02</td>
+                <td>high</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US703</td>
+                <td>Administer User Accounts</td>
+                <td>M02</td>
+                <td>medium</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US704</td>
+                <td>Block User</td>
+                <td>M02</td>
+                <td>medium</td>
+                <td></td>
+                <td>0%</td>
+            </tr>
+            <tr>
+                <td>US705</td>
+                <td>Unblock User</td>
+                <td>M02</td>
+                <td>medium</td>
+                <td></td>
+                <td>0%</td>
+            </tr>
+            <tr>
+                <td>US706</td>
+                <td>Delete User Accounts</td>
+                <td>M02</td>
+                <td>medium</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US707</td>
+                <td>Check Reports</td>
+                <td>M02</td>
+                <td>medium</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+        </tbody>
+    </table>
+    <figcaption>User Stories Implementation</figcaption>
+</figure>
 
 
 ## A10: Presentation
@@ -90,7 +496,7 @@
 
 > Brief presentation of the product and its main features (2 paragraphs max).  
 >
-> URL to the product: http://lbaw21gg.lbaw.fe.up.pt  
+> URL to the product: https://lbaw2265.lbaw.fe.up.pt  
 >
 > Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.
 
@@ -110,12 +516,12 @@
 ## Revision history
 
 Changes made to the first submission:
-1. Item 1
-1. ..
+N/A
 
 ***
-GROUP21gg, DD/MM/2021
+GROUP2265, 03/01/2021
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* Beatriz Maia da Silva Cruz, up201905517@edu.fe.up.pt
+* João António Semedo Pereira, up202007145@edu.fe.up.pt
+* Nuno Afonso Anjos Pereira, up202007865@edu.fe.up.pt (Editor)
+* Pedro Miguel Magalhães Nunes, up202004714@edu.fe.up.pt
