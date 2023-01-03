@@ -106,9 +106,14 @@ Revisions made to the [database specification](ebd.md#revision-history):
 
 No revisions were made to the [architecture specification and prototype](eap.md#revision-history).
 
-### 8. Implementation Details
+### 8. Web Resources Specification
 
-#### 8.1. Libraries Used
+```
+```
+
+### 9. Implementation Details
+
+#### 9.1. Libraries Used
 
 > Include reference to all the libraries and frameworks used in the product.  
 > Include library name and reference, description of the use, and link to the example where it's used in the product.  
@@ -129,7 +134,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
 
 - Ease the creation of a responsive web design and customization of a UI. Used in most of the application's frontend development.  
 
-#### 8.2 User Stories
+#### 9.2 User Stories
 
 
 <figure align="center">
@@ -278,15 +283,15 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>File Report</td>
                 <td>M02</td>
                 <td>medium</td>
-                <td></td>
-                <td>0%</td>
+                <td>Beatriz Cruz</td>
+                <td>100%</td>
             </tr>
             <tr>
                 <td>US311</td>
                 <td>Manage Project Invitation</td>
                 <td>M03</td>
                 <td>low</td>
-                <td></td>
+                <td>Pedro Nunes</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -302,7 +307,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>View Personal Notifications</td>
                 <td>M01</td>
                 <td>low</td>
-                <td></td>
+                <td>Pedro Nunes</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -310,7 +315,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Create Task</td>
                 <td>M03</td>
                 <td>high</td>
-                <td></td>
+                <td>Pedro Nunes</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -374,7 +379,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Comment on Task</td>
                 <td>M03</td>
                 <td>medium</td>
-                <td></td>
+                <td>Pedro Nunes</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -414,7 +419,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Add User to Project</td>
                 <td>M03</td>
                 <td>high</td>
-                <td></td>
+                <td>Pedro Nunes</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -438,7 +443,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Remove Project Member</td>
                 <td>M03</td>
                 <td>medium</td>
-                <td></td>
+                <td>Pedro Nunes</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -526,7 +531,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Administer User Accounts</td>
                 <td>M02</td>
                 <td>medium</td>
-                <td></td>
+                <td>Pedro Nunes</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -534,16 +539,16 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Block User</td>
                 <td>M02</td>
                 <td>medium</td>
-                <td></td>
-                <td>0%</td>
+                <td>Pedro Nunes</td>
+                <td>100%</td>
             </tr>
             <tr>
                 <td>US705</td>
                 <td>Unblock User</td>
                 <td>M02</td>
                 <td>medium</td>
-                <td></td>
-                <td>0%</td>
+                <td>Pedro Nunes</td>
+                <td>100%</td>
             </tr>
             <tr>
                 <td>US706</td>
@@ -558,7 +563,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Check Reports</td>
                 <td>M02</td>
                 <td>medium</td>
-                <td></td>
+                <td>Pedro Nunes</td>
                 <td>100%</td>
             </tr>
         </tbody>
