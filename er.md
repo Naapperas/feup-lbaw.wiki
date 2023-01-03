@@ -167,14 +167,6 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                     touch with the platform creators.
                 </td>
             </tr>
-            <tr>
-                <td>US106</td>
-                <td>File Report</td>
-                <td>medium</td>
-                <td>
-                    As a User, I want to be able to file a report about content that I find offensive or that does not abide to the platform's terms of service.
-                </td>
-            </tr>
         </tbody>
     </table>
     <figcaption>Table 2: User user stories</figcaption>
@@ -212,7 +204,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US303</td>
+                <td>US203</td>
                 <td>Recover Password</td>
                 <td>low</td>
                 <td>
@@ -326,6 +318,14 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
             </tr>
             <tr>
                 <td>US310</td>
+                <td>File Report</td>
+                <td>medium</td>
+                <td>
+                    As an Authenticated User, I want to be able to file a report about content that I find offensive or that does not abide to the platform's terms of service.
+                </td>
+            </tr>
+            <tr>
+                <td>US311</td>
                 <td>Manage Project Invitation</td>
                 <td>low</td>
                 <td>
@@ -334,7 +334,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US311</td>
+                <td>US312</td>
                 <td>Accept Email Invitation</td>
                 <td>low</td>
                 <td>
@@ -344,7 +344,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US312</td>
+                <td>US313</td>
                 <td>View Personal Notifications</td>
                 <td>low</td>
                 <td>
@@ -354,7 +354,7 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
                 </td>
             </tr>
             <tr>
-                <td>US313</td>
+                <td>US314</td>
                 <td>Appeal for Unblock</td>
                 <td>low</td>
                 <td>
@@ -1041,6 +1041,7 @@ Changes made to the first submission:
 - Changed 'Add tags to Tasks' and 'Administer User Accounts' user stories' priorities  
 - Changed user stories US601, US602 and US603, replacing "messages" with "threads" (A2)  
 - Added user stories US604, US605 and US606 for Post Author (A2)
+- Moved user story "File Report" to Authenticated User, changed US identifiers accordingly (A2)
 
 ---
 

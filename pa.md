@@ -22,7 +22,7 @@ Atrellado is a product targeted at teams that want to manage collaborative proje
 
 | Username | Email | Password |
 | -------- | ----- | -------- |
-| admin    | password |
+| Opal Kautzer | admin0@example.com | password123 |
 
 #### 2.2. User Credentials
 
@@ -50,7 +50,18 @@ Multiple strategies were implemented to help guide users through our application
 
 **Error pages/messages**  
 
+- Since different users, under different situations, might have different permissions on the application they're presented with a clear message whenever they try to perform an action they have no permissions for.  
 
+**Contextual Help**  
+
+- Some visual indicators have been used to provide a way of alerting the user to certain things.
+- Forms have clear and explicit error messages regarding invalid input.  
+- A badge is displayed over the profile picture icon in the navigation bar, to let the user know of new notifications.   
+
+**Tooltips**  
+
+- Tooltips have been used to provide valuable information which is not present on the UI.  
+- In the task page, users which are assigned to the respective task are display using their profile picture which has a tooltip with their name.
 
 ### 4. Input Validation
 
@@ -86,6 +97,7 @@ Revisions made to the [requirements specification](er.md#revision-history):
 - Changed 'Add tags to Tasks' and 'Administer User Accounts' user stories' priorities (A2)  
 - Changed user stories US601, US602 and US603, replacing "messages" with "threads" (A2)  
 - Added user stories US604, US605 and US606 for Post Author (A2)
+- Moved user story "File Report" to Authenticated User, changed US identifiers accordingly (A2)
 
 Revisions made to the [database specification](ebd.md#revision-history):  
 
@@ -172,14 +184,6 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>medium</td>
                 <td>Beatriz Cruz</td>
                 <td>100%</td>
-            </tr>
-            <tr>
-                <td>US106</td>
-                <td>File Report</td>
-                <td>M02</td>
-                <td>medium</td>
-                <td></td>
-                <td>0%</td>
             </tr>
             <tr>
                 <td>US201</td>
@@ -271,6 +275,14 @@ No revisions were made to the [architecture specification and prototype](eap.md#
             </tr>
             <tr>
                 <td>US310</td>
+                <td>File Report</td>
+                <td>M02</td>
+                <td>medium</td>
+                <td></td>
+                <td>0%</td>
+            </tr>
+            <tr>
+                <td>US311</td>
                 <td>Manage Project Invitation</td>
                 <td>M03</td>
                 <td>low</td>
@@ -278,7 +290,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>100%</td>
             </tr>
             <tr>
-                <td>US311</td>
+                <td>US312</td>
                 <td>Accept Email Invitation</td>
                 <td>M03</td>
                 <td>low</td>
@@ -286,7 +298,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>100%</td>
             </tr>
             <tr>
-                <td>US312</td>
+                <td>US313</td>
                 <td>View Personal Notifications</td>
                 <td>M01</td>
                 <td>low</td>
