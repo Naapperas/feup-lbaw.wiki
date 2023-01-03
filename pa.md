@@ -523,7 +523,7 @@ N/A
 ***
 GROUP2265, 03/01/2021
 
-* Beatriz Maia da Silva Cruz, up201905517@edu.fe.up.pt
-* João António Semedo Pereira, up202007145@edu.fe.up.pt
-* Nuno Afonso Anjos Pereira, up202007865@edu.fe.up.pt (Editor)
-* Pedro Miguel Magalhães Nunes, up202004714@edu.fe.up.pt
+* Beatriz Maia da Silva Cruz, up201905517@edu.fe.up.pt  
+* João António Semedo Pereira, up202007145@edu.fe.up.pt  
+* Nuno Afonso Anjos Pereira, up202007865@edu.fe.up.pt   
+* Pedro Miguel Magalhães Nunes, up202004714@edu.fe.up.pt (Editor)  
