@@ -4,14 +4,15 @@ Atrellado is a product targeted at teams that want to manage collaborative proje
 
 ## A9: Product
 
-> The Product artifact (A9) is the result of the implementation of the information system designed in the earlier stages, using PHP and the Laravel Framework for producing dynamic web pages, and PostgreSQL as a database management system.
+The Product artifact (A9) is the result of the implementation of the information system designed in the earlier stages, using PHP and the Laravel Framework for producing dynamic web pages, and PostgreSQL as a database management system.
 
-> Brief presentation of the product developed.  
+Atrellado is a product targeted at teams that want to manage collaborative projects effectively. It allows users to create projects, to which they can invite other users to work together. The key component of a project are its tasks, which are arranged in groups and can be assigned to multiple members of a project. A project can also have a set of customizable tags which can be used to categorize a task. In order to offer the necessary tools to centralize project management Atrellado provides functionalities to allow communication on the app. Firstly, every task can be commented by project members directly. Secondly, every project has a dedicated forum, which is structured to have multiple threads made by project members, each one functioning has a unique conversation.
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's Git repository.  
-> Include the full Docker command to start the image available at the group's GitLab Container Registry using the production database.  
+https://git.fe.up.pt/lbaw/lbaw2223/lbaw2265/-/tree/PA
+
+`docker run --rm -it -p 80:80 --name=lbaw2265-prod  --network=lbaw_default git.fe.up.pt:5050/lbaw/lbaw2223/lbaw2265`
 
 ### 2. Usage
 
@@ -31,9 +32,7 @@ Atrellado is a product targeted at teams that want to manage collaborative proje
 | project coordinator | Nuno Peartree | coordinator@example.com | password123 |
 | project member | John Anthony | user@example.com | password123 |
 
-### 3. Application Help
-
-> Describe where help has been implemented, pointing to working examples.  
+### 3. Application Help  
 
 Multiple strategies were implemented to help guide users through our application.  
 
@@ -66,14 +65,14 @@ Multiple strategies were implemented to help guide users through our application
 
 ### 4. Input Validation
 
-> Describe how input data was validated, and provide examples to scenarios using both client-side and server-side validation.  
+- Regarding validation of input on the client-side, we've taken advantage of html built-in form validation.  
+- As for the server-side, Laravel Validators were used.  
+- Some forms, such as the register from, are examples of the use of both.
 
 ### 5. Check Accessibility and Usability
 
-> Provide the results of accessibility and usability tests using the following checklists. Include the results as PDF files in the group's repository. Add individual links to those files here.
->
-> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/  
-> Usability: https://ux.sapo.pt/checklists/usabilidade/  
+[Accessibilty](pa-pdf/Checklist_de_Acessibilidade_-_SAPO_UX.pdf)
+[Usability](pa-pdf/Checklist_de_Usabilidade_-_SAPO_UX.pdf)
 
 ### 6. HTML & CSS Validation
 
@@ -107,39 +106,27 @@ Revisions made to the [database specification](ebd.md#revision-history):
 
 No revisions were made to the [architecture specification and prototype](eap.md#revision-history).
 
-### 8. Web Resources Specification
+### 8. Implementation Details
 
-```
-```
+#### 8.1. Libraries Used
 
-### 9. Implementation Details
-
-#### 9.1. Libraries Used
-
-> Include reference to all the libraries and frameworks used in the product.  
-> Include library name and reference, description of the use, and link to the example where it's used in the product.  
 
 **[Carbon](https://carbon.nesbot.com/)**:  
 
 - Used for date/time manipulation. Various elements of this application have an associated creation, edition or deletion timestamp. This library makes it easy to present these timestamps in The UI in many different formats, including as a time difference to the current date/time.  
-- Example: 
 
 **[SortableJs](https://github.com/SortableJS/Sortable)**:  
 
 - Used to have drag-and-drop lists. In our application, task groups can be reordered inside a project board and, similarly, tasks can be be reordered inside a task group. Furthermore we allow tasks to be interchanged between task groups. This library allows the user to easily take advantage of these functionalities through the application's UI.  
-- Example:
 
 **[Laravel Markdown](https://github.com/spatie/laravel-markdown)**:  
 
 - Used to allow markdown in any long text input, such as threads, comments or descriptions.  
-- Example:  
-
 **[Bootstrap](https://github.com/twbs/bootstrap)**:  
 
 - Ease the creation of a responsive web design and customization of a UI. Used in most of the application's frontend development.  
-- Examples: https://git.fe.up.pt/lbaw/lbaw2223/lbaw2265/-/tree/main/resources/views
 
-#### 9.2 User Stories
+#### 8.2 User Stories
 
 
 <figure align="center">
@@ -361,7 +348,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>M03</td>
                 <td>medium</td>
                 <td></td>
-                <td>0%</td>
+                <td>100%</td>
             </tr>
             <tr>
                 <td>US407</td>
@@ -369,7 +356,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>M03</td>
                 <td>medium</td>
                 <td></td>
-                <td>0%</td>
+                <td>100%</td>
             </tr>
             <tr>
                 <td>US408</td>
@@ -377,7 +364,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>M03</td>
                 <td>medium</td>
                 <td></td>
-                <td>0%</td>
+                <td>100%</td>
             </tr>
             <tr>
                 <td>US409</td>
@@ -433,7 +420,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>M03</td>
                 <td>medium</td>
                 <td></td>
-                <td>0%</td>
+                <td>100%</td>
             </tr>
             <tr>
                 <td>US503</td>
@@ -441,7 +428,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>M03</td>
                 <td>medium</td>
                 <td></td>
-                <td>0%</td>
+                <td>100%</td>
             </tr>
             <tr>
                 <td>US504</td>
@@ -583,11 +570,9 @@ No revisions were made to the [architecture specification and prototype](eap.md#
 
 ### 1. Product presentation
 
-> Brief presentation of the product and its main features (2 paragraphs max).  
->
-> URL to the product: https://lbaw2265.lbaw.fe.up.pt  
->
-> Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.
+Atrellado is a product targeted at teams that want to manage collaborative projects effectively. It allows users to create projects, to which they can invite other users to work together. The key component of a project are its tasks, which are arranged in groups and can be assigned to multiple members of a project. A project can also have a set of customizable tags which can be used to categorize a task. In order to offer the necessary tools to centralize project management Atrellado provides functionalities to allow communication on the app. Firstly, every task can be commented by project members directly. Secondly, every project has a dedicated forum, which is structured to have multiple threads made by project members, each one functioning has a unique conversation.  
+
+URL to the product: https://lbaw2265.lbaw.fe.up.pt  
 
 
 ### 2. Video presentation
