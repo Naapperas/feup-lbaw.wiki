@@ -26,9 +26,10 @@ Atrellado is a product targeted at teams that want to manage collaborative proje
 
 #### 2.2. User Credentials
 
-| Type          | Username  | Email | Password |
+| Role          | Username  | Email | Password |
 | ------------- | --------- | ----- | -------- |
 | project coordinator | Nuno Peartree | coordinator@example.com | password123 |
+| project member | John Anthony | user@example.com | password123 |
 
 ### 3. Application Help
 
@@ -121,18 +122,22 @@ No revisions were made to the [architecture specification and prototype](eap.md#
 **[Carbon](https://carbon.nesbot.com/)**:  
 
 - Used for date/time manipulation. Various elements of this application have an associated creation, edition or deletion timestamp. This library makes it easy to present these timestamps in The UI in many different formats, including as a time difference to the current date/time.  
+- Example: 
 
 **[SortableJs](https://github.com/SortableJS/Sortable)**:  
 
 - Used to have drag-and-drop lists. In our application, task groups can be reordered inside a project board and, similarly, tasks can be be reordered inside a task group. Furthermore we allow tasks to be interchanged between task groups. This library allows the user to easily take advantage of these functionalities through the application's UI.  
+- Example:
 
 **[Laravel Markdown](https://github.com/spatie/laravel-markdown)**:  
 
 - Used to allow markdown in any long text input, such as threads, comments or descriptions.  
+- Example:  
 
 **[Bootstrap](https://github.com/twbs/bootstrap)**:  
 
 - Ease the creation of a responsive web design and customization of a UI. Used in most of the application's frontend development.  
+- Examples: https://git.fe.up.pt/lbaw/lbaw2223/lbaw2265/-/tree/main/resources/views
 
 #### 9.2 User Stories
 
