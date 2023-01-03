@@ -71,15 +71,11 @@ Multiple strategies were implemented to help guide users through our application
 
 ### 5. Check Accessibility and Usability
 
-[Accessibilty](pa-pdf/Checklist_de_Acessibilidade_-_SAPO_UX.pdf)
-[Usability](pa-pdf/Checklist_de_Usabilidade_-_SAPO_UX.pdf)
+[Accessibilty](pa-pdf/Checklist_de_Acessibilidade_-_SAPO_UX.pdf)  
+[Usability](pa-pdf/Checklist_de_Usabilidade_-_SAPO_UX.pdf)  
 
 ### 6. HTML & CSS Validation
 
-> Provide the results of the validation of the HTML and CSS code using the following tools. Include the results as PDF files in the group's repository. Add individual links to those files here.
->   
-> HTML: https://validator.w3.org/nu/  
-> CSS: https://jigsaw.w3.org/css-validator/  
 
 ### 7. Revisions to the Project   
 
