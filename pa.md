@@ -20,20 +20,37 @@ Atrellado is a product targeted at teams that want to manage collaborative proje
 #### 2.1. Administration Credentials
 
 
-| Username | Password |
-| -------- | -------- |
+| Username | Email | Password |
+| -------- | ----- | -------- |
 | admin    | password |
 
 #### 2.2. User Credentials
 
-| Type          | Username  | Password |
-| ------------- | --------- | -------- |
-| basic account | user 1    | password |
-| news editor   | user 1    | password |
+| Type          | Username  | Email | Password |
+| ------------- | --------- | ----- | -------- |
+| project coordinator | Nuno Peartree | coordinator@example.com | password123 |
 
 ### 3. Application Help
 
 > Describe where help has been implemented, pointing to working examples.  
+
+Multiple strategies were implemented to help guide users through our application.  
+
+**Notifications**  
+
+- Dedicated page for user notifications.  
+- Triggered by multiple events relevant to the common user.  
+- Users are notified when they're invited to join a project. This notification has a unique link for a specific user to join a specific project. This link is also sent by email to the user.  
+- Users are notified when a project, of which they are a member, is deleted or archived. These notifications have a link to the user's project list and the archived project, respectively.  
+- Users are notified when they're removed from a project, no longer being a member of it. This notification has a link to the user's project list.  
+- Users are notified when they're assigned to a task. This notification has a link to the respective task.  
+- Users are notified when a new comment is added to a task they're assigned to or when that task is set as complete. These notification have a link to the respective task.  
+- Users are notified when a new thread is created in a project of which they're a member. This notification has a link to the respective thread in the project forum.  
+- Users are notified when a comment is added in a thread they created. This notification has a link to the respective thread in the project forum.  
+
+**Error pages/messages**  
+
+
 
 ### 4. Input Validation
 
