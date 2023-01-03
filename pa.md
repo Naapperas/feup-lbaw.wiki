@@ -429,6 +429,54 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>100%</td>
             </tr>
             <tr>
+                <td>US601</td>
+                <td>Create Thread in Project Forum</td>
+                <td>M04</td>
+                <td>low</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US602</td>
+                <td>Edit Thread in Project Forum</td>
+                <td>M04</td>
+                <td>low</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US603</td>
+                <td>Delete Thread in Project Forum</td>
+                <td>M04</td>
+                <td>low</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US604</td>
+                <td>Comment a Thread in Project Forum</td>
+                <td>M04</td>
+                <td>low</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US605</td>
+                <td>Edit a Comment Thread in Project Forum</td>
+                <td>M04</td>
+                <td>low</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>US606</td>
+                <td>Delete a Comment Thread in Project Forum</td>
+                <td>M04</td>
+                <td>low</td>
+                <td></td>
+                <td>100%</td>
+            </tr>
+            <tr>
                 <td>US701</td>
                 <td>Browse Projects</td>
                 <td>M02</td>
