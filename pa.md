@@ -66,7 +66,9 @@ Revisions made to the [requirements specification](er.md#revision-history):
 - Added "Project Interaction" business rule (A2)
 - Added ability to file reports and report viewing (A2)
 - Added ability to delete a project as a Project Coordinator (A1, A2)
-- Changed 'Add tags to Tasks' and 'Administer User Accounts' user stories' priorities (A2) 
+- Changed 'Add tags to Tasks' and 'Administer User Accounts' user stories' priorities (A2)  
+- Changed user stories US601, US602 and US603, replacing "messages" with "threads" (A2)  
+- Added user stories US604, US605 and US606 for Post Author (A2)
 
 Revisions made to the [database specification](ebd.md#revision-history):  
 

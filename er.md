@@ -606,30 +606,57 @@ The platform will have an adaptive design, allowing users to have a pleasant bro
         <tbody>
             <tr>
                 <td>US601</td>
-                <td>Post Message to Project Forum</td>
+                <td>Create Thread in Project Forum</td>
                 <td>low</td>
                 <td>
-                    As a Post Author, I want to be able to post messages to the
-                    project’s message forum so that I can discuss matters
+                    As a Post Author, I want to be able to create a thread in the
+                    project’s message forum so that I can discuss a topic
                     (in)directly related to the project in an informal way.
                 </td>
             </tr>
             <tr>
                 <td>US602</td>
-                <td>Edit Message in Project Forum</td>
+                <td>Edit Thread in Project Forum</td>
                 <td>low</td>
                 <td>
-                    As a Post Author, I want to edit my messages in the forum so
-                    that I can correct myself and make my messages clearer.
+                    As a Post Author, I want to edit my threads in the forum so
+                    that I can correct myself or make myself clearer.
                 </td>
             </tr>
             <tr>
                 <td>US603</td>
-                <td>Delete Message in Project Forum</td>
+                <td>Delete Thread in Project Forum</td>
                 <td>low</td>
                 <td>
-                    As a Post Author, I want to delete my messages in the forum so
-                    that my messages aren’t permanent.
+                    As a Post Author, I want to delete my threads in the forum so
+                    that my threads aren’t permanent.
+                </td>
+            </tr>
+            <tr>
+                <td>US604</td>
+                <td>Comment a Thread in Project Forum</td>
+                <td>low</td>
+                <td>
+                    As a Post Author, I want to comment on a thread in the forum so
+                    that I can participate in a topic discussion.
+                </td>
+            </tr>
+            <tr>
+                <td>US605</td>
+                <td>Edit a Comment in a Thread in Project Forum</td>
+                <td>low</td>
+                <td>
+                    As a Post Author, I want to edit my comment on a thread in the forum so
+                    that I can correct myself or make myself clearer.
+                </td>
+            </tr>
+            <tr>
+                <td>US606</td>
+                <td>Delete a Comment in a Thread in Project Forum</td>
+                <td>low</td>
+                <td>
+                    As a Post Author, I want to delete my comment on a thread in the forum so
+                    that my comments aren’t permanent.
                 </td>
             </tr>
         </tbody>
@@ -1011,7 +1038,9 @@ Changes made to the first submission:
 - Added "Project Interaction" business rule (A2)
 - Added ability to file reports and report viewing (A2)
 - Added ability to delete a project as a Project Coordinator (A1, A2)
-- Changed 'Add tags to Tasks' and 'Administer User Accounts' user stories' priorities
+- Changed 'Add tags to Tasks' and 'Administer User Accounts' user stories' priorities  
+- Changed user stories US601, US602 and US603, replacing "messages" with "threads" (A2)  
+- Added user stories US604, US605 and US606 for Post Author (A2)
 
 ---
 
