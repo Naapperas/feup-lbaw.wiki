@@ -210,7 +210,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Create Project</td>
                 <td>M03</td>
                 <td>high</td>
-                <td></td>
+                <td>Nuno Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -242,15 +242,15 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>General Search</td>
                 <td>M05</td>
                 <td>medium</td>
-                <td></td>
-                <td>80%</td>
+                <td>Nuno Pereira</td>
+                <td>100%</td>
             </tr>
             <tr>
                 <td>US307</td>
                 <td>Mark Projects as Favorites</td>
                 <td>M03</td>
                 <td>medium</td>
-                <td></td>
+                <td>Nuno Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -266,7 +266,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Profile Picture</td>
                 <td>M01</td>
                 <td>medium</td>
-                <td></td>
+                <td>Nuno Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -394,7 +394,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Browse the Project Message Forum</td>
                 <td>M04</td>
                 <td>low</td>
-                <td></td>
+                <td>Nuno Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -434,7 +434,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Archive Project</td>
                 <td>M03</td>
                 <td>medium</td>
-                <td></td>
+                <td>Nuno Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -442,7 +442,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Delete Project</td>
                 <td>M03</td>
                 <td>medium</td>
-                <td></td>
+                <td>Nuno Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -450,7 +450,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Create Thread in Project Forum</td>
                 <td>M04</td>
                 <td>low</td>
-                <td></td>
+                <td>Nuno Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -474,7 +474,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Comment a Thread in Project Forum</td>
                 <td>M04</td>
                 <td>low</td>
-                <td></td>
+                <td>Nuno Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -498,7 +498,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Browse Projects</td>
                 <td>M02</td>
                 <td>high</td>
-                <td></td>
+                <td>Nuno Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -506,7 +506,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Delete Project</td>
                 <td>M02</td>
                 <td>high</td>
-                <td></td>
+                <td>Nuno Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -538,7 +538,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Delete User Accounts</td>
                 <td>M02</td>
                 <td>medium</td>
-                <td></td>
+                <td>Nuno Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
