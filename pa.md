@@ -179,7 +179,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Consult Contacts</td>
                 <td>M02</td>
                 <td>medium</td>
-                <td>Beatriz Cruz</td>
+                <td>Beatriz Cruz, João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -203,7 +203,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Logout</td>
                 <td>M01</td>
                 <td>high</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -219,7 +219,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>View Projects</td>
                 <td>M03</td>
                 <td>high</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -227,7 +227,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>View Profile</td>
                 <td>M01</td>
                 <td>high</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -235,7 +235,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Edit Profile</td>
                 <td>M01</td>
                 <td>high</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -259,7 +259,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Delete Account</td>
                 <td>M01</td>
                 <td>medium</td>
-                <td></td>
+                <td>João Pereira, Nuno Pereira, Pedro Nunes</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -267,7 +267,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Profile Picture</td>
                 <td>M01</td>
                 <td>medium</td>
-                <td>Nuno Pereira</td>
+                <td>Nuno Pereira, João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -275,7 +275,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>File Report</td>
                 <td>M02</td>
                 <td>medium</td>
-                <td>Beatriz Cruz</td>
+                <td>Beatriz Cruz, João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -291,7 +291,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Accept Email Invitation</td>
                 <td>M03</td>
                 <td>low</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -307,7 +307,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Create Task</td>
                 <td>M03</td>
                 <td>high</td>
-                <td>Pedro Nunes</td>
+                <td>Pedro Nunes, João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -315,7 +315,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>View Task Details</td>
                 <td>M03</td>
                 <td>high</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -323,7 +323,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Complete an Assigned Task</td>
                 <td>M03</td>
                 <td>high</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -331,7 +331,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Search Tasks</td>
                 <td>M05</td>
                 <td>high</td>
-                <td></td>
+                <td>Nuno Pereira, João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -339,7 +339,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Group Tasks</td>
                 <td>M03</td>
                 <td>high</td>
-                <td></td>
+                <td>Nuno Pereira, João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -355,7 +355,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Manage Tasks</td>
                 <td>M03</td>
                 <td>medium</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -363,7 +363,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Assign Users to Tasks</td>
                 <td>M03</td>
                 <td>medium</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -379,7 +379,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Leave Project</td>
                 <td>M03</td>
                 <td>medium</td>
-                <td></td>
+                <td>Nuno Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -387,7 +387,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>View Project Team</td>
                 <td>M03</td>
                 <td>medium</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -395,7 +395,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>View Team Members' Profiles</td>
                 <td>M03</td>
                 <td>medium</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -419,7 +419,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Assign New Coordinator</td>
                 <td>M03</td>
                 <td>medium</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -427,7 +427,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Edit Project Details</td>
                 <td>M03</td>
                 <td>medium</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -467,7 +467,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Edit Thread in Project Forum</td>
                 <td>M04</td>
                 <td>low</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -475,7 +475,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Delete Thread in Project Forum</td>
                 <td>M04</td>
                 <td>low</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -491,7 +491,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Edit a Comment Thread in Project Forum</td>
                 <td>M04</td>
                 <td>low</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
@@ -499,7 +499,7 @@ No revisions were made to the [architecture specification and prototype](eap.md#
                 <td>Delete a Comment Thread in Project Forum</td>
                 <td>M04</td>
                 <td>low</td>
-                <td></td>
+                <td>João Pereira</td>
                 <td>100%</td>
             </tr>
             <tr>
