@@ -76,6 +76,10 @@ Multiple strategies were implemented to help guide users through our application
 
 ### 6. HTML & CSS Validation
 
+[HTML Validation](pa-pdf/validation.pdf)   
+
+Used https://addons.mozilla.org/en-US/firefox/addon/html-validator/
+
 
 ### 7. Revisions to the Project   
 
